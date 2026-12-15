@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Cương Ôn Tập Môn Công Nghệ Lớp 3 - HK1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito (thân thiện, tròn trịa, hỗ trợ tiếng Việt tuyệt vời) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #fefce8 50%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hiệu ứng thẻ nổi nhẹ nhàng */
+    .question-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .question-card.graded-correct {
+      border-color: #22c55e;
+      box-shadow: 0 8px 24px -6px rgba(34, 197, 94, 0.2);
+    }
+    .question-card.graded-wrong {
+      border-color: #ef4444;
+      box-shadow: 0 8px 24px -6px rgba(239, 68, 68, 0.2);
+    }
+
+    /* Nút bấm kiểu 3D nhẹ cho bé dễ nhấn */
+    .btn-kid {
+      transition: all 0.15s ease;
+    }
+    .btn-kid:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Điểm neo nối câu */
+    .anchor-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 3px solid #3b82f6;
+      background: #ffffff;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 20;
+    }
+    .anchor-active .anchor-dot {
+      transform: scale(1.25);
+      background: #3b82f6;
+      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Animation cho pháo hoa & hiệu ứng xuất hiện */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body class="pb-28">
+  <!-- Canvas cho hiệu ứng pháo hoa giấy -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER & THANH ĐIỀU KHIỂN -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white text-xl sm:text-2xl shadow-md shrink-0">
+            💡
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-black text-blue-900 leading-tight">
+              ĐỀ CƯƠNG ÔN TẬP MÔN CÔNG NGHỆ LỚP 3 - HK1
+            </h1>
+            <p class="text-xs sm:text-sm font-bold text-sky-600">Năm học 2026 - 2027 • Luyện tập vui vẻ</p>
+          </div>
+        </div>
+
+        <!-- Nút bật/tắt âm thanh -->
+        <button
+          id="sound-toggle"
+          onclick="toggleSound()"
+          class="btn-kid flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm border-2 border-amber-300"
+          title="Bật hoặc tắt âm thanh"
+        >
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">Âm thanh: Bật</span>
+        </button>
+      </div>
+
+      <!-- Ô nhập tên bé + Thanh tiến độ -->
+      <div class="mt-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+        <div class="sm:col-span-5 relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg">✏️</span>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Nhập tên của bé..."
+            class="w-full pl-10 pr-3 py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none bg-sky-50/50 font-bold text-slate-800 placeholder-slate-400 text-sm sm:text-base"
+          />
+        </div>
+
+        <div class="sm:col-span-7 flex flex-col gap-1">
+          <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold">
+            <span class="text-slate-600">Tiến độ làm bài:</span>
+            <span id="progress-text" class="text-blue-700">Đã làm 0/13 câu</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+            <div
+              id="progress-bar"
+              class="h-full rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc xem nhanh -->
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-btn btn-kid px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-blue-600 text-white border-blue-600 shadow-sm">
+          Tất cả (13 câu)
+        </button>
+        <button onclick="setFilter('page1')" data-filter="page1" class="filter-btn btn-kid px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-slate-700 border-slate-200 hover:border-blue-300">
+          Trang 1 (Câu 1–7)
+        </button>
+        <button onclick="setFilter('page2')" data-filter="page2" class="filter-btn btn-kid px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-slate-700 border-slate-200 hover:border-blue-300">
+          Trang 2 (Câu 8–13)
+        </button>
+        <button id="filter-wrong-btn" onclick="setFilter('wrong')" data-filter="wrong" class="hidden filter-btn btn-kid px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100">
+          ❌ Xem lại câu làm sai (<span id="wrong-filter-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+    <!-- BẢNG KẾT QUẢ (Hiện sau khi nộp bài) -->
+    <section id="result-banner" class="hidden animate-pop bg-white rounded-3xl border-4 border-amber-300 shadow-xl p-5 sm:p-7">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="text-center md:text-left">
+          <div id="result-stars" class="text-3xl sm:text-4xl tracking-widest mb-1">⭐⭐⭐⭐⭐</div>
+          <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-blue-900">Tuyệt vời quá bé ơi!</h2>
+          <p id="result-message" class="text-slate-600 font-bold mt-1 text-sm sm:text-base"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full md:w-auto">
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 text-center">
+            <div class="text-xs font-extrabold text-emerald-700 uppercase">Làm đúng</div>
+            <div id="score-correct" class="text-2xl sm:text-3xl font-black text-emerald-600">0/13</div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 text-center">
+            <div class="text-xs font-extrabold text-rose-700 uppercase">Làm sai</div>
+            <div id="score-wrong" class="text-2xl sm:text-3xl font-black text-rose-600">0/13</div>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-center">
+            <div class="text-xs font-extrabold text-amber-700 uppercase">Điểm số</div>
+            <div id="score-ten" class="text-2xl sm:text-3xl font-black text-amber-600">0.0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Các nút hành động sau khi nộp bài -->
+      <div class="mt-5 pt-4 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          <input id="shuffle-checkbox" type="checkbox" class="w-5 h-5 accent-blue-600 rounded" />
+          <span class="text-sm font-bold text-slate-700">Xáo trộn thứ tự đáp án trắc nghiệm khi làm lại</span>
+        </label>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            id="btn-review-wrong"
+            onclick="setFilter('wrong')"
+            class="hidden btn-kid px-4 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm sm:text-base shadow-md"
+          >
+            🔍 Xem lại câu làm sai
+          </button>
+          <button
+            onclick="resetQuiz()"
+            class="btn-kid px-5 py-2.5 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md"
+          >
+            🔄 Làm lại toàn bộ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH 13 CÂU HỎI (Render bằng JS) -->
+    <div id="quiz-container" class="space-y-6"></div>
+
+    <!-- KHU VỰC NỘP BÀI CUỐI TRANG -->
+    <section id="submit-section" class="bg-white rounded-3xl border-2 border-blue-200 p-5 sm:p-6 text-center shadow-lg">
+      <!-- Cảnh báo inline nếu còn câu chưa làm -->
+      <div id="incomplete-warning" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 animate-pop">
+        <p id="incomplete-text" class="font-extrabold text-base sm:text-lg"></p>
+        <p class="text-sm font-semibold text-amber-700 mt-1">Bé có muốn kiểm tra lại trước khi nộp không?</p>
+        <div class="mt-3 flex flex-wrap justify-center gap-3">
+          <button onclick="hideIncompleteWarning()" class="btn-kid px-5 py-2 rounded-xl bg-white border-2 border-amber-400 text-amber-900 font-extrabold hover:bg-amber-100">
+            ✏️ Tiếp tục làm
+          </button>
+          <button onclick="gradeQuiz()" class="btn-kid px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold shadow">
+            ✅ Vẫn nộp bài
+          </button>
+        </div>
+      </div>
+
+      <button
+        id="main-submit-btn"
+        onclick="handleSubmitClick()"
+        class="btn-kid w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-lg sm:text-xl shadow-lg shadow-emerald-200"
+      >
+        🎉 Nộp bài & Xem kết quả
+      </button>
+    </section>
+  </main>
+
+  <!-- THANH TỔNG HỢP NỔI NHẸ Ở DƯỚI -->
+  <div id="floating-bar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-xl bg-slate-900/90 backdrop-blur-md text-white rounded-2xl px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="floating-progress">Đã làm 0/13 câu</span>
+    </div>
+    <button
+      id="floating-submit-btn"
+      onclick="handleSubmitClick()"
+      class="btn-kid px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow"
+    >
+      Nộp bài ngay 🚀
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ÂM THANH VUI NHỘN (WEB AUDIO API - KHÔNG CẦN FILE NGOÀI)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playClick() {
+      playTone(580, 0.08, 'triangle', 0.1);
+    }
+
+    function playConnect() {
+      playTone(523.25, 0.09, 'sine', 0.12, 0);
+      playTone(783.99, 0.12, 'sine', 0.12, 0.07);
+    }
+
+    function playSuccessFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.22, 'triangle', 0.14, i * 0.1));
+    }
+
+    function playEncourage() {
+      playTone(440, 0.15, 'sine', 0.1, 0);
+      playTone(523.25, 0.2, 'sine', 0.1, 0.14);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      if (soundEnabled) playClick();
+    }
+
+    // =========================================================================
+    // 2. KHO HÌNH MINH HỌA SVG TÙY CHỈNH ĐẦY MÀU SẮC
+    // =========================================================================
+    const SVGS = {
+      // Câu 2A: Robot đồ chơi
+      robot: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <line x1="70" y1="14" x2="70" y2="28" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="70" cy="12" r="6" fill="#f43f5e"/>
+          <rect x="40" y="28" width="60" height="42" rx="14" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+          <rect x="49" y="38" width="42" height="22" rx="8" fill="#0f172a"/>
+          <circle cx="60" cy="49" r="4.5" fill="#fde047"/>
+          <circle cx="80" cy="49" r="4.5" fill="#fde047"/>
+          <path d="M63 56 Q70 61 77 56" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="33" y="42" width="7" height="14" rx="3" fill="#0284c7"/>
+          <rect x="100" y="42" width="7" height="14" rx="3" fill="#0284c7"/>
+          <rect x="44" y="74" width="52" height="40" rx="10" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
+          <rect x="56" y="84" width="28" height="16" rx="4" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+          <circle cx="63" cy="92" r="3" fill="#ef4444"/>
+          <circle cx="70" cy="92" r="3" fill="#22c55e"/>
+          <circle cx="77" cy="92" r="3" fill="#3b82f6"/>
+          <path d="M44 82 L24 72" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+          <path d="M96 82 L116 94" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+          <rect x="52" y="114" width="12" height="18" rx="4" fill="#0284c7"/>
+          <rect x="76" y="114" width="12" height="18" rx="4" fill="#0284c7"/>
+        </svg>`,
+
+      // Câu 2B: Tủ lạnh mở cửa có đồ ăn
+      fridge: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <rect x="30" y="16" width="56" height="110" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+          <rect x="35" y="22" width="46" height="28" rx="4" fill="#bae6fd"/>
+          <rect x="35" y="56" width="46" height="64" rx="4" fill="#f0f9ff"/>
+          <line x1="35" y1="76" x2="81" y2="76" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="35" y1="98" x2="81" y2="98" stroke="#94a3b8" stroke-width="2.5"/>
+          <!-- Đồ ăn bên trong -->
+          <circle cx="48" cy="68" r="6" fill="#ef4444"/>
+          <rect x="60" y="61" width="12" height="13" rx="2" fill="#f59e0b"/>
+          <ellipse cx="52" cy="91" rx="10" ry="5" fill="#22c55e"/>
+          <rect x="66" y="82" width="9" height="14" rx="2" fill="#38bdf8"/>
+          <rect x="42" y="104" width="32" height="12" rx="3" fill="#7dd3fc"/>
+          <!-- Cánh cửa mở -->
+          <polygon points="86,16 114,24 114,120 86,126" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+          <rect x="92" y="40" width="16" height="10" rx="2" fill="#94a3b8"/>
+          <rect x="92" y="75" width="16" height="12" rx="2" fill="#94a3b8"/>
+          <rect x="92" y="102" width="16" height="10" rx="2" fill="#94a3b8"/>
+        </svg>`,
+
+      // Câu 2C: Cối xay gió
+      windmill: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <ellipse cx="70" cy="126" rx="46" ry="8" fill="#86efac"/>
+          <polygon points="52,124 88,124 80,54 60,54" fill="#d97706" stroke="#92400e" stroke-width="3"/>
+          <path d="M56 56 Q70 36 84 56 Z" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+          <rect x="63" y="96" width="14" height="28" rx="6" fill="#78350f"/>
+          <rect x="64" y="70" width="12" height="12" rx="2" fill="#fef08a" stroke="#78350f" stroke-width="2"/>
+          <!-- Cánh quạt -->
+          <g transform="translate(70,56)">
+            <line x1="-38" y1="-38" x2="38" y2="38" stroke="#78350f" stroke-width="4"/>
+            <line x1="38" y1="-38" x2="-38" y2="38" stroke="#78350f" stroke-width="4"/>
+            <polygon points="-36,-36 -24,-36 -8,-12 -16,-8" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <polygon points="36,-36 36,-24 12,-8 8,-16" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <polygon points="36,36 24,36 8,12 16,8" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <polygon points="-36,36 -36,24 -12,8 -8,16" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <circle cx="0" cy="0" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+          </g>
+        </svg>`,
+
+      // Câu 3: Em bé cúi thấp người che mũi miệng thoát khỏi khói cháy
+      fireEscape: `
+        <svg viewBox="0 0 240 130" class="w-full max-w-[240px] h-auto mx-auto rounded-2xl border-2 border-slate-200 bg-slate-100">
+          <!-- Khói đen ở phía trên -->
+          <path d="M0 0 H240 V42 Q210 56 180 42 Q150 58 120 40 Q90 55 60 38 Q30 52 0 38 Z" fill="#475569"/>
+          <path d="M0 0 H240 V26 Q200 38 160 25 Q120 40 80 24 Q40 36 0 24 Z" fill="#334155"/>
+          <!-- Sàn nhà -->
+          <rect x="0" y="106" width="240" height="24" fill="#cbd5e1"/>
+          <!-- Em bé bò thấp -->
+          <!-- Thân -->
+          <rect x="66" y="74" width="52" height="24" rx="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+          <!-- Chân bò -->
+          <path d="M68 88 L46 98 L34 106" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Tay chống -->
+          <path d="M108 92 L104 108" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+          <!-- Đầu -->
+          <circle cx="132" cy="78" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <!-- Tóc -->
+          <path d="M115 74 Q126 54 148 68 Q144 60 132 59 Q118 60 115 74 Z" fill="#1e293b"/>
+          <!-- Mắt -->
+          <circle cx="138" cy="75" r="2.2" fill="#0f172a"/>
+          <!-- Khăn che mũi miệng -->
+          <path d="M126 83 Q142 80 148 89 Q142 98 126 93 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+          <!-- Mũi tên chỉ lối thoát -->
+          <path d="M174 88 H212 M202 78 L214 88 L202 98" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <text x="172" y="72" font-size="11" font-weight="900" fill="#15803d">LỐI RA</text>
+        </svg>`,
+
+      // Câu 5A & 6A: Cây xanh tán rộng
+      tree: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <ellipse cx="70" cy="124" rx="42" ry="8" fill="#bbf7d0"/>
+          <rect x="61" y="74" width="18" height="48" rx="4" fill="#92400e"/>
+          <path d="M61 92 L46 78 M79 90 L94 76" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="70" cy="48" r="30" fill="#22c55e"/>
+          <circle cx="46" cy="60" r="22" fill="#16a34a"/>
+          <circle cx="94" cy="60" r="22" fill="#16a34a"/>
+          <circle cx="70" cy="62" r="24" fill="#4ade80"/>
+          <circle cx="56" cy="44" r="5" fill="#86efac"/>
+          <circle cx="84" cy="52" r="4" fill="#86efac"/>
+        </svg>`,
+
+      // Câu 5B: Ngọn núi
+      mountain: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <circle cx="106" cy="34" r="14" fill="#fde047"/>
+          <path d="M12 118 L56 44 L96 118 Z" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+          <path d="M52 118 L92 58 L128 118 Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+          <path d="M45 62 L56 44 L67 62 L60 58 L56 64 L51 58 Z" fill="#ffffff"/>
+          <rect x="10" y="116" width="120" height="8" rx="4" fill="#86efac"/>
+        </svg>`,
+
+      // Câu 5C: Tivi màn hình phẳng
+      tv: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <rect x="14" y="28" width="112" height="72" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <rect x="20" y="34" width="100" height="60" rx="4" fill="#38bdf8"/>
+          <!-- Cảnh trên màn hình -->
+          <path d="M20 94 L50 62 L76 94 Z" fill="#0284c7"/>
+          <path d="M62 94 L92 56 L120 94 Z" fill="#0369a1"/>
+          <circle cx="102" cy="48" r="8" fill="#fde047"/>
+          <!-- Chân đế -->
+          <rect x="64" y="100" width="12" height="14" fill="#334155"/>
+          <rect x="44" y="112" width="52" height="7" rx="3.5" fill="#1e293b"/>
+        </svg>`,
+
+      // Câu 6B: Nồi cơm điện
+      riceCooker: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <path d="M36 48 Q70 26 104 48 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+          <rect x="60" y="30" width="20" height="8" rx="4" fill="#64748b"/>
+          <rect x="30" y="48" width="80" height="68" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+          <rect x="20" y="62" width="10" height="22" rx="4" fill="#475569"/>
+          <rect x="110" y="62" width="10" height="22" rx="4" fill="#475569"/>
+          <rect x="52" y="72" width="36" height="26" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <circle cx="62" cy="82" r="4" fill="#ef4444"/>
+          <circle cx="78" cy="82" r="4" fill="#f59e0b"/>
+          <rect x="60" y="90" width="20" height="4" rx="2" fill="#334155"/>
+          <rect x="38" y="116" width="14" height="6" rx="2" fill="#334155"/>
+          <rect x="88" y="116" width="14" height="6" rx="2" fill="#334155"/>
+        </svg>`,
+
+      // Câu 6C: Xe đạp
+      bicycle: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+          <circle cx="36" cy="96" r="24" fill="none" stroke="#1e293b" stroke-width="5"/>
+          <circle cx="36" cy="96" r="5" fill="#64748b"/>
+          <circle cx="104" cy="96" r="24" fill="none" stroke="#1e293b" stroke-width="5"/>
+          <circle cx="104" cy="96" r="5" fill="#64748b"/>
+          <path d="M36 96 L64 96 L88 64 L54 64 Z" fill="none" stroke="#ef4444" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="64" y1="96" x2="52" y2="54" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+          <line x1="44" y1="54" x2="62" y2="54" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="104" y1="96" x2="86" y2="48" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+          <path d="M86 48 L98 44" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <!-- Giỏ xe -->
+          <polygon points="94,54 116,54 112,72 96,72" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+        </svg>`,
+
+      // Câu 7 Hình 1: Nhìn sát vào bóng đèn học đang sáng chói (Sai)
+      lampWrong: `
+        <svg viewBox="0 0 200 135" class="w-full max-w-[200px] h-auto mx-auto rounded-2xl bg-amber-50 border-2 border-amber-200">
+          <!-- Mặt bàn -->
+          <rect x="0" y="108" width="200" height="27" fill="#d97706"/>
+          <!-- Đèn học -->
+          <rect x="28" y="98" width="32" height="10" rx="4" fill="#334155"/>
+          <path d="M44 98 Q36 62 56 46" stroke="#475569" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <polygon points="52,36 78,48 64,68 44,54" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+          <circle cx="72" cy="58" r="8" fill="#fef08a"/>
+          <!-- Tia sáng chói chiếu thẳng vào mắt -->
+          <line x1="82" y1="60" x2="108" y2="62" stroke="#eab308" stroke-width="3" stroke-dasharray="4 3"/>
+          <line x1="80" y1="52" x2="106" y2="48" stroke="#eab308" stroke-width="3" stroke-dasharray="4 3"/>
+          <line x1="80" y1="68" x2="106" y2="74" stroke="#eab308" stroke-width="3" stroke-dasharray="4 3"/>
+          <!-- Bạn nhỏ cúi sát nhìn thẳng vào bóng đèn -->
+          <circle cx="132" cy="64" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <path d="M116 52 Q132 36 150 54 Q146 42 132 42 Q118 42 116 52 Z" fill="#1e293b"/>
+          <path d="M122 62 L128 65 L122 68" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+          <path d="M130 84 L152 108 H114 Z" fill="#ef4444"/>
+        </svg>`,
+
+      // Câu 7 Hình 2: Ngồi học ngay ngắn dưới ánh đèn học (Đúng)
+      lampRight: `
+        <svg viewBox="0 0 200 135" class="w-full max-w-[200px] h-auto mx-auto rounded-2xl bg-sky-50 border-2 border-sky-200">
+          <!-- Mặt bàn -->
+          <rect x="0" y="102" width="200" height="33" fill="#d97706"/>
+          <!-- Đèn học bên trái chiếu xuống vở -->
+          <rect x="22" y="92" width="28" height="10" rx="4" fill="#334155"/>
+          <path d="M36 92 Q32 54 54 44" stroke="#475569" stroke-width="5" fill="none"/>
+          <polygon points="48,38 72,46 62,62 44,52" fill="#3b82f6"/>
+          <polygon points="62,62 96,102 48,102" fill="#fef08a" opacity="0.55"/>
+          <!-- Quyển vở -->
+          <polygon points="66,98 112,98 118,104 60,104" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <!-- Bạn nhỏ ngồi thẳng lưng -->
+          <circle cx="136" cy="52" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <path d="M120 46 Q136 28 152 46 Q146 34 136 34 Q124 34 120 46 Z" fill="#1e293b"/>
+          <circle cx="130" cy="52" r="2" fill="#0f172a"/>
+          <path d="M126 60 Q131 64 136 60" stroke="#9a3412" stroke-width="2" fill="none"/>
+          <rect x="120" y="70" width="32" height="32" rx="8" fill="#22c55e"/>
+          <path d="M122 82 L100 96" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+        </svg>`,
+
+      // Câu 9: Máy thu thanh (Radio)
+      radio: `
+        <svg viewBox="0 0 180 115" class="w-36 h-24 sm:w-44 sm:h-28 mx-auto">
+          <!-- Ăng-ten -->
+          <line x1="138" y1="34" x2="162" y2="12" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="163" cy="11" r="4" fill="#ef4444"/>
+          <!-- Nốt nhạc -->
+          <text x="18" y="28" font-size="18">🎵</text>
+          <text x="108" y="24" font-size="16">🎶</text>
+          <!-- Quai xách -->
+          <path d="M46 38 V26 H134 V38" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Thân máy -->
+          <rect x="24" y="36" width="132" height="68" rx="12" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5"/>
+          <!-- Loa trái -->
+          <circle cx="60" cy="70" r="22" fill="#0f172a" stroke="#e0f2fe" stroke-width="3"/>
+          <circle cx="60" cy="70" r="10" fill="#334155"/>
+          <!-- Màn hình tần số & nút vặn -->
+          <rect x="94" y="48" width="50" height="16" rx="4" fill="#fef08a" stroke="#0369a1" stroke-width="2"/>
+          <line x1="108" y1="48" x2="108" y2="64" stroke="#ef4444" stroke-width="2.5"/>
+          <circle cx="106" cy="82" r="8" fill="#f8fafc" stroke="#0369a1" stroke-width="2.5"/>
+          <circle cx="132" cy="82" r="8" fill="#f8fafc" stroke="#0369a1" stroke-width="2.5"/>
+        </svg>`,
+
+      // Câu 9: Đài phát thanh
+      broadcastStation: `
+        <svg viewBox="0 0 180 115" class="w-36 h-24 sm:w-44 sm:h-28 mx-auto">
+          <!-- Sóng phát thanh -->
+          <path d="M110 24 Q100 18 110 12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M140 24 Q150 18 140 12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M102 28 Q88 18 102 8" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          <path d="M148 28 Q162 18 148 8" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          <!-- Tháp ăng-ten -->
+          <polygon points="116,102 125,22 134,102" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+          <line x1="119" y1="76" x2="131" y2="76" stroke="#dc2626" stroke-width="3"/>
+          <line x1="121" y1="54" x2="129" y2="54" stroke="#dc2626" stroke-width="3"/>
+          <circle cx="125" cy="18" r="5" fill="#ef4444"/>
+          <!-- Tòa nhà đài phát thanh -->
+          <rect x="26" y="42" width="44" height="60" rx="4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>
+          <rect x="70" y="60" width="34" height="42" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/>
+          <!-- Cửa sổ -->
+          <rect x="34" y="52" width="10" height="10" fill="#fef08a"/>
+          <rect x="52" y="52" width="10" height="10" fill="#fef08a"/>
+          <rect x="34" y="70" width="10" height="10" fill="#fef08a"/>
+          <rect x="52" y="70" width="10" height="10" fill="#fef08a"/>
+          <rect x="78" y="70" width="18" height="10" fill="#fef08a"/>
+          <line x1="14" y1="102" x2="166" y2="102" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+
+      // Câu 10 Hình 1: Chạm tay ướt vào ổ điện (Nguy hiểm - đánh dấu X)
+      wetHands: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full bg-rose-50 border-4 border-rose-200">
+          <!-- Ổ điện trên tường -->
+          <rect x="92" y="52" width="24" height="30" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+          <circle cx="100" cy="64" r="2.5" fill="#0f172a"/>
+          <circle cx="108" cy="64" r="2.5" fill="#0f172a"/>
+          <!-- Tia sét cảnh báo -->
+          <polygon points="88,36 80,50 86,50 82,62 94,46 88,46" fill="#eab308" stroke="#b45309" stroke-width="1"/>
+          <!-- Bạn nhỏ đưa tay ướt vào -->
+          <circle cx="46" cy="46" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+          <path d="M33 42 Q46 26 59 42 Z" fill="#1e293b"/>
+          <rect x="36" y="61" width="22" height="34" rx="6" fill="#38bdf8"/>
+          <line x1="56" y1="70" x2="90" y2="66" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+          <!-- Giọt nước nhỏ xuống -->
+          <circle cx="78" cy="78" r="3" fill="#0284c7"/>
+          <circle cx="84" cy="84" r="2.5" fill="#0284c7"/>
+          <rect x="38" y="95" width="8" height="22" rx="3" fill="#1e3a8a"/>
+          <rect x="49" y="95" width="8" height="22" rx="3" fill="#1e3a8a"/>
+        </svg>`,
+
+      // Câu 10 Hình 2: Quạt trần lắp trên cao an toàn (Không đánh dấu X)
+      ceilingFan: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full bg-emerald-50 border-4 border-emerald-200">
+          <!-- Trần nhà -->
+          <rect x="0" y="0" width="140" height="22" fill="#cbd5e1"/>
+          <line x1="70" y1="22" x2="70" y2="48" stroke="#475569" stroke-width="5"/>
+          <!-- Cánh quạt trần -->
+          <ellipse cx="38" cy="52" rx="26" ry="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="102" cy="52" rx="26" ry="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <circle cx="70" cy="52" r="10" fill="#0284c7"/>
+          <!-- Công tắc bật an toàn bên dưới -->
+          <rect x="58" y="88" width="24" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="66" y="96" width="8" height="14" rx="2" fill="#22c55e"/>
+        </svg>`,
+
+      // Câu 10 Hình 3: Cắm quá nhiều phích điện bốc khói (Nguy hiểm - đánh dấu X)
+      overloadSocket: `
+        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full bg-rose-50 border-4 border-rose-200">
+          <!-- Khói bốc lên -->
+          <path d="M62 56 Q52 40 66 28 Q78 20 88 30 Q98 40 84 54 Z" fill="#94a3b8" opacity="0.7"/>
+          <!-- Ổ cắm quá tải -->
+          <rect x="34" y="78" width="72" height="24" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+          <!-- Nhiều dây rối -->
+          <path d="M48 78 Q30 60 22 92" fill="none" stroke="#1e293b" stroke-width="4"/>
+          <path d="M64 78 Q56 54 44 108" fill="none" stroke="#ef4444" stroke-width="4"/>
+          <path d="M78 78 Q92 54 114 96" fill="none" stroke="#1e293b" stroke-width="4"/>
+          <path d="M92 78 Q108 66 118 110" fill="none" stroke="#2563eb" stroke-width="4"/>
+          <!-- Tia lửa điện -->
+          <polygon points="70,56 64,68 70,68 66,78 78,64 72,64" fill="#facc15" stroke="#dc2626" stroke-width="1.5"/>
+        </svg>`,
+
+      // Câu 11 Hình 1: Đá bóng gần tivi và quạt điện (Sai)
+      soccerNearTv: `
+        <svg viewBox="0 0 210 135" class="w-full max-w-[210px] h-auto mx-auto rounded-2xl bg-rose-50 border-2 border-rose-200">
+          <rect x="0" y="106" width="210" height="29" fill="#e2e8f0"/>
+          <!-- Tivi bên phải -->
+          <rect x="136" y="54" width="60" height="40" rx="5" fill="#1e293b"/>
+          <rect x="141" y="59" width="50" height="30" rx="2" fill="#38bdf8"/>
+          <rect x="160" y="94" width="12" height="12" fill="#334155"/>
+          <!-- Quạt máy -->
+          <circle cx="112" cy="54" r="16" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="112" y1="70" x2="112" y2="104" stroke="#475569" stroke-width="4"/>
+          <rect x="100" y="102" width="24" height="6" rx="3" fill="#334155"/>
+          <!-- Bạn nhỏ đá bóng -->
+          <circle cx="40" cy="46" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+          <rect x="30" y="60" width="20" height="26" rx="5" fill="#f59e0b"/>
+          <line x1="36" y1="86" x2="32" y2="108" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+          <line x1="46" y1="86" x2="64" y2="96" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+          <!-- Quả bóng bay về phía Tivi -->
+          <path d="M68 88 Q98 54 132 64" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="128" cy="64" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="128" cy="64" r="3.5" fill="#0f172a"/>
+        </svg>`,
+
+      // Câu 11 Hình 2: Rút điện lau chùi quạt cẩn thận (Đúng)
+      cleanFan: `
+        <svg viewBox="0 0 210 135" class="w-full max-w-[210px] h-auto mx-auto rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+          <rect x="0" y="104" width="210" height="31" fill="#fde68a"/>
+          <!-- Bố bên trái -->
+          <circle cx="54" cy="42" r="16" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+          <path d="M39 38 Q54 20 69 38 Z" fill="#1e293b"/>
+          <rect x="38" y="58" width="32" height="46" rx="8" fill="#3b82f6"/>
+          <!-- Quạt đã rút điện ở giữa -->
+          <circle cx="104" cy="66" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <line x1="104" y1="88" x2="104" y2="104" stroke="#475569" stroke-width="5"/>
+          <rect x="88" y="100" width="32" height="8" rx="4" fill="#334155"/>
+          <!-- Dây phích cắm rút ra để gọn -->
+          <path d="M120 104 Q134 114 146 108" fill="none" stroke="#1e293b" stroke-width="3"/>
+          <rect x="145" y="104" width="10" height="7" rx="2" fill="#475569"/>
+          <!-- Khăn lau -->
+          <rect x="86" y="56" width="18" height="14" rx="4" fill="#f43f5e"/>
+          <!-- Con bên phải -->
+          <circle cx="156" cy="52" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+          <path d="M143 48 Q156 32 169 48 Z" fill="#1e293b"/>
+          <rect x="142" y="66" width="28" height="38" rx="8" fill="#22c55e"/>
+          <line x1="144" y1="78" x2="122" y2="74" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+        </svg>`,
+
+      // Câu 12: Đèn học có đánh số 1, 2, 3, 4 chỉ rõ bộ phận
+      deskLampDiagram: `
+        <svg viewBox="0 0 360 260" class="w-full max-w-[360px] h-auto mx-auto">
+          <!-- Mặt bàn nhẹ -->
+          <ellipse cx="180" cy="236" rx="115" ry="12" fill="#e2e8f0"/>
+          <!-- Dây điện -->
+          <path d="M214 226 Q256 232 268 218 Q282 206 296 220" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <!-- ① Đế đèn -->
+          <path d="M128 232 Q132 204 176 204 Q220 204 224 232 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <rect x="164" y="196" width="20" height="10" rx="4" fill="#f59e0b"/>
+          <!-- ② Thân đèn (cổ cong) -->
+          <path d="M188 206 Q204 128 174 78" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+          <path d="M188 206 Q204 128 174 78" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <!-- ④ Chụp đèn -->
+          <path d="M168 62 L116 90 L146 136 L190 92 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="131" cy="113" rx="14" ry="28" transform="rotate(-32 131 113)" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+          <!-- ③ Bóng đèn bên trong -->
+          <circle cx="139" cy="108" r="14" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+          <path d="M134 104 Q139 98 144 104" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- MŨI TÊN & SỐ ① (Đế đèn) -->
+          <line x1="72" y1="220" x2="124" y2="220" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="126" cy="220" r="4" fill="#ef4444"/>
+          <circle cx="52" cy="220" r="17" fill="#ef4444"/>
+          <text x="52" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">1</text>
+
+          <!-- MŨI TÊN & SỐ ② (Thân đèn) -->
+          <line x1="274" y1="146" x2="202" y2="146" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="199" cy="146" r="4" fill="#0284c7"/>
+          <circle cx="294" cy="146" r="17" fill="#0284c7"/>
+          <text x="294" y="152" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">2</text>
+
+          <!-- MŨI TÊN & SỐ ③ (Bóng đèn) -->
+          <line x1="72" y1="126" x2="125" y2="112" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="128" cy="111" r="4" fill="#d97706"/>
+          <circle cx="52" cy="126" r="17" fill="#d97706"/>
+          <text x="52" y="132" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">3</text>
+
+          <!-- MŨI TÊN & SỐ ④ (Chụp đèn) -->
+          <line x1="258" y1="54" x2="176" y2="72" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="173" cy="73" r="4" fill="#16a34a"/>
+          <circle cx="278" cy="54" r="17" fill="#16a34a"/>
+          <text x="278" y="60" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">4</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 3. DỮ LIỆU ĐẦY ĐỦ 13 CÂU HỎI & ĐÁP ÁN CHÍNH XÁC
+    // =========================================================================
+    const BASE_QUESTIONS = [
+      // === TRANG 1 (CÂU 1–7) ===
+      {
+        id: 1,
+        page: 1,
+        type: 'mcq',
+        prompt: 'Sản phẩm công nghệ là gì?',
+        options: [
+          { key: 'a', text: 'Là những sản phẩm có sẵn trong tự nhiên.' },
+          { key: 'b', text: 'Là những sản phẩm do con người săn bắt, hái lượm.' },
+          { key: 'c', text: 'Là những sản phẩm được làm ra để phục vụ con người.' }
+        ],
+        answer: 'c',
+        explanation: 'Sản phẩm công nghệ là những sản phẩm do con người làm ra để phục vụ đời sống con người.'
+      },
+      {
+        id: 2,
+        page: 1,
+        type: 'image-mcq',
+        prompt: 'Những sản phẩm công nghệ dưới đây, đâu là sản phẩm thường được sử dụng trong gia đình?',
+        options: [
+          { key: 'A', label: 'A', svg: 'robot', caption: 'Robot' },
+          { key: 'B', label: 'B', svg: 'fridge', caption: 'Tủ lạnh' },
+          { key: 'C', label: 'C', svg: 'windmill', caption: 'Cối xay gió' }
+        ],
+        answer: 'B',
+        explanation: 'Tủ lạnh (B) là sản phẩm công nghệ quen thuộc thường dùng trong gia đình để bảo quản thức ăn.'
+      },
+      {
+        id: 3,
+        page: 1,
+        type: 'mcq',
+        svg: 'fireEscape',
+        prompt: 'Khi trong nhà có cháy và nhiều khói, em nên làm gì để thoát hiểm?',
+        options: [
+          { key: 'a', text: 'Đi thẳng người, chạy nhanh và tìm nơi trú ẩn an toàn.' },
+          { key: 'b', text: 'Tìm nơi trú ẩn ở góc nhà, tránh xa cửa sổ.' },
+          { key: 'c', text: 'Cúi thấp người, che mũi miệng và tìm lối ra ngoài.' }
+        ],
+        answer: 'c',
+        explanation: 'Khói độc thường bay lên cao, nên bé cần cúi thấp người, lấy khăn che mũi miệng và nhanh chóng tìm lối ra ngoài.'
+      },
+      {
+        id: 4,
+        page: 1,
+        type: 'mcq',
+        prompt: 'Máy thu thanh có tác dụng gì?',
+        options: [
+          { key: 'a', text: 'Giúp chiếu sáng đồ vật trong nhà.' },
+          { key: 'b', text: 'Giúp nghe các chương trình phát thanh.' },
+          { key: 'c', text: 'Giúp xem các chương trình truyền hình.' }
+        ],
+        answer: 'b',
+        explanation: 'Máy thu thanh (chiếc radio) giúp chúng ta nghe các chương trình phát thanh.'
+      },
+      {
+        id: 5,
+        page: 1,
+        type: 'image-mcq',
+        prompt: 'Các hình ảnh dưới đây, đâu là sản phẩm công nghệ thường được dùng trong gia đình?',
+        options: [
+          { key: 'A', label: 'A', svg: 'tree', caption: 'Cây xanh' },
+          { key: 'B', label: 'B', svg: 'mountain', caption: 'Ngọn núi' },
+          { key: 'C', label: 'C', svg: 'tv', caption: 'Tivi' }
+        ],
+        answer: 'C',
+        explanation: 'Chiếc Tivi (C) là sản phẩm công nghệ thường dùng trong gia đình. Cây xanh và ngọn núi là đối tượng tự nhiên.'
+      },
+      {
+        id: 6,
+        page: 1,
+        type: 'image-mcq',
+        prompt: 'Các hình ảnh dưới đây, đối tượng nào là đối tượng tự nhiên?',
+        options: [
+          { key: 'A', label: 'A', svg: 'tree', caption: 'Cây xanh' },
+          { key: 'B', label: 'B', svg: 'riceCooker', caption: 'Nồi cơm điện' },
+          { key: 'C', label: 'C', svg: 'bicycle', caption: 'Xe đạp' }
+        ],
+        answer: 'A',
+        explanation: 'Cây xanh (A) có sẵn trong thiên nhiên nên là đối tượng tự nhiên. Nồi cơm điện và xe đạp là sản phẩm công nghệ.'
+      },
+      {
+        id: 7,
+        page: 1,
+        type: 'tf-image',
+        prompt: 'Đúng ghi Đ, sai ghi S vào ô trống. Việc làm nào đúng, việc làm nào sai?',
+        items: [
+          { key: 'img1', svg: 'lampWrong', caption: 'Nhìn sát vào bóng đèn đang sáng', answer: 'S' },
+          { key: 'img2', svg: 'lampRight', caption: 'Ngồi học ngay ngắn dưới ánh đèn học', answer: 'Đ' }
+        ],
+        explanation: 'Nhìn thẳng sát vào bóng đèn đang sáng sẽ hại mắt (S). Ngồi học ngay ngắn dưới ánh đèn học là việc làm đúng (Đ).'
+      },
+
+      // === TRANG 2 (CÂU 8–13) ===
+      {
+        id: 8,
+        page: 2,
+        type: 'tf-text',
+        prompt: 'Đúng ghi Đ, sai ghi S vào ô trống. Đâu là tác dụng chính của đèn học?',
+        items: [
+          { key: 't1', text: 'Báo thức, làm đồ dùng học tập.', answer: 'S' },
+          { key: 't2', text: 'Cung cấp ánh sáng, bảo vệ mắt.', answer: 'Đ' }
+        ],
+        explanation: 'Tác dụng chính của đèn học là cung cấp ánh sáng và bảo vệ mắt khi học tập (Đ), không phải để báo thức (S).'
+      },
+      {
+        id: 9,
+        page: 2,
+        type: 'matching',
+        prompt: 'Em hãy nối đúng vai trò của đài phát thanh, máy thu thanh.',
+        topItems: [
+          { key: 'radio', label: 'Máy thu thanh', svg: 'radio' },
+          { key: 'station', label: 'Đài phát thanh', svg: 'broadcastStation' }
+        ],
+        bottomItems: [
+          { key: 'a', text: 'a. Sản xuất chương trình và phát tín hiệu truyền thanh qua ăng-ten.' },
+          { key: 'b', text: 'b. Thu nhận các tín hiệu và phát âm thanh qua loa.' }
+        ],
+        answer: { radio: 'b', station: 'a' },
+        explanation: 'Đài phát thanh sản xuất chương trình và phát tín hiệu qua ăng-ten (a). Máy thu thanh thu nhận tín hiệu và phát âm thanh qua loa (b).'
+      },
+      {
+        id: 10,
+        page: 2,
+        type: 'mark-x',
+        prompt: 'Em hãy đánh dấu X vào ô trống dưới hình ảnh em cho là không đúng về an toàn khi sử dụng đồ công nghệ trong gia đình.',
+        items: [
+          { key: 'h1', svg: 'wetHands', caption: 'Chạm tay ướt vào đồ điện đang bật', shouldMark: true },
+          { key: 'h2', svg: 'ceilingFan', caption: 'Quạt trần lắp trên cao, sử dụng bình thường', shouldMark: false },
+          { key: 'h3', svg: 'overloadSocket', caption: 'Cắm quá nhiều phích điện chung một ổ bốc khói', shouldMark: true }
+        ],
+        explanation: 'Chạm tay ướt vào đồ điện (Hình 1) và cắm quá nhiều phích điện bốc khói (Hình 3) rất nguy hiểm nên cần đánh dấu X.'
+      },
+      {
+        id: 11,
+        page: 2,
+        type: 'tf-image',
+        prompt: 'Đúng ghi Đ, sai ghi S vào ô trống dưới mỗi hình ảnh sau: Việc làm nào đúng, việc làm nào sai?',
+        items: [
+          { key: 'img1', svg: 'soccerNearTv', caption: 'Đá bóng gần tivi và quạt điện', answer: 'S' },
+          { key: 'img2', svg: 'cleanFan', caption: 'Rút điện rồi lau chùi quạt cẩn thận', answer: 'Đ' }
+        ],
+        explanation: 'Đá bóng gần tivi, quạt điện dễ làm hỏng đồ và gây nguy hiểm (S). Rút điện trước khi lau chùi quạt là rất an toàn (Đ).'
+      },
+      {
+        id: 12,
+        page: 2,
+        type: 'lamp-parts',
+        prompt: 'Em hãy điền tên các bộ phận chính của đèn học vào hình dưới đây?',
+        wordBank: ['Chụp đèn', 'Đế đèn', 'Bóng đèn', 'Thân đèn'],
+        slots: [
+          { num: 1, color: 'bg-red-500', answer: 'Đế đèn' },
+          { num: 2, color: 'bg-sky-600', answer: 'Thân đèn' },
+          { num: 3, color: 'bg-amber-600', answer: 'Bóng đèn' },
+          { num: 4, color: 'bg-emerald-600', answer: 'Chụp đèn' }
+        ],
+        explanation: 'Các bộ phận chính của đèn học: ① Đế đèn, ② Thân đèn, ③ Bóng đèn, ④ Chụp đèn.'
+      },
+      {
+        id: 13,
+        page: 2,
+        type: 'mcq',
+        prompt: 'Tác dụng của máy thu thanh là:',
+        options: [
+          { key: 'a', text: 'Xem tin tức, thông tin giải trí và một số chương trình giáo dục.' },
+          { key: 'b', text: 'Nghe tin tức, thông tin giải trí và một số chương trình giáo dục.' },
+          { key: 'c', text: 'Chơi game, lướt mạng xã hội, tìm kiếm thông tin trên mạng.' }
+        ],
+        answer: 'b',
+        explanation: 'Máy thu thanh dùng để nghe tin tức, thông tin giải trí và các chương trình giáo dục.'
+      }
+    ];
+
+    // =========================================================================
+    // 4. TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    let questions = JSON.parse(JSON.stringify(BASE_QUESTIONS));
+    let answers = {};
+    let isSubmitted = false;
+    let gradedResults = {}; // { qId: true/false }
+    let currentFilter = 'all';
+
+    // Trạng thái riêng cho Câu 9 (nối câu)
+    let matchSelection = null; // { side: 'top'|'bottom', key: string }
+
+    // Trạng thái riêng cho Câu 12 (ô đang chọn để điền từ)
+    let activeLampSlot = 1;
+
+    function initAnswers() {
+      answers = {
+        1: null,
+        2: null,
+        3: null,
+        4: null,
+        5: null,
+        6: null,
+        7: { img1: null, img2: null },
+        8: { t1: null, t2: null },
+        9: { radio: null, station: null },
+        10: { h1: false, h2: false, h3: false, touched: false },
+        11: { img1: null, img2: null },
+        12: { 1: null, 2: null, 3: null, 4: null },
+        13: null
+      };
+      matchSelection = null;
+      activeLampSlot = 1;
+    }
+
+    // Kiểm tra 1 câu đã được bé làm chưa
+    function isQuestionAnswered(qId) {
+      const a = answers[qId];
+      if (!a) return false;
+      if ([1, 2, 3, 4, 5, 6, 13].includes(qId)) return a !== null;
+      if (qId === 7 || qId === 11) return a.img1 !== null && a.img2 !== null;
+      if (qId === 8) return a.t1 !== null && a.t2 !== null;
+      if (qId === 9) return a.radio !== null && a.station !== null;
+      if (qId === 10) return a.touched || a.h1 || a.h2 || a.h3;
+      if (qId === 12) return a[1] && a[2] && a[3] && a[4];
+      return false;
+    }
+
+    function updateProgress() {
+      let done = 0;
+      for (let i = 1; i <= 13; i++) {
+        if (isQuestionAnswered(i)) done++;
+      }
+      const pct = Math.round((done / 13) * 100);
+      document.getElementById('progress-text').textContent = `Đã làm ${done}/13 câu`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('floating-progress').textContent = `Đã làm ${done}/13 câu`;
+    }
+
+    // =========================================================================
+    // 5. RENDER GIAO DIỆN 13 CÂU HỎI
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      let visibleCount = 0;
+
+      questions.forEach((q) => {
+        // Lọc theo tab
+        if (currentFilter === 'page1' && q.page !== 1) return;
+        if (currentFilter === 'page2' && q.page !== 2) return;
+        if (currentFilter === 'wrong' && (!isSubmitted || gradedResults[q.id] === true)) return;
+
+        visibleCount++;
+        const card = document.createElement('article');
+        card.id = `q-card-${q.id}`;
+        let gradedClass = '';
+        if (isSubmitted) {
+          gradedClass = gradedResults[q.id] ? 'graded-correct' : 'graded-wrong';
+        }
+        card.className = `question-card p-4 sm:p-6 ${gradedClass}`;
+
+        // Nhãn trạng thái Đúng / Sai sau khi nộp
+        let statusBadge = '';
+        if (isSubmitted) {
+          statusBadge = gradedResults[q.id]
+            ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-black text-xs sm:text-sm border border-emerald-300">✅ Đúng rồi!</span>`
+            : `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-black text-xs sm:text-sm border border-rose-300">❌ Chưa đúng!</span>`;
+        }
+
+        const pageBadge = `<span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs">Trang ${q.page}</span>`;
+
+        let bodyHtml = '';
+        if (q.type === 'mcq') bodyHtml = renderMcq(q);
+        else if (q.type === 'image-mcq') bodyHtml = renderImageMcq(q);
+        else if (q.type === 'tf-image') bodyHtml = renderTfImage(q);
+        else if (q.type === 'tf-text') bodyHtml = renderTfText(q);
+        else if (q.type === 'matching') bodyHtml = renderMatching(q);
+        else if (q.type === 'mark-x') bodyHtml = renderMarkX(q);
+        else if (q.type === 'lamp-parts') bodyHtml = renderLampParts(q);
+
+        // Giải thích ngắn khi đã nộp bài (đặc biệt nổi bật khi làm sai)
+        let feedbackHtml = '';
+        if (isSubmitted) {
+          const isOk = gradedResults[q.id];
+          feedbackHtml = `
+            <div class="mt-4 p-3.5 rounded-2xl border-2 ${isOk ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-950'} text-sm font-bold">
+              <span class="font-black">${isOk ? '🌟 Ghi nhớ:' : '💡 Đáp án đúng:'}</span> ${q.explanation}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-black text-sm shadow-sm">Câu ${q.id}</span>
+              ${pageBadge}
+            </div>
+            ${statusBadge}
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-4 leading-snug">${q.prompt}</h3>
+          ${bodyHtml}
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (visibleCount === 0 && currentFilter === 'wrong') {
+        container.innerHTML = `
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-8 text-center">
+            <div class="text-5xl mb-2">🏆</div>
+            <h3 class="text-xl font-black text-emerald-800">Bé làm đúng hết tất cả các câu rồi!</h3>
+            <p class="text-emerald-700 font-bold mt-1">Không có câu nào bị sai cả, giỏi quá đi!</p>
+          </div>
+        `;
+      }
+
+      // Vẽ lại đường nối SVG cho Câu 9 sau khi DOM đã render
+      requestAnimationFrame(() => drawMatchingLines());
+      updateProgress();
+    }
+
+    // --- Render Trắc nghiệm chữ ---
+    function renderMcq(q) {
+      const selected = answers[q.id];
+      const imgBlock = q.svg ? `<div class="mb-4">${SVGS[q.svg]}</div>` : '';
+      const opts = q.options.map((opt) => {
+        const isSel = selected === opt.key;
+        let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-slate-800';
+        if (isSubmitted) {
+          if (opt.key === q.answer) {
+            cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 ring-2 ring-emerald-300';
+          } else if (isSel && opt.key !== q.answer) {
+            cls = 'bg-rose-100 border-rose-500 text-rose-900';
+          } else {
+            cls = 'bg-slate-50 border-slate-200 opacity-65';
+          }
+        } else if (isSel) {
+          cls = 'bg-blue-100 border-blue-500 text-blue-950 ring-2 ring-blue-300';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectMcq(${q.id}, '${opt.key}')"
+            ${isSubmitted ? 'disabled' : ''}
+            class="btn-kid w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3 font-bold text-sm sm:text-base ${cls}"
+          >
+            <span class="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm shrink-0 ${isSel ? 'bg-blue-600 text-white' : 'bg-white border-2 border-slate-300 text-slate-700'}">
+              ${opt.key}
+            </span>
+            <span class="pt-0.5">${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `${imgBlock}<div class="space-y-2.5">${opts}</div>`;
+    }
+
+    // --- Render Trắc nghiệm hình ảnh ---
+    function renderImageMcq(q) {
+      const selected = answers[q.id];
+      const opts = q.options.map((opt) => {
+        const isSel = selected === opt.key;
+        let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40';
+        if (isSubmitted) {
+          if (opt.key === q.answer) {
+            cls = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-300';
+          } else if (isSel && opt.key !== q.answer) {
+            cls = 'bg-rose-50 border-rose-500';
+          } else {
+            cls = 'bg-slate-50 border-slate-200 opacity-60';
+          }
+        } else if (isSel) {
+          cls = 'bg-blue-50 border-blue-500 ring-2 ring-blue-300';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectMcq(${q.id}, '${opt.key}')"
+            ${isSubmitted ? 'disabled' : ''}
+            class="btn-kid p-3 sm:p-4 rounded-2xl border-2 flex flex-col items-center gap-2 ${cls}"
+          >
+            ${SVGS[opt.svg]}
+            <div class="flex items-center gap-2 mt-1">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm ${isSel ? 'bg-blue-600 text-white' : 'bg-white border-2 border-slate-300 text-slate-800'}">
+                ${opt.label}
+              </span>
+              <span class="font-extrabold text-sm text-slate-700">${opt.caption}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${opts}</div>`;
+    }
+
+    // --- Render Đúng/Sai với 2 hình ảnh (Câu 7 & 11) ---
+    function renderTfImage(q) {
+      const ans = answers[q.id];
+      const cards = q.items.map((item) => {
+        const val = ans[item.key];
+        let itemResult = '';
+        if (isSubmitted) {
+          const ok = val === item.answer;
+          itemResult = ok
+            ? `<div class="text-xs font-black text-emerald-600 mt-1">✅ Đúng (${item.answer})</div>`
+            : `<div class="text-xs font-black text-rose-600 mt-1">❌ Sai — Đáp án đúng: ${item.answer}</div>`;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col items-center text-center">
+            ${SVGS[item.svg]}
+            <p class="mt-2.5 text-xs sm:text-sm font-bold text-slate-600">${item.caption}</p>
+            <div class="mt-3 flex gap-3 w-full justify-center">
+              ${['Đ', 'S'].map((choice) => {
+                const isSel = val === choice;
+                let btnCls = 'bg-white border-slate-300 text-slate-700 hover:border-blue-400';
+                if (isSel) {
+                  btnCls = choice === 'Đ'
+                    ? 'bg-emerald-500 border-emerald-600 text-white shadow'
+                    : 'bg-rose-500 border-rose-600 text-white shadow';
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="selectTf(${q.id}, '${item.key}', '${choice}')"
+                    ${isSubmitted ? 'disabled' : ''}
+                    class="btn-kid w-14 h-12 rounded-xl border-2 font-black text-lg ${btnCls}"
+                  >${choice}</button>
+                `;
+              }).join('')}
+            </div>
+            ${itemResult}
+          </div>
+        `;
+      }).join('');
+
+      return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${cards}</div>`;
+    }
+
+    // --- Render Đúng/Sai dạng chữ (Câu 8) ---
+    function renderTfText(q) {
+      const ans = answers[q.id];
+      const rows = q.items.map((item) => {
+        const val = ans[item.key];
+        let badge = '';
+        if (isSubmitted) {
+          const ok = val === item.answer;
+          badge = ok
+            ? `<span class="text-xs font-black text-emerald-600">✅ Đúng</span>`
+            : `<span class="text-xs font-black text-rose-600">❌ Đáp án: ${item.answer}</span>`;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="font-bold text-slate-800 text-sm sm:text-base">• ${item.text} ${badge}</div>
+            <div class="flex gap-2.5 shrink-0">
+              ${['Đ', 'S'].map((choice) => {
+                const isSel = val === choice;
+                let btnCls = 'bg-white border-slate-300 text-slate-700 hover:border-blue-400';
+                if (isSel) {
+                  btnCls = choice === 'Đ'
+                    ? 'bg-emerald-500 border-emerald-600 text-white shadow'
+                    : 'bg-rose-500 border-rose-600 text-white shadow';
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="selectTf(${q.id}, '${item.key}', '${choice}')"
+                    ${isSubmitted ? 'disabled' : ''}
+                    class="btn-kid w-12 h-11 rounded-xl border-2 font-black text-base ${btnCls}"
+                  >${choice}</button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `<div class="space-y-3">${rows}</div>`;
+    }
+
+    // --- Render Câu 9: Nối câu tương tác có vẽ đường cong SVG ---
+    function renderMatching(q) {
+      const topCards = q.topItems.map((item) => {
+        const isActive = matchSelection && matchSelection.side === 'top' && matchSelection.key === item.key;
+        const isConnected = answers[9][item.key] !== null;
+        return `
+          <button
+            type="button"
+            id="match-top-${item.key}"
+            onclick="handleMatchClick('top', '${item.key}')"
+            ${isSubmitted ? 'disabled' : ''}
+            class="relative btn-kid p-3 pb-5 rounded-2xl border-2 flex flex-col items-center text-center transition ${
+              isActive
+                ? 'bg-blue-50 border-blue-500 ring-4 ring-blue-200 anchor-active'
+                : isConnected
+                  ? 'bg-sky-50/70 border-sky-400'
+                  : 'bg-slate-50 border-slate-200 hover:border-blue-300'
+            }"
+          >
+            ${SVGS[item.svg]}
+            <span class="mt-1.5 font-black text-sm sm:text-base text-blue-900">${item.label}</span>
+            <span id="anchor-top-${item.key}" class="anchor-dot absolute -bottom-3 left-1/2 -translate-x-1/2"></span>
+          </button>
+        `;
+      }).join('');
+
+      const bottomCards = q.bottomItems.map((item) => {
+        const isActive = matchSelection && matchSelection.side === 'bottom' && matchSelection.key === item.key;
+        const isConnected = Object.values(answers[9]).includes(item.key);
+        return `
+          <button
+            type="button"
+            id="match-bottom-${item.key}"
+            onclick="handleMatchClick('bottom', '${item.key}')"
+            ${isSubmitted ? 'disabled' : ''}
+            class="relative btn-kid p-3.5 pt-5 rounded-2xl border-2 text-left font-bold text-xs sm:text-sm text-slate-800 transition ${
+              isActive
+                ? 'bg-blue-50 border-blue-500 ring-4 ring-blue-200 anchor-active'
+                : isConnected
+                  ? 'bg-sky-50/70 border-sky-400'
+                  : 'bg-slate-50 border-slate-200 hover:border-blue-300'
+            }"
+          >
+            <span id="anchor-bottom-${item.key}" class="anchor-dot absolute -top-3 left-1/2 -translate-x-1/2"></span>
+            ${item.text}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-sky-700 bg-sky-50 px-3 py-2 rounded-xl border border-sky-200">
+          <span>👆 Bấm chọn 1 hình ở trên rồi bấm vào 1 ô ở dưới để nối đường!</span>
+          ${!isSubmitted ? `
+            <button type="button" onclick="clearMatching()" class="btn-kid px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 hover:bg-sky-100 font-extrabold text-xs">
+              🗑️ Xóa đường nối
+            </button>
+          ` : ''}
+        </div>
+        <div id="matching-area" class="relative select-none py-1">
+          <svg id="matching-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+          <div class="grid grid-cols-2 gap-3 sm:gap-8 mb-14 sm:mb-16 relative z-20">
+            ${topCards}
+          </div>
+          <div class="grid grid-cols-2 gap-3 sm:gap-8 relative z-20">
+            ${bottomCards}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Render Câu 10: Đánh dấu X ---
+    function renderMarkX(q) {
+      const ans = answers[q.id];
+      const cards = q.items.map((item) => {
+        const isChecked = ans[item.key];
+        let hint = '';
+        if (isSubmitted) {
+          const ok = isChecked === item.shouldMark;
+          hint = ok
+            ? `<div class="text-xs font-black text-emerald-600 mt-1">✅ Chính xác</div>`
+            : `<div class="text-xs font-black text-rose-600 mt-1">${item.shouldMark ? '❌ Cần đánh dấu X' : '❌ Không đánh dấu X'}</div>`;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col items-center text-center">
+            ${SVGS[item.svg]}
+            <p class="mt-2 text-xs font-bold text-slate-600 min-h-[2.2rem]">${item.caption}</p>
+            <button
+              type="button"
+              onclick="toggleMarkX('${item.key}')"
+              ${isSubmitted ? 'disabled' : ''}
+              class="btn-kid mt-2 w-14 h-14 rounded-2xl border-4 flex items-center justify-center text-3xl font-black transition ${
+                isChecked
+                  ? 'bg-rose-50 border-rose-500 text-rose-600 shadow-inner'
+                  : 'bg-white border-slate-300 text-transparent hover:border-rose-300'
+              }"
+              aria-label="Đánh dấu X"
+            >
+              X
+            </button>
+            ${hint}
+          </div>
+        `;
+      }).join('');
+
+      return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">${cards}</div>`;
+    }
+
+    // --- Render Câu 12: Điền bộ phận đèn học bằng Ngân hàng từ ---
+    function renderLampParts(q) {
+      const ans = answers[12];
+      const usedWords = Object.values(ans).filter(Boolean);
+
+      const bankButtons = q.wordBank.map((word) => {
+        const isUsed = usedWords.includes(word);
+        return `
+          <button
+            type="button"
+            onclick="pickLampWord('${word}')"
+            ${isSubmitted || isUsed ? 'disabled' : ''}
+            class="btn-kid px-4 py-2 rounded-xl border-2 font-extrabold text-sm sm:text-base transition ${
+              isUsed
+                ? 'bg-slate-100 border-slate-200 text-slate-400 line-through cursor-not-allowed'
+                : 'bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200 shadow-sm'
+            }"
+          >${word}</button>
+        `;
+      }).join('');
+
+      const slotRows = q.slots.map((slot) => {
+        const val = ans[slot.num];
+        const isActive = !isSubmitted && activeLampSlot === slot.num;
+        let statusCls = isActive
+          ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200'
+          : 'border-slate-300 bg-white hover:border-blue-300';
+
+        let rightBadge = '';
+        if (isSubmitted) {
+          const ok = val === slot.answer;
+          statusCls = ok ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50';
+          rightBadge = ok
+            ? `<span class="text-xs font-black text-emerald-600">✅</span>`
+            : `<span class="text-xs font-black text-rose-600">→ ${slot.answer}</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="clickLampSlot(${slot.num})"
+            ${isSubmitted ? 'disabled' : ''}
+            class="btn-kid w-full p-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 text-left ${statusCls}"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full ${slot.color} text-white font-black flex items-center justify-center text-sm shrink-0">
+                ${slot.num}
+              </span>
+              <span class="font-extrabold text-sm sm:text-base ${val ? 'text-slate-900' : 'text-slate-400'}">
+                ${val || 'Bấm để chọn từ...'}
+              </span>
+            </div>
+            ${val && !isSubmitted ? '<span class="text-xs font-bold text-slate-400">✕</span>' : rightBadge}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-6 bg-slate-50 rounded-2xl border-2 border-slate-200 p-2">
+            ${SVGS.deskLampDiagram}
+          </div>
+          <div class="md:col-span-6 space-y-3">
+            <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-amber-200">
+              <div class="text-xs font-black text-amber-800 uppercase mb-2">📦 Ngân hàng từ (bấm để điền):</div>
+              <div class="flex flex-wrap gap-2">${bankButtons}</div>
+            </div>
+            <div class="space-y-2">
+              ${slotRows}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG
+    // =========================================================================
+    function selectMcq(qId, key) {
+      if (isSubmitted) return;
+      playClick();
+      answers[qId] = key;
+      renderQuiz();
+    }
+
+    function selectTf(qId, itemKey, choice) {
+      if (isSubmitted) return;
+      playClick();
+      answers[qId][itemKey] = choice;
+      renderQuiz();
+    }
+
+    function toggleMarkX(itemKey) {
+      if (isSubmitted) return;
+      playClick();
+      answers[10][itemKey] = !answers[10][itemKey];
+      answers[10].touched = true;
+      renderQuiz();
+    }
+
+    // --- Tương tác Nối câu (Câu 9) ---
+    function handleMatchClick(side, key) {
+      if (isSubmitted) return;
+      if (!matchSelection) {
+        playClick();
+        matchSelection = { side, key };
+        renderQuiz();
+        return;
+      }
+
+      if (matchSelection.side === side) {
+        // Bấm cùng hàng -> đổi lựa chọn
+        playClick();
+        matchSelection = matchSelection.key === key ? null : { side, key };
+        renderQuiz();
+        return;
+      }
+
+      // Nối giữa top và bottom
+      const topKey = side === 'top' ? key : matchSelection.key;
+      const bottomKey = side === 'bottom' ? key : matchSelection.key;
+
+      // Nếu bottomKey đã nối với top khác thì gỡ nối cũ để tránh trùng
+      Object.keys(answers[9]).forEach((tk) => {
+        if (answers[9][tk] === bottomKey) answers[9][tk] = null;
+      });
+      answers[9][topKey] = bottomKey;
+      matchSelection = null;
+      playConnect();
+      renderQuiz();
+    }
+
+    function clearMatching() {
+      if (isSubmitted) return;
+      playClick();
+      answers[9] = { radio: null, station: null };
+      matchSelection = null;
+      renderQuiz();
+    }
+
+    function drawMatchingLines() {
+      const area = document.getElementById('matching-area');
+      const svg = document.getElementById('matching-svg');
+      if (!area || !svg) return;
+
+      const areaRect = area.getBoundingClientRect();
+      if (areaRect.width === 0) return;
+
+      svg.innerHTML = '';
+
+      const drawCurve = (topKey, bottomKey, color, dashed = false) => {
+        const topDot = document.getElementById(`anchor-top-${topKey}`);
+        const botDot = document.getElementById(`anchor-bottom-${bottomKey}`);
+        if (!topDot || !botDot) return;
+
+        const r1 = topDot.getBoundingClientRect();
+        const r2 = botDot.getBoundingClientRect();
+        const x1 = r1.left + r1.width / 2 - areaRect.left;
+        const y1 = r1.top + r1.height / 2 - areaRect.top;
+        const x2 = r2.left + r2.width / 2 - areaRect.left;
+        const y2 = r2.top + r2.height / 2 - areaRect.top;
+        const midY = (y1 + y2) / 2;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', dashed ? '3.5' : '4.5');
+        path.setAttribute('stroke-linecap', 'round');
+        if (dashed) path.setAttribute('stroke-dasharray', '8 6');
+        svg.appendChild(path);
+      };
+
+      const q9 = BASE_QUESTIONS.find((q) => q.id === 9);
+      Object.entries(answers[9]).forEach(([topKey, bottomKey]) => {
+        if (!bottomKey) return;
+        let color = '#2563eb';
+        if (isSubmitted) {
+          color = q9.answer[topKey] === bottomKey ? '#16a34a' : '#ef4444';
+        }
+        drawCurve(topKey, bottomKey, color, false);
+      });
+
+      // Nếu đã nộp bài và nối sai -> vẽ thêm đường đúng màu xanh lá nét đứt
+      if (isSubmitted && !gradedResults[9]) {
+        Object.entries(q9.answer).forEach(([topKey, bottomKey]) => {
+          if (answers[9][topKey] !== bottomKey) {
+            drawCurve(topKey, bottomKey, '#16a34a', true);
+          }
+        });
+      }
+    }
+
+    window.addEventListener('resize', () => drawMatchingLines());
+
+    // --- Tương tác Ngân hàng từ đèn học (Câu 12) ---
+    function clickLampSlot(num) {
+      if (isSubmitted) return;
+      playClick();
+      if (answers[12][num]) {
+        // Trả từ về ngân hàng
+        answers[12][num] = null;
+        activeLampSlot = num;
+      } else {
+        activeLampSlot = num;
+      }
+      renderQuiz();
+    }
+
+    function pickLampWord(word) {
+      if (isSubmitted) return;
+      playClick();
+      let target = activeLampSlot;
+      if (!target || answers[12][target]) {
+        target = [1, 2, 3, 4].find((n) => !answers[12][n]);
+      }
+      if (target) {
+        answers[12][target] = word;
+        const nextEmpty = [1, 2, 3, 4].find((n) => !answers[12][n]);
+        activeLampSlot = nextEmpty || null;
+      }
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 7. BỘ LỌC, NỘP BÀI, CHẤM ĐIỂM & PHÁO HOA
+    // =========================================================================
+    function setFilter(filter) {
+      playClick();
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isAct = btn.dataset.filter === filter;
+        if (btn.dataset.filter === 'wrong') {
+          btn.className = `filter-btn btn-kid px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 ${
+            isAct ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100'
+          }`;
+        } else {
+          btn.className = `filter-btn btn-kid px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 ${
+            isAct ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'
+          }`;
+        }
+      });
+      renderQuiz();
+    }
+
+    function handleSubmitClick() {
+      if (isSubmitted) return;
+      let missing = 0;
+      for (let i = 1; i <= 13; i++) {
+        if (!isQuestionAnswered(i)) missing++;
+      }
+
+      if (missing > 0) {
+        playClick();
+        const warn = document.getElementById('incomplete-warning');
+        document.getElementById('incomplete-text').textContent = `Bé còn ${missing} câu chưa hoàn thành!`;
+        warn.classList.remove('hidden');
+        warn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        gradeQuiz();
+      }
+    }
+
+    function hideIncompleteWarning() {
+      playClick();
+      document.getElementById('incomplete-warning').classList.add('hidden');
+    }
+
+    function gradeQuiz() {
+      isSubmitted = true;
+      document.getElementById('incomplete-warning').classList.add('hidden');
+      document.getElementById('submit-section').classList.add('hidden');
+      document.getElementById('floating-bar').classList.add('hidden');
+
+      let correctCount = 0;
+      gradedResults = {};
+
+      questions.forEach((q) => {
+        let ok = false;
+        const a = answers[q.id];
+        if (q.type === 'mcq' || q.type === 'image-mcq') {
+          ok = a === q.answer;
+        } else if (q.type === 'tf-image' || q.type === 'tf-text') {
+          ok = q.items.every((it) => a[it.key] === it.answer);
+        } else if (q.type === 'matching') {
+          ok = a.radio === q.answer.radio && a.station === q.answer.station;
+        } else if (q.type === 'mark-x') {
+          ok = q.items.every((it) => Boolean(a[it.key]) === it.shouldMark);
+        } else if (q.type === 'lamp-parts') {
+          ok = q.slots.every((s) => a[s.num] === s.answer);
+        }
+        gradedResults[q.id] = ok;
+        if (ok) correctCount++;
+      });
+
+      const wrongCount = 13 - correctCount;
+      const pct = correctCount / 13;
+      const scoreTen = (pct * 10).toFixed(1);
+      const studentName = document.getElementById('student-name').value.trim();
+      const callName = studentName ? `bé ${studentName}` : 'bé';
+
+      // Số sao & lời khen
+      let stars = 1;
+      let title = `Cố lên nhé ${callName}! 💪`;
+      let msg = 'Bé hãy xem lại các câu màu đỏ và làm lại để nhớ bài thật kỹ nhé!';
+      if (pct >= 0.92) {
+        stars = 5;
+        title = `Xuất sắc quá ${callName} ơi! 🏆`;
+        msg = 'Bé nắm bài Công nghệ lớp 3 cực kỳ chắc chắn luôn!';
+      } else if (pct >= 0.8) {
+        stars = 4;
+        title = `Giỏi lắm ${callName} ơi! 🌟`;
+        msg = 'Chỉ còn một chút xíu nữa là đạt điểm tuyệt đối rồi!';
+      } else if (pct >= 0.6) {
+        stars = 3;
+        title = `Khá tốt rồi ${callName}! 👍`;
+        msg = 'Bé ôn thêm vài câu chưa đúng là sẽ siêu giỏi ngay!';
+      } else if (pct >= 0.4) {
+        stars = 2;
+        title = `Bé đã rất cố gắng! ✨`;
+        msg = 'Cùng xem đáp án đúng bên dưới rồi luyện lại một lượt nữa nhé!';
+      }
+
+      document.getElementById('result-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-message').textContent = msg;
+      document.getElementById('score-correct').textContent = `${correctCount}/13`;
+      document.getElementById('score-wrong').textContent = `${wrongCount}/13`;
+      document.getElementById('score-ten').textContent = scoreTen;
+      document.getElementById('result-banner').classList.remove('hidden');
+
+      // Nút lọc câu sai
+      const wrongFilterBtn = document.getElementById('filter-wrong-btn');
+      const reviewWrongBtn = document.getElementById('btn-review-wrong');
+      document.getElementById('wrong-filter-count').textContent = wrongCount;
+      if (wrongCount > 0) {
+        wrongFilterBtn.classList.remove('hidden');
+        reviewWrongBtn.classList.remove('hidden');
+      } else {
+        wrongFilterBtn.classList.add('hidden');
+        reviewWrongBtn.classList.add('hidden');
+      }
+
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pct >= 0.8) {
+        playSuccessFanfare();
+        launchConfetti();
+      } else {
+        playEncourage();
+      }
+    }
+
+    function resetQuiz() {
+      playClick();
+      const shouldShuffle = document.getElementById('shuffle-checkbox').checked;
+      questions = JSON.parse(JSON.stringify(BASE_QUESTIONS));
+
+      if (shouldShuffle) {
+        questions.forEach((q) => {
+          if (q.type === 'mcq') {
+            q.options.sort(() => Math.random() - 0.5);
+          }
+        });
+      }
+
+      isSubmitted = false;
+      gradedResults = {};
+      currentFilter = 'all';
+      initAnswers();
+
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('filter-wrong-btn').classList.add('hidden');
+      document.getElementById('submit-section').classList.remove('hidden');
+      document.getElementById('floating-bar').classList.remove('hidden');
+
+      setFilter('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. HIỆU ỨNG PHÁO HOA GIẤY NHẸ (CONFETTI CANVAS)
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f43f5e', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#06b6d4'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: 8 + Math.random() * 6,
+        h: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 170) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    // Khởi chạy ứng dụng
+    window.onload = function () {
+      initAnswers();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
