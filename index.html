@@ -3,330 +3,854 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đề Cương Ôn Tập Môn Công Nghệ Lớp 3 - HK1 (2026–2027)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Đề Cương Ôn Tập Môn Công Nghệ Lớp 3 - HK1 (27 Câu)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-bg: #e0f2fe;
+      --amber: #f59e0b;
+      --amber-bg: #fffbeb;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(180deg, #eff6ff 0%, #fefce8 50%, #f0fdf4 100%);
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #f0f9ff 0%, #fffbeb 55%, #f0fdf4 100%);
       min-height: 100vh;
-      color: #1e293b;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .question-card {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 1.5rem;
-      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      scroll-margin-top: 150px;
-    }
-    .question-card.graded-correct {
-      border-color: #22c55e;
-      box-shadow: 0 8px 24px -6px rgba(34, 197, 94, 0.2);
-    }
-    .question-card.graded-wrong {
-      border-color: #ef4444;
-      box-shadow: 0 8px 24px -6px rgba(239, 68, 68, 0.2);
-    }
-
-    .btn-kid {
-      transition: all 0.15s ease;
-    }
-    .btn-kid:active:not(:disabled) {
-      transform: translateY(2px) scale(0.98);
+    /* ===== DUY NHẤT 1 THANH CỐ ĐỊNH SIÊU MỎNG (42PX) ===== */
+    .slim-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 42px;
+      max-height: 42px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #bae6fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
     }
 
-    /* Điểm neo nối cột trái - phải */
-    .anchor-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      border: 3px solid #3b82f6;
-      background: #ffffff;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-      z-index: 20;
+    .slim-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0c4a6e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slim-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    .slim-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
-    .anchor-active .anchor-dot {
-      transform: scale(1.25);
-      background: #3b82f6;
-      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.25);
+
+    .slim-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid #7dd3fc;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.93); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop {
-      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    .slim-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .slim-progress-track {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: #e2e8f0;
     }
 
-    #confetti-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
+    .slim-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* ===== CONTAINER CHÍNH ===== */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* ===== HERO & TABS (CUỘN TỰ NHIÊN, KHÔNG FREEZE) ===== */
+    .hero-header {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.35);
+    }
+
+    .hero-header h1 {
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-header p {
+      font-size: 13.5px;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .tabs-bar { grid-template-columns: 1fr; }
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); background: var(--primary-bg); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    /* ===== THANH CÔNG CỤ TIỆN ÍCH ===== */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-shuffle {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2px solid #f59e0b;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-shuffle:hover { background: linear-gradient(135deg, #fde68a, #fcd34d); transform: translateY(-1px); }
+    .btn-shuffle.shuffled {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border-color: #b45309;
+    }
+
+    .btn-reset {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-reset:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+
+    /* ===== QUESTION CARD ===== */
+    .q-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 5px 14px -5px rgba(15, 23, 42, 0.07);
+      scroll-margin-top: 56px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.is-correct { border-color: #22c55e; }
+    .q-card.is-wrong { border-color: #ef4444; }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags { display: flex; align-items: center; gap: 6px; }
+
+    .q-num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 10px;
+    }
+
+    .q-page {
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .q-badge {
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .q-badge.ok { background: #dcfce7; color: #15803d; }
+    .q-badge.err { background: #fee2e2; color: #b91c1c; }
+
+    .q-prompt {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* ===== OPTIONS (MCQ & MULTI-SELECT) ===== */
+    .opt-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.14s;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: #38bdf8; background: #f0f9ff; }
+    .opt-btn.selected { border-color: var(--primary); background: #e0f2fe; color: #0c4a6e; }
+    .opt-btn.correct-ans { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .opt-btn.wrong-ans { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .opt-btn.missed-ans { border-color: #f59e0b; background: #fffbeb; color: #78350f; }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .opt-btn.correct-ans .opt-letter { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .opt-btn.wrong-ans .opt-letter { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+    .opt-check { font-size: 20px; line-height: 1.1; flex-shrink: 0; }
+
+    /* ===== IMAGE GRID ===== */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 600px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .img-card {
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .img-card:hover:not(:disabled) { border-color: #38bdf8; background: #f0f9ff; }
+    .img-card.selected { border-color: var(--primary); background: #e0f2fe; box-shadow: 0 0 0 2px #7dd3fc; }
+    .img-card.correct-ans { border-color: #16a34a; background: #dcfce7; }
+    .img-card.wrong-ans { border-color: #dc2626; background: #fee2e2; }
+
+    .tf-btn-row { display: flex; gap: 10px; margin-top: 4px; }
+    .tf-btn {
+      width: 52px; height: 44px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .tf-btn.sel-d { background: #16a34a; border-color: #15803d; color: #fff; }
+    .tf-btn.sel-s { background: #dc2626; border-color: #b91c1c; color: #fff; }
+
+    .tf-text-row {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mark-x-btn {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      border: 3px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 900;
+      color: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .mark-x-btn.checked { background: #fef2f2; border-color: #dc2626; color: #dc2626; }
+
+    /* ===== MATCHING (SVG CURVES) ===== */
+    .match-tip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      color: #0369a1;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .match-area { position: relative; user-select: none; }
+    .match-svg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 999;
+      z-index: 10;
     }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 20;
+    }
+
+    @media (max-width: 540px) {
+      .match-grid { gap: 14px; }
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+
+    .match-item {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .match-item.right { justify-content: flex-start; }
+    .match-item.connected { border-color: #38bdf8; background: #f0f9ff; }
+    .match-item.active { border-color: var(--primary); background: #e0f2fe; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25); }
+
+    .anchor-dot {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .match-item.active .anchor-dot { background: var(--primary); transform: scale(1.2); }
+
+    /* ===== WORD BANK & DIAGRAM ===== */
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 660px) {
+      .diagram-layout { grid-template-columns: 1fr; }
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .bank-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bank-title { font-size: 12px; font-weight: 900; color: #92400e; text-transform: uppercase; margin-bottom: 8px; }
+    .bank-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 11px;
+      border: 2px solid #f59e0b;
+      background: #fef3c7;
+      color: #78350f;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chip-btn:hover:not(:disabled) { background: #fde68a; }
+    .chip-btn:disabled { opacity: 0.38; text-decoration: line-through; cursor: default; }
+
+    .slot-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .slot-btn.active { border-color: var(--primary); background: #f0f9ff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2); }
+    .slot-btn.ok { border-color: #16a34a; background: #dcfce7; }
+    .slot-btn.err { border-color: #dc2626; background: #fee2e2; }
+
+    .inline-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 3px 12px;
+      margin: 3px 4px;
+      border-radius: 10px;
+      border: 2px solid #64748b;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      color: #0f172a;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .inline-slot.active { border-color: var(--primary); background: #e0f2fe; }
+    .inline-slot.ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .inline-slot.err { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    /* ===== FEEDBACK & SAMPLE ANSWER ===== */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .feedback-box.ok { border-color: #86efac; background: #f0fdf4; color: #14532d; }
+
+    .sample-answer {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      color: #0c4a6e;
+    }
+
+    /* ===== RESULT SUMMARY ===== */
+    .result-card {
+      background: #fff;
+      border: 3px solid #fbbf24;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.25);
+      scroll-margin-top: 56px;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    @media (min-width: 600px) { .stats-grid { width: auto; min-width: 310px; } }
+
+    .stat-box { padding: 10px; border-radius: 14px; text-align: center; border: 2px solid transparent; }
+    .stat-box.green { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+    .stat-box.red { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .stat-box.amber { background: #fffbeb; border-color: #fcd34d; color: #b45309; }
+    .stat-label { font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .stat-val { font-size: 22px; font-weight: 900; }
+
+    .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .act-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-primary { background: var(--primary); color: #fff; }
+    .act-rose { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .act-rose.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .act-amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .act-gray { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+    /* ===== SUBMIT SECTION ===== */
+    .submit-box {
+      background: #fff;
+      border: 2px solid #7dd3fc;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .warn-box {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .btn-submit {
+      min-height: 54px;
+      padding: 12px 32px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      color: #fff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(22, 163, 74, 0.38);
+    }
+
+    /* ===== MODAL DANH SÁCH CÂU ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      color: #334155;
+      cursor: pointer;
+    }
+    .nav-btn.done { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .nav-btn.ok { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .nav-btn.err { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+    /* ===== TOAST THÔNG BÁO NGẮN ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="pb-28">
+<body>
   <canvas id="confetti-canvas"></canvas>
+  <div id="toast" class="toast"></div>
 
-  <!-- HEADER & THANH ĐIỀU KHIỂN -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white text-xl sm:text-2xl shadow-md shrink-0">
-            💡
-          </div>
-          <div>
-            <h1 class="text-sm sm:text-xl font-black text-blue-900 leading-tight">
-              ĐỀ CƯƠNG ÔN TẬP MÔN CÔNG NGHỆ LỚP 3 - HK1 (2026–2027)
-            </h1>
-            <p class="text-xs sm:text-sm font-bold text-sky-600">Trọn bộ 5 trang • 27 câu hỏi tương tác</p>
-          </div>
-        </div>
-
-        <button
-          id="sound-toggle"
-          onclick="toggleSound()"
-          class="btn-kid flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm border-2 border-amber-300"
-          title="Bật hoặc tắt âm thanh"
-        >
-          <span id="sound-icon">🔊</span>
-          <span id="sound-label" class="hidden sm:inline">Âm thanh: Bật</span>
-        </button>
-      </div>
-
-      <!-- Tên bé + Thanh tiến độ -->
-      <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-        <div class="sm:col-span-5 relative">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-base">✏️</span>
-          <input
-            id="student-name"
-            type="text"
-            placeholder="Nhập tên của bé (VD: Uy Phong)..."
-            class="w-full pl-9 pr-3 py-1.5 sm:py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none bg-sky-50/50 font-bold text-slate-800 placeholder-slate-400 text-sm"
-          />
-        </div>
-
-        <div class="sm:col-span-7 flex flex-col gap-1">
-          <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold">
-            <span class="text-slate-600">Tiến độ phần đang chọn:</span>
-            <span id="progress-text" class="text-blue-700">Đã làm 0/27 câu</span>
-          </div>
-          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
-            <div
-              id="progress-bar"
-              class="h-full rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 transition-all duration-300"
-              style="width: 0%"
-            ></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bộ chọn phần ôn tập (3 chế độ) -->
-      <div class="mt-2.5 flex flex-wrap items-center gap-2">
-        <button onclick="setSection('all')" data-section="all" class="section-btn btn-kid px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-blue-600 text-white border-blue-600 shadow-sm">
-          📚 Tất cả (Câu 1–27)
-        </button>
-        <button onclick="setSection('part1')" data-section="part1" class="section-btn btn-kid px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-slate-700 border-slate-200 hover:border-blue-300">
-          📄 Phần 1: Trang 1–2 (Câu 1–13)
-        </button>
-        <button onclick="setSection('part2')" data-section="part2" class="section-btn btn-kid px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-white text-slate-700 border-slate-200 hover:border-blue-300">
-          📄 Phần 2: Trang 3–5 (Câu 14–27)
-        </button>
-      </div>
+  <!-- DUY NHẤT 1 THANH STICKY SIÊU MỎNG (42PX) -->
+  <nav class="slim-bar" aria-label="Thanh tiến độ">
+    <div class="slim-left">
+      <span id="slim-badge" class="slim-badge">Tất cả</span>
+      <span id="slim-progress">Đã làm 0/27</span>
     </div>
-  </header>
+    <div class="slim-right">
+      <button type="button" class="slim-btn" onclick="openNavModal()">📋 Danh sách câu</button>
+    </div>
+    <div class="slim-progress-track">
+      <div id="slim-fill" class="slim-progress-fill"></div>
+    </div>
+  </nav>
 
-  <!-- NỘI DUNG CHÍNH -->
-  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
-    <!-- BẢNG ĐIỀU HƯỚNG NHANH SỐ CÂU -->
-    <section class="bg-white rounded-3xl border-2 border-sky-100 shadow-sm p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <h2 class="text-xs sm:text-sm font-black text-slate-700 uppercase tracking-wide">
-          🧭 Điều hướng nhanh câu hỏi
-        </h2>
-        <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs font-bold text-slate-600">
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border-2 border-slate-300 inline-block"></span>Chưa làm</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-500 inline-block"></span>Đã làm</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Đúng</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>Sai</span>
-        </div>
-      </div>
-      <div id="nav-grid" class="grid grid-cols-7 sm:grid-cols-9 md:grid-cols-14 gap-1.5"></div>
-    </section>
+  <!-- NỘI DUNG CUỘN TỰ NHIÊN -->
+  <main class="container">
+    <header class="hero-header">
+      <h1>💡 Đề Cương Ôn Tập Môn Công Nghệ Lớp 3 — HK1</h1>
+      <p>Trọn bộ 5 trang • 27 câu hỏi tương tác (Trắc nghiệm, Nối câu SVG, Đúng/Sai, Ngân hàng từ)</p>
+    </header>
 
-    <!-- BẢNG KẾT QUẢ (Hiện sau khi nộp bài) -->
-    <section id="result-banner" class="hidden animate-pop bg-white rounded-3xl border-4 border-amber-300 shadow-xl p-5 sm:p-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="text-center md:text-left">
-          <div id="result-stars" class="text-3xl sm:text-4xl tracking-widest mb-1">⭐⭐⭐⭐⭐</div>
-          <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-blue-900">Tuyệt vời quá bé ơi!</h2>
-          <p id="result-message" class="text-slate-600 font-bold mt-1 text-sm sm:text-base"></p>
-        </div>
+    <!-- 3 TAB CHẾ ĐỘ ÔN TẬP -->
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" data-sec="all" onclick="setSection('all')">📚 Tất cả (Câu 1–27)</button>
+      <button type="button" class="tab-btn" data-sec="part1" onclick="setSection('part1')">📄 Phần 1: Trang 1–2 (1–13)</button>
+      <button type="button" class="tab-btn" data-sec="part2" onclick="setSection('part2')">📄 Phần 2: Trang 3–5 (14–27)</button>
+    </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full md:w-auto">
-          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-2.5 text-center">
-            <div class="text-[11px] font-extrabold text-emerald-700 uppercase">Làm đúng</div>
-            <div id="score-correct" class="text-xl sm:text-2xl font-black text-emerald-600">0</div>
-          </div>
-          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-2.5 text-center">
-            <div class="text-[11px] font-extrabold text-rose-700 uppercase">Làm sai</div>
-            <div id="score-wrong" class="text-xl sm:text-2xl font-black text-rose-600">0</div>
-          </div>
-          <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-2.5 text-center">
-            <div class="text-[11px] font-extrabold text-slate-600 uppercase">Bỏ trống</div>
-            <div id="score-blank" class="text-xl sm:text-2xl font-black text-slate-700">0</div>
-          </div>
-          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5 text-center">
-            <div class="text-[11px] font-extrabold text-amber-700 uppercase">Điểm / 10</div>
-            <div id="score-ten" class="text-xl sm:text-2xl font-black text-amber-600">0.0</div>
-          </div>
-        </div>
-      </div>
+    <!-- THANH CÔNG CỤ TIỆN ÍCH (NÚT XÁO TRỘN NỔI BẬT) -->
+    <div class="utility-bar">
+      <button type="button" id="btn-shuffle" class="btn-shuffle" onclick="shuffleAllAnswers()">
+        🔀 Xáo trộn đáp án
+      </button>
+      <button type="button" class="btn-reset" onclick="resetQuiz(false)">
+        🔄 Làm lại bài
+      </button>
+    </div>
 
-      <!-- Các nút lọc & làm lại sau khi nộp -->
-      <div class="mt-4 pt-4 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-          <input id="shuffle-checkbox" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
-          <span class="text-xs sm:text-sm font-bold text-slate-700">Xáo trộn đáp án trắc nghiệm khi làm lại</span>
-        </label>
-
-        <div class="flex flex-wrap gap-2">
-          <button
-            id="btn-view-all"
-            onclick="setReviewFilter('all')"
-            class="btn-kid px-4 py-2 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm shadow"
-          >
-            👁️ Xem tất cả
-          </button>
-          <button
-            id="btn-view-wrong"
-            onclick="setReviewFilter('wrong')"
-            class="btn-kid px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 font-extrabold text-xs sm:text-sm"
-          >
-            ❌ Chỉ xem câu làm sai (<span id="wrong-btn-count">0</span>)
-          </button>
-          <button
-            onclick="resetQuiz()"
-            class="btn-kid px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-extrabold text-xs sm:text-sm shadow"
-          >
-            🔄 Làm lại bài
-          </button>
-        </div>
-      </div>
-    </section>
+    <!-- BẢNG KẾT QUẢ (HIỆN SAU KHI NỘP) -->
+    <section id="result-box" class="hidden"></section>
 
     <!-- DANH SÁCH CÂU HỎI -->
-    <div id="quiz-container" class="space-y-6"></div>
+    <div id="quiz-container"></div>
 
     <!-- KHU VỰC NỘP BÀI -->
-    <section id="submit-section" class="bg-white rounded-3xl border-2 border-blue-200 p-5 sm:p-6 text-center shadow-lg">
-      <div id="incomplete-warning" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 animate-pop">
-        <p id="incomplete-text" class="font-extrabold text-base sm:text-lg"></p>
-        <p class="text-sm font-semibold text-amber-700 mt-1">Bé có muốn kiểm tra lại các câu chưa làm trước khi nộp không?</p>
-        <div class="mt-3 flex flex-wrap justify-center gap-3">
-          <button onclick="hideIncompleteWarning()" class="btn-kid px-5 py-2 rounded-xl bg-white border-2 border-amber-400 text-amber-900 font-extrabold hover:bg-amber-100">
-            ✏️ Tiếp tục làm
-          </button>
-          <button onclick="gradeQuiz()" class="btn-kid px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold shadow">
-            ✅ Vẫn nộp bài
-          </button>
+    <section id="submit-section" class="submit-box">
+      <div id="warn-box" class="warn-box hidden">
+        <div id="warn-text"></div>
+        <div style="margin-top:10px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="act-btn act-gray" onclick="hideWarn()">✏️ Tiếp tục làm</button>
+          <button type="button" class="act-btn act-primary" onclick="gradeQuiz()">✅ Vẫn nộp bài</button>
         </div>
       </div>
-
-      <button
-        onclick="handleSubmitClick()"
-        class="btn-kid w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-lg sm:text-xl shadow-lg shadow-emerald-200"
-      >
-        🎉 Nộp bài & Xem kết quả
-      </button>
+      <button type="button" class="btn-submit" onclick="handleSubmitClick()">✅ Nộp bài & Xem kết quả</button>
     </section>
   </main>
 
-  <!-- THANH NỔI DƯỚI CÙNG -->
-  <div id="floating-bar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-xl bg-slate-900/90 backdrop-blur-md text-white rounded-2xl px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span id="floating-progress">Đã làm 0/27 câu</span>
+  <!-- MODAL DANH SÁCH CÂU HỎI -->
+  <div id="nav-modal" class="modal-backdrop" onclick="if(event.target===this) closeNavModal()">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <h3 style="font-size:16px; font-weight:900; color:#0c4a6e;">📋 Danh sách câu hỏi</h3>
+        <button type="button" class="slim-btn" onclick="closeNavModal()">✕ Đóng</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:12px; font-weight:800; color:#475569;">
+        <span>⬜ Chưa làm</span>
+        <span style="color:#0284c7;">🟦 Đã làm</span>
+        <span style="color:#16a34a;">🟩 Đúng</span>
+        <span style="color:#dc2626;">🟥 Sai</span>
+      </div>
+      <div id="nav-modal-grid" class="modal-grid"></div>
     </div>
-    <button
-      onclick="handleSubmitClick()"
-      class="btn-kid px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow"
-    >
-      Nộp bài ngay 🚀
-    </button>
   </div>
 
   <script>
     // =========================================================================
-    // 1. ÂM THANH VUI NHỘN (WEB AUDIO API)
-    // =========================================================================
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-
-    function playTone(freq, duration = 0.11, type = 'sine', volume = 0.11, delay = 0) {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + delay);
-        osc.stop(ctx.currentTime + delay + duration);
-      } catch (e) {}
-    }
-
-    function playClick() { playTone(580, 0.07, 'triangle', 0.09); }
-    function playConnect() {
-      playTone(523.25, 0.08, 'sine', 0.11, 0);
-      playTone(783.99, 0.11, 'sine', 0.11, 0.07);
-    }
-    function playSuccessFanfare() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.22, 'triangle', 0.13, i * 0.1));
-    }
-    function playEncourage() {
-      playTone(440, 0.14, 'sine', 0.1, 0);
-      playTone(523.25, 0.18, 'sine', 0.1, 0.13);
-    }
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('sound-label').textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
-      if (soundEnabled) playClick();
-    }
-
-    // =========================================================================
-    // 2. KHO HÌNH MINH HỌA SVG VẼ TAY ĐẦY MÀU SẮC (PHẦN 1 & PHẦN 2)
+    // 1. KHO HÌNH SVG MINH HỌA MÀU SẮC RÕ NÉT
     // =========================================================================
     const SVGS = {
-      robot: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      robot: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <line x1="70" y1="14" x2="70" y2="28" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
         <circle cx="70" cy="12" r="6" fill="#f43f5e"/>
         <rect x="40" y="28" width="60" height="42" rx="14" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
@@ -335,13 +859,12 @@
         <path d="M63 56 Q70 61 77 56" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <rect x="44" y="74" width="52" height="40" rx="10" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
         <rect x="56" y="84" width="28" height="16" rx="4" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
-        <circle cx="63" cy="92" r="3" fill="#ef4444"/><circle cx="70" cy="92" r="3" fill="#22c55e"/><circle cx="77" cy="92" r="3" fill="#3b82f6"/>
         <path d="M44 82 L24 72" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
         <path d="M96 82 L116 94" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
         <rect x="52" y="114" width="12" height="18" rx="4" fill="#0284c7"/><rect x="76" y="114" width="12" height="18" rx="4" fill="#0284c7"/>
       </svg>`,
 
-      fridge: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      fridge: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <rect x="30" y="16" width="56" height="110" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
         <rect x="35" y="22" width="46" height="28" rx="4" fill="#bae6fd"/>
         <rect x="35" y="56" width="46" height="64" rx="4" fill="#f0f9ff"/>
@@ -349,17 +872,15 @@
         <line x1="35" y1="98" x2="81" y2="98" stroke="#94a3b8" stroke-width="2.5"/>
         <circle cx="48" cy="68" r="6" fill="#ef4444"/><rect x="60" y="61" width="12" height="13" rx="2" fill="#f59e0b"/>
         <ellipse cx="52" cy="91" rx="10" ry="5" fill="#22c55e"/><rect x="66" y="82" width="9" height="14" rx="2" fill="#38bdf8"/>
-        <rect x="42" y="104" width="32" height="12" rx="3" fill="#7dd3fc"/>
         <polygon points="86,16 114,24 114,120 86,126" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
         <rect x="92" y="40" width="16" height="10" rx="2" fill="#94a3b8"/><rect x="92" y="75" width="16" height="12" rx="2" fill="#94a3b8"/>
       </svg>`,
 
-      windmill: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      windmill: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <ellipse cx="70" cy="126" rx="46" ry="8" fill="#86efac"/>
         <polygon points="52,124 88,124 80,54 60,54" fill="#d97706" stroke="#92400e" stroke-width="3"/>
         <path d="M56 56 Q70 36 84 56 Z" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
         <rect x="63" y="96" width="14" height="28" rx="6" fill="#78350f"/>
-        <rect x="64" y="70" width="12" height="12" rx="2" fill="#fef08a" stroke="#78350f" stroke-width="2"/>
         <g transform="translate(70,56)">
           <line x1="-38" y1="-38" x2="38" y2="38" stroke="#78350f" stroke-width="4"/>
           <line x1="38" y1="-38" x2="-38" y2="38" stroke="#78350f" stroke-width="4"/>
@@ -371,29 +892,26 @@
         </g>
       </svg>`,
 
-      fireEscape: `<svg viewBox="0 0 240 125" class="w-full max-w-[240px] h-auto mx-auto rounded-2xl border-2 border-slate-200 bg-slate-100">
-        <path d="M0 0 H240 V40 Q210 54 180 40 Q150 56 120 38 Q90 53 60 36 Q30 50 0 36 Z" fill="#475569"/>
-        <path d="M0 0 H240 V24 Q200 36 160 23 Q120 38 80 22 Q40 34 0 22 Z" fill="#334155"/>
-        <rect x="0" y="102" width="240" height="23" fill="#cbd5e1"/>
-        <rect x="66" y="72" width="52" height="24" rx="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
-        <path d="M68 86 L46 96 L34 104" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M108 90 L104 106" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="132" cy="76" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
-        <path d="M115 72 Q126 52 148 66 Q144 58 132 57 Q118 58 115 72 Z" fill="#1e293b"/>
-        <circle cx="138" cy="73" r="2.2" fill="#0f172a"/>
-        <path d="M126 81 Q142 78 148 87 Q142 96 126 91 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
-        <path d="M174 86 H212 M202 76 L214 86 L202 96" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <text x="172" y="70" font-size="11" font-weight="900" fill="#15803d">LỐI RA</text>
+      fireEscape: `<svg viewBox="0 0 240 120" style="width:100%;max-width:250px;display:block;margin:0 auto 12px;border-radius:14px;border:2px solid #cbd5e1;background:#f1f5f9;">
+        <path d="M0 0 H240 V38 Q210 52 180 38 Q150 54 120 36 Q90 51 60 34 Q30 48 0 34 Z" fill="#475569"/>
+        <rect x="0" y="98" width="240" height="22" fill="#cbd5e1"/>
+        <rect x="66" y="68" width="52" height="24" rx="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+        <path d="M68 82 L46 92 L34 100" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <circle cx="132" cy="72" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+        <path d="M115 68 Q126 48 148 62 Q144 54 132 53 Q118 54 115 68 Z" fill="#1e293b"/>
+        <path d="M126 77 Q142 74 148 83 Q142 92 126 87 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+        <path d="M174 82 H212 M202 72 L214 82 L202 92" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text x="172" y="66" font-size="11" font-weight="900" fill="#15803d">LỐI RA</text>
       </svg>`,
 
-      tree: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      tree: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <ellipse cx="70" cy="124" rx="42" ry="8" fill="#bbf7d0"/>
         <rect x="61" y="74" width="18" height="48" rx="4" fill="#92400e"/>
         <circle cx="70" cy="48" r="30" fill="#22c55e"/><circle cx="46" cy="60" r="22" fill="#16a34a"/><circle cx="94" cy="60" r="22" fill="#16a34a"/>
-        <circle cx="70" cy="62" r="24" fill="#4ade80"/><circle cx="56" cy="44" r="5" fill="#86efac"/>
+        <circle cx="70" cy="62" r="24" fill="#4ade80"/>
       </svg>`,
 
-      mountain: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      mountain: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <circle cx="106" cy="34" r="14" fill="#fde047"/>
         <path d="M12 118 L56 44 L96 118 Z" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
         <path d="M52 118 L92 58 L128 118 Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
@@ -401,7 +919,7 @@
         <rect x="10" y="116" width="120" height="8" rx="4" fill="#86efac"/>
       </svg>`,
 
-      tv: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      tv: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <rect x="14" y="28" width="112" height="72" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
         <rect x="20" y="34" width="100" height="60" rx="4" fill="#38bdf8"/>
         <path d="M20 94 L50 62 L76 94 Z" fill="#0284c7"/><path d="M62 94 L92 56 L120 94 Z" fill="#0369a1"/>
@@ -409,253 +927,195 @@
         <rect x="64" y="100" width="12" height="14" fill="#334155"/><rect x="44" y="112" width="52" height="7" rx="3.5" fill="#1e293b"/>
       </svg>`,
 
-      riceCooker: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      riceCooker: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <path d="M36 48 Q70 26 104 48 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
         <rect x="60" y="30" width="20" height="8" rx="4" fill="#64748b"/>
         <rect x="30" y="48" width="80" height="68" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
-        <rect x="20" y="62" width="10" height="22" rx="4" fill="#475569"/><rect x="110" y="62" width="10" height="22" rx="4" fill="#475569"/>
         <rect x="52" y="72" width="36" height="26" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
         <circle cx="62" cy="82" r="4" fill="#ef4444"/><circle cx="78" cy="82" r="4" fill="#f59e0b"/>
-        <rect x="38" y="116" width="14" height="6" rx="2" fill="#334155"/><rect x="88" y="116" width="14" height="6" rx="2" fill="#334155"/>
       </svg>`,
 
-      bicycle: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto">
+      bicycle: `<svg viewBox="0 0 140 140" style="width:96px;height:96px;">
         <circle cx="36" cy="96" r="24" fill="none" stroke="#1e293b" stroke-width="5"/>
         <circle cx="104" cy="96" r="24" fill="none" stroke="#1e293b" stroke-width="5"/>
         <path d="M36 96 L64 96 L88 64 L54 64 Z" fill="none" stroke="#ef4444" stroke-width="5" stroke-linejoin="round"/>
         <line x1="64" y1="96" x2="52" y2="54" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
-        <line x1="44" y1="54" x2="62" y2="54" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
         <line x1="104" y1="96" x2="86" y2="48" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
         <polygon points="94,54 116,54 112,72 96,72" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
       </svg>`,
 
-      lampWrong: `<svg viewBox="0 0 200 130" class="w-full max-w-[200px] h-auto mx-auto rounded-2xl bg-amber-50 border-2 border-amber-200">
-        <rect x="0" y="104" width="200" height="26" fill="#d97706"/>
-        <rect x="28" y="94" width="32" height="10" rx="4" fill="#334155"/>
-        <path d="M44 94 Q36 58 56 44" stroke="#475569" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <polygon points="52,34 78,46 64,66 44,52" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
-        <circle cx="72" cy="56" r="8" fill="#fef08a"/>
-        <line x1="82" y1="58" x2="108" y2="60" stroke="#eab308" stroke-width="3" stroke-dasharray="4 3"/>
-        <line x1="80" y1="50" x2="106" y2="46" stroke="#eab308" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="132" cy="62" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
-        <path d="M116 50 Q132 34 150 52 Q146 40 132 40 Q118 40 116 50 Z" fill="#1e293b"/>
-        <path d="M122 60 L128 63 L122 66" stroke="#0f172a" stroke-width="2.5" fill="none"/>
-        <path d="M130 82 L152 104 H114 Z" fill="#ef4444"/>
+      lampWrong: `<svg viewBox="0 0 200 125" style="width:100%;max-width:200px;border-radius:12px;background:#fffbeb;border:2px solid #fde68a;">
+        <rect x="0" y="100" width="200" height="25" fill="#d97706"/>
+        <rect x="26" y="90" width="32" height="10" rx="4" fill="#334155"/>
+        <path d="M42 90 Q34 56 54 42" stroke="#475569" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <polygon points="50,32 76,44 62,64 42,50" fill="#3b82f6"/>
+        <circle cx="70" cy="54" r="8" fill="#fef08a"/>
+        <line x1="80" y1="54" x2="108" y2="56" stroke="#eab308" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="132" cy="58" r="19" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+        <path d="M116 48 Q132 32 148 48 Z" fill="#1e293b"/>
+        <path d="M122 56 L128 59 L122 62" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+        <path d="M130 78 L152 100 H114 Z" fill="#ef4444"/>
       </svg>`,
 
-      lampRight: `<svg viewBox="0 0 200 130" class="w-full max-w-[200px] h-auto mx-auto rounded-2xl bg-sky-50 border-2 border-sky-200">
-        <rect x="0" y="98" width="200" height="32" fill="#d97706"/>
-        <rect x="22" y="88" width="28" height="10" rx="4" fill="#334155"/>
-        <path d="M36 88 Q32 52 54 42" stroke="#475569" stroke-width="5" fill="none"/>
+      lampRight: `<svg viewBox="0 0 200 125" style="width:100%;max-width:200px;border-radius:12px;background:#f0f9ff;border:2px solid #bae6fd;">
+        <rect x="0" y="96" width="200" height="29" fill="#d97706"/>
+        <rect x="22" y="86" width="28" height="10" rx="4" fill="#334155"/>
+        <path d="M36 86 Q32 52 54 42" stroke="#475569" stroke-width="5" fill="none"/>
         <polygon points="48,36 72,44 62,60 44,50" fill="#3b82f6"/>
-        <polygon points="62,60 96,98 48,98" fill="#fef08a" opacity="0.55"/>
-        <polygon points="66,94 112,94 118,100 60,100" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-        <circle cx="136" cy="50" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
-        <path d="M120 44 Q136 26 152 44 Q146 32 136 32 Q124 32 120 44 Z" fill="#1e293b"/>
-        <circle cx="130" cy="50" r="2" fill="#0f172a"/>
-        <rect x="120" y="68" width="32" height="30" rx="8" fill="#22c55e"/>
-        <path d="M122 80 L100 92" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="62,60 96,96 48,96" fill="#fef08a" opacity="0.55"/>
+        <polygon points="66,92 112,92 118,98 60,98" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="136" cy="48" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+        <path d="M120 42 Q136 24 152 42 Z" fill="#1e293b"/>
+        <rect x="120" y="66" width="32" height="30" rx="8" fill="#22c55e"/>
       </svg>`,
 
-      radio: `<svg viewBox="0 0 140 95" class="w-24 h-16 sm:w-28 sm:h-20 mx-auto">
-        <line x1="104" y1="28" x2="126" y2="10" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="127" cy="9" r="3.5" fill="#ef4444"/>
-        <text x="14" y="24" font-size="14">🎵</text>
-        <path d="M34 32 V22 H102 V32" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="18" y="30" width="104" height="56" rx="10" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
-        <circle cx="46" cy="58" r="17" fill="#0f172a" stroke="#e0f2fe" stroke-width="2.5"/>
-        <rect x="72" y="40" width="40" height="13" rx="3" fill="#fef08a" stroke="#0369a1" stroke-width="1.8"/>
-        <circle cx="82" cy="68" r="6" fill="#f8fafc" stroke="#0369a1" stroke-width="2"/>
-        <circle cx="102" cy="68" r="6" fill="#f8fafc" stroke="#0369a1" stroke-width="2"/>
+      radio: `<svg viewBox="0 0 130 85" style="width:86px;height:56px;">
+        <line x1="96" y1="24" x2="116" y2="8" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="117" cy="7" r="3" fill="#ef4444"/>
+        <path d="M30 28 V18 H94 V28" fill="none" stroke="#334155" stroke-width="4"/>
+        <rect x="16" y="26" width="96" height="50" rx="9" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+        <circle cx="42" cy="51" r="15" fill="#0f172a" stroke="#e0f2fe" stroke-width="2"/>
+        <rect x="66" y="36" width="36" height="12" rx="3" fill="#fef08a" stroke="#0369a1" stroke-width="1.5"/>
+        <circle cx="76" cy="60" r="5" fill="#fff"/><circle cx="94" cy="60" r="5" fill="#fff"/>
       </svg>`,
 
-      broadcastStation: `<svg viewBox="0 0 140 95" class="w-24 h-16 sm:w-28 sm:h-20 mx-auto">
-        <path d="M84 22 Q76 16 84 10 M108 22 Q116 16 108 10" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-        <polygon points="88,84 96,18 104,84" fill="none" stroke="#dc2626" stroke-width="3"/>
-        <circle cx="96" cy="15" r="4" fill="#ef4444"/>
-        <rect x="18" y="34" width="36" height="50" rx="4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
-        <rect x="54" y="50" width="26" height="34" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
-        <rect x="25" y="42" width="8" height="8" fill="#fef08a"/><rect x="39" y="42" width="8" height="8" fill="#fef08a"/>
-        <rect x="25" y="58" width="8" height="8" fill="#fef08a"/><rect x="39" y="58" width="8" height="8" fill="#fef08a"/>
-        <line x1="10" y1="84" x2="130" y2="84" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+      broadcastStation: `<svg viewBox="0 0 130 85" style="width:86px;height:56px;">
+        <polygon points="82,76 90,14 98,76" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <circle cx="90" cy="12" r="4" fill="#ef4444"/>
+        <rect x="16" y="30" width="34" height="46" rx="4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
+        <rect x="50" y="44" width="24" height="32" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
+        <rect x="23" y="38" width="7" height="7" fill="#fef08a"/><rect x="36" y="38" width="7" height="7" fill="#fef08a"/>
+        <line x1="8" y1="76" x2="122" y2="76" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
       </svg>`,
 
-      wetHands: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-rose-50 border-4 border-rose-200">
-        <rect x="92" y="52" width="24" height="30" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
-        <circle cx="100" cy="64" r="2.5" fill="#0f172a"/><circle cx="108" cy="64" r="2.5" fill="#0f172a"/>
-        <polygon points="88,36 80,50 86,50 82,62 94,46 88,46" fill="#eab308" stroke="#b45309" stroke-width="1"/>
+      wetHands: `<svg viewBox="0 0 140 140" style="width:94px;height:94px;border-radius:50%;background:#fef2f2;border:3px solid #fecaca;">
+        <rect x="92" y="52" width="24" height="30" rx="4" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+        <polygon points="88,36 80,50 86,50 82,62 94,46 88,46" fill="#eab308"/>
         <circle cx="46" cy="46" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <path d="M33 42 Q46 26 59 42 Z" fill="#1e293b"/>
         <rect x="36" y="61" width="22" height="34" rx="6" fill="#38bdf8"/>
         <line x1="56" y1="70" x2="90" y2="66" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="78" cy="78" r="3" fill="#0284c7"/><circle cx="84" cy="84" r="2.5" fill="#0284c7"/>
-        <rect x="38" y="95" width="8" height="22" rx="3" fill="#1e3a8a"/><rect x="49" y="95" width="8" height="22" rx="3" fill="#1e3a8a"/>
+        <circle cx="78" cy="78" r="3" fill="#0284c7"/>
       </svg>`,
 
-      ceilingFanCircle: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-emerald-50 border-4 border-emerald-200">
+      ceilingFanCircle: `<svg viewBox="0 0 140 140" style="width:94px;height:94px;border-radius:50%;background:#f0fdf4;border:3px solid #bbf7d0;">
         <rect x="0" y="0" width="140" height="22" fill="#cbd5e1"/>
         <line x1="70" y1="22" x2="70" y2="48" stroke="#475569" stroke-width="5"/>
         <ellipse cx="38" cy="52" rx="26" ry="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
         <ellipse cx="102" cy="52" rx="26" ry="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
         <circle cx="70" cy="52" r="10" fill="#0284c7"/>
-        <rect x="58" y="88" width="24" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+        <rect x="58" y="88" width="24" height="30" rx="4" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
         <rect x="66" y="96" width="8" height="14" rx="2" fill="#22c55e"/>
       </svg>`,
 
-      overloadSocket: `<svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-rose-50 border-4 border-rose-200">
+      overloadSocket: `<svg viewBox="0 0 140 140" style="width:94px;height:94px;border-radius:50%;background:#fef2f2;border:3px solid #fecaca;">
         <path d="M62 56 Q52 40 66 28 Q78 20 88 30 Q98 40 84 54 Z" fill="#94a3b8" opacity="0.7"/>
-        <rect x="34" y="78" width="72" height="24" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+        <rect x="34" y="78" width="72" height="24" rx="6" fill="#fff" stroke="#475569" stroke-width="3"/>
         <path d="M48 78 Q30 60 22 92 M64 78 Q56 54 44 108" fill="none" stroke="#1e293b" stroke-width="4"/>
         <path d="M78 78 Q92 54 114 96 M92 78 Q108 66 118 110" fill="none" stroke="#ef4444" stroke-width="4"/>
         <polygon points="70,56 64,68 70,68 66,78 78,64 72,64" fill="#facc15" stroke="#dc2626" stroke-width="1.5"/>
       </svg>`,
 
-      soccerNearTv: `<svg viewBox="0 0 210 130" class="w-full max-w-[210px] h-auto mx-auto rounded-2xl bg-rose-50 border-2 border-rose-200">
-        <rect x="0" y="102" width="210" height="28" fill="#e2e8f0"/>
-        <rect x="136" y="50" width="60" height="40" rx="5" fill="#1e293b"/>
-        <rect x="141" y="55" width="50" height="30" rx="2" fill="#38bdf8"/>
-        <rect x="160" y="90" width="12" height="12" fill="#334155"/>
-        <circle cx="40" cy="44" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <rect x="30" y="58" width="20" height="26" rx="5" fill="#f59e0b"/>
-        <line x1="36" y1="84" x2="32" y2="104" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
-        <line x1="46" y1="84" x2="64" y2="94" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
-        <path d="M68 86 Q98 52 132 62" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4"/>
-        <circle cx="128" cy="62" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+      soccerNearTv: `<svg viewBox="0 0 210 125" style="width:100%;max-width:210px;border-radius:12px;background:#fef2f2;border:2px solid #fecaca;">
+        <rect x="0" y="98" width="210" height="27" fill="#e2e8f0"/>
+        <rect x="136" y="46" width="60" height="40" rx="5" fill="#1e293b"/>
+        <rect x="141" y="51" width="50" height="30" rx="2" fill="#38bdf8"/>
+        <circle cx="40" cy="40" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <rect x="30" y="54" width="20" height="26" rx="5" fill="#f59e0b"/>
+        <path d="M68 82 Q98 48 132 58" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle cx="128" cy="58" r="10" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
       </svg>`,
 
-      cleanFan: `<svg viewBox="0 0 210 130" class="w-full max-w-[210px] h-auto mx-auto rounded-2xl bg-emerald-50 border-2 border-emerald-200">
-        <rect x="0" y="100" width="210" height="30" fill="#fde68a"/>
-        <circle cx="54" cy="40" r="16" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <path d="M39 36 Q54 18 69 36 Z" fill="#1e293b"/>
-        <rect x="38" y="56" width="32" height="44" rx="8" fill="#3b82f6"/>
-        <circle cx="104" cy="64" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-        <line x1="104" y1="86" x2="104" y2="100" stroke="#475569" stroke-width="5"/>
-        <rect x="88" y="96" width="32" height="8" rx="4" fill="#334155"/>
-        <path d="M120 100 Q134 110 146 104" fill="none" stroke="#1e293b" stroke-width="3"/>
-        <rect x="86" y="54" width="18" height="14" rx="4" fill="#f43f5e"/>
-        <circle cx="156" cy="50" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <rect x="142" y="64" width="28" height="36" rx="8" fill="#22c55e"/>
+      cleanFan: `<svg viewBox="0 0 210 125" style="width:100%;max-width:210px;border-radius:12px;background:#f0fdf4;border:2px solid #bbf7d0;">
+        <rect x="0" y="96" width="210" height="29" fill="#fde68a"/>
+        <circle cx="54" cy="38" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <rect x="38" y="53" width="32" height="43" rx="8" fill="#3b82f6"/>
+        <circle cx="104" cy="60" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+        <rect x="88" y="92" width="32" height="8" rx="4" fill="#334155"/>
+        <rect x="86" y="50" width="18" height="14" rx="4" fill="#f43f5e"/>
+        <circle cx="156" cy="46" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <rect x="142" y="60" width="28" height="36" rx="8" fill="#22c55e"/>
       </svg>`,
 
-      deskLampDiagram: `<svg viewBox="0 0 360 250" class="w-full max-w-[350px] h-auto mx-auto">
-        <ellipse cx="180" cy="228" rx="110" ry="11" fill="#e2e8f0"/>
-        <path d="M214 218 Q256 224 268 210 Q282 198 296 212" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-        <path d="M128 224 Q132 196 176 196 Q220 196 224 224 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-        <rect x="164" y="188" width="20" height="10" rx="4" fill="#f59e0b"/>
-        <path d="M188 198 Q204 122 174 74" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
-        <path d="M168 58 L116 86 L146 132 L190 88 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round"/>
-        <ellipse cx="131" cy="109" rx="14" ry="28" transform="rotate(-32 131 109)" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-        <circle cx="139" cy="104" r="14" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
-        <!-- 1 -->
-        <line x1="72" y1="212" x2="124" y2="212" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="52" cy="212" r="16" fill="#ef4444"/><text x="52" y="218" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">1</text>
-        <!-- 2 -->
-        <line x1="274" y1="140" x2="202" y2="140" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="294" cy="140" r="16" fill="#0284c7"/><text x="294" y="146" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">2</text>
-        <!-- 3 -->
-        <line x1="72" y1="120" x2="125" y2="106" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="52" cy="120" r="16" fill="#d97706"/><text x="52" y="126" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">3</text>
-        <!-- 4 -->
-        <line x1="258" y1="50" x2="176" y2="68" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="278" cy="50" r="16" fill="#16a34a"/><text x="278" y="56" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">4</text>
+      deskLampDiagram: `<svg viewBox="0 0 360 245" style="width:100%;max-width:340px;display:block;margin:0 auto;">
+        <ellipse cx="180" cy="224" rx="108" ry="10" fill="#e2e8f0"/>
+        <path d="M214 214 Q256 220 268 206 Q282 194 296 208" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+        <path d="M128 220 Q132 192 176 192 Q220 192 224 220 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <rect x="164" y="184" width="20" height="10" rx="4" fill="#f59e0b"/>
+        <path d="M188 194 Q204 118 174 70" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+        <path d="M168 54 L116 82 L146 128 L190 84 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3.5"/>
+        <circle cx="139" cy="100" r="14" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+        <line x1="72" y1="208" x2="124" y2="208" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="52" cy="208" r="16" fill="#ef4444"/><text x="52" y="214" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">1</text>
+        <line x1="274" y1="136" x2="202" y2="136" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="294" cy="136" r="16" fill="#0284c7"/><text x="294" y="142" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">2</text>
+        <line x1="72" y1="116" x2="125" y2="102" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="52" cy="116" r="16" fill="#d97706"/><text x="52" y="122" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">3</text>
+        <line x1="258" y1="46" x2="176" y2="64" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="278" cy="46" r="16" fill="#16a34a"/><text x="278" y="52" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">4</text>
       </svg>`,
 
-      // === CÁC HÌNH SVG MỚI CHO PHẦN 2 (CÂU 14 – 27) ===
-      fanDiagram: `<svg viewBox="0 0 360 255" class="w-full max-w-[350px] h-auto mx-auto">
-        <ellipse cx="176" cy="234" rx="95" ry="10" fill="#e2e8f0"/>
-        <!-- Dây nguồn (4) -->
-        <path d="M214 218 Q254 218 262 204 Q270 190 250 186 Q236 184 246 198 Q258 214 274 222" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-        <rect x="270" y="216" width="16" height="10" rx="2" fill="#475569"/>
-        <!-- Đế quạt & Công tắc (3) -->
-        <path d="M126 230 Q130 198 176 198 Q222 198 226 230 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-        <rect x="148" y="208" width="12" height="10" rx="2" fill="#ef4444"/>
-        <rect x="164" y="208" width="12" height="10" rx="2" fill="#22c55e"/>
-        <rect x="180" y="208" width="12" height="10" rx="2" fill="#38bdf8"/>
-        <!-- Cổ quạt -->
-        <rect x="168" y="138" width="18" height="62" rx="6" fill="#334155"/>
-        <!-- Hộp động cơ (2) -->
-        <rect x="184" y="78" width="44" height="46" rx="14" fill="#475569" stroke="#1e293b" stroke-width="3"/>
-        <rect x="196" y="66" width="10" height="14" rx="3" fill="#94a3b8"/>
-        <!-- Lồng quạt (1) -->
-        <circle cx="152" cy="100" r="56" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
-        <circle cx="152" cy="100" r="42" fill="none" stroke="#7dd3fc" stroke-width="2"/>
-        <circle cx="152" cy="100" r="24" fill="none" stroke="#7dd3fc" stroke-width="2"/>
-        <!-- Cánh quạt bên trong -->
-        <ellipse cx="152" cy="70" rx="12" ry="22" fill="#38bdf8" opacity="0.8"/>
-        <ellipse cx="128" cy="116" rx="12" ry="22" transform="rotate(-120 128 116)" fill="#38bdf8" opacity="0.8"/>
-        <ellipse cx="176" cy="116" rx="12" ry="22" transform="rotate(120 176 116)" fill="#38bdf8" opacity="0.8"/>
-        <circle cx="152" cy="100" r="12" fill="#0369a1"/>
-        <!-- Đường chỉ 1 (Trái trên - Lồng quạt) -->
-        <line x1="68" y1="54" x2="112" y2="66" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="48" cy="54" r="16" fill="#ef4444"/><text x="48" y="60" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">1</text>
-        <!-- Đường chỉ 2 (Phải trên - Hộp động cơ) -->
-        <line x1="292" y1="88" x2="230" y2="96" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="312" cy="88" r="16" fill="#0284c7"/><text x="312" y="94" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">2</text>
-        <!-- Đường chỉ 3 (Trái dưới - Công tắc) -->
-        <line x1="68" y1="212" x2="146" y2="212" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="48" cy="212" r="16" fill="#d97706"/><text x="48" y="218" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">3</text>
-        <!-- Đường chỉ 4 (Phải dưới - Dây nguồn) -->
-        <line x1="292" y1="220" x2="262" y2="216" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/>
-        <circle cx="312" cy="220" r="16" fill="#16a34a"/><text x="312" y="226" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">4</text>
+      fanDiagram: `<svg viewBox="0 0 360 250" style="width:100%;max-width:340px;display:block;margin:0 auto;">
+        <ellipse cx="176" cy="230" rx="95" ry="10" fill="#e2e8f0"/>
+        <path d="M214 214 Q254 214 262 200 Q270 186 250 182 Q236 180 246 194 Q258 210 274 218" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M126 226 Q130 194 176 194 Q222 194 226 226 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <rect x="148" y="204" width="12" height="10" rx="2" fill="#ef4444"/><rect x="164" y="204" width="12" height="10" rx="2" fill="#22c55e"/><rect x="180" y="204" width="12" height="10" rx="2" fill="#38bdf8"/>
+        <rect x="168" y="134" width="18" height="62" rx="6" fill="#334155"/>
+        <rect x="184" y="74" width="44" height="46" rx="14" fill="#475569" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="152" cy="96" r="56" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+        <ellipse cx="152" cy="66" rx="12" ry="22" fill="#38bdf8" opacity="0.8"/>
+        <ellipse cx="128" cy="112" rx="12" ry="22" transform="rotate(-120 128 112)" fill="#38bdf8" opacity="0.8"/>
+        <ellipse cx="176" cy="112" rx="12" ry="22" transform="rotate(120 176 112)" fill="#38bdf8" opacity="0.8"/>
+        <circle cx="152" cy="96" r="12" fill="#0369a1"/>
+        <line x1="68" y1="50" x2="112" y2="62" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="48" cy="50" r="16" fill="#ef4444"/><text x="48" y="56" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">1</text>
+        <line x1="292" y1="84" x2="230" y2="92" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="312" cy="84" r="16" fill="#0284c7"/><text x="312" y="90" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">2</text>
+        <line x1="68" y1="208" x2="146" y2="208" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="48" cy="208" r="16" fill="#d97706"/><text x="48" y="214" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">3</text>
+        <line x1="292" y1="216" x2="262" y2="212" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="312" cy="216" r="16" fill="#16a34a"/><text x="312" y="222" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">4</text>
       </svg>`,
 
-      familyTv: `<svg viewBox="0 0 280 140" class="w-full max-w-[280px] h-auto mx-auto rounded-2xl border-2 border-sky-200 bg-sky-50">
-        <rect x="0" y="110" width="280" height="30" fill="#cbd5e1"/>
-        <!-- Ghế sofa -->
-        <rect x="18" y="62" width="136" height="52" rx="12" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
-        <rect x="14" y="82" width="16" height="32" rx="6" fill="#3b82f6"/>
-        <rect x="142" y="82" width="16" height="32" rx="6" fill="#3b82f6"/>
-        <!-- Gia đình 3 người ngồi ngay ngắn -->
-        <circle cx="52" cy="54" r="12" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><rect x="40" y="66" width="24" height="28" rx="6" fill="#f43f5e"/>
-        <circle cx="86" cy="60" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><rect x="76" y="70" width="20" height="24" rx="5" fill="#eab308"/>
-        <circle cx="120" cy="52" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><rect x="107" y="65" width="26" height="29" rx="6" fill="#22c55e"/>
-        <!-- Mũi tên khoảng cách an toàn -->
-        <line x1="164" y1="88" x2="206" y2="88" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <text x="166" y="80" font-size="10" font-weight="900" fill="#15803d">An toàn</text>
-        <!-- Tivi trên kệ -->
-        <rect x="210" y="92" width="54" height="22" rx="3" fill="#92400e"/>
-        <rect x="214" y="42" width="46" height="46" rx="5" fill="#1e293b"/>
-        <rect x="218" y="46" width="38" height="36" rx="2" fill="#38bdf8"/>
-        <circle cx="242" cy="58" r="5" fill="#fde047"/>
+      familyTv: `<svg viewBox="0 0 280 135" style="width:100%;max-width:270px;display:block;margin:0 auto 12px;border-radius:14px;border:2px solid #bae6fd;background:#f0f9ff;">
+        <rect x="0" y="106" width="280" height="29" fill="#cbd5e1"/>
+        <rect x="18" y="58" width="136" height="52" rx="12" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
+        <circle cx="52" cy="50" r="12" fill="#fed7aa"/><rect x="40" y="62" width="24" height="28" rx="6" fill="#f43f5e"/>
+        <circle cx="86" cy="56" r="10" fill="#fed7aa"/><rect x="76" y="66" width="20" height="24" rx="5" fill="#eab308"/>
+        <circle cx="120" cy="48" r="13" fill="#fed7aa"/><rect x="107" y="61" width="26" height="29" rx="6" fill="#22c55e"/>
+        <line x1="164" y1="84" x2="206" y2="84" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text x="166" y="76" font-size="10" font-weight="900" fill="#15803d">An toàn</text>
+        <rect x="210" y="88" width="54" height="22" rx="3" fill="#92400e"/>
+        <rect x="214" y="38" width="46" height="46" rx="5" fill="#1e293b"/>
+        <rect x="218" y="42" width="38" height="36" rx="2" fill="#38bdf8"/>
       </svg>`,
 
-      chargePhone: `<svg viewBox="0 0 280 140" class="w-full max-w-[280px] h-auto mx-auto rounded-2xl border-2 border-rose-200 bg-rose-50">
-        <rect x="0" y="110" width="280" height="30" fill="#e2e8f0"/>
-        <!-- Ghế sofa -->
-        <rect x="24" y="60" width="144" height="54" rx="12" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
-        <!-- Bạn nhỏ ngồi chơi điện thoại -->
-        <circle cx="96" cy="48" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <path d="M82 44 Q96 26 110 44 Z" fill="#1e293b"/>
-        <rect x="80" y="63" width="32" height="34" rx="8" fill="#38bdf8"/>
-        <!-- Điện thoại cầm trên tay -->
-        <rect x="86" y="72" width="20" height="12" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
-        <!-- Dây sạc nối tới ổ điện -->
-        <path d="M106 78 Q158 112 224 72" fill="none" stroke="#1e293b" stroke-width="3.5"/>
-        <!-- Ổ điện trên tường + tia sét cảnh báo -->
-        <rect x="220" y="56" width="24" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
-        <circle cx="232" cy="70" r="4" fill="#0f172a"/>
-        <circle cx="232" cy="34" r="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
-        <polygon points="233,24 226,35 232,35 229,44 238,32 232,32" fill="#ef4444"/>
+      chargePhone: `<svg viewBox="0 0 280 135" style="width:100%;max-width:270px;display:block;margin:0 auto 12px;border-radius:14px;border:2px solid #fecaca;background:#fef2f2;">
+        <rect x="0" y="106" width="280" height="29" fill="#e2e8f0"/>
+        <rect x="24" y="56" width="144" height="54" rx="12" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
+        <circle cx="96" cy="44" r="15" fill="#fed7aa"/><rect x="80" y="59" width="32" height="34" rx="8" fill="#38bdf8"/>
+        <rect x="86" y="68" width="20" height="12" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+        <path d="M106 74 Q158 108 224 68" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+        <rect x="220" y="52" width="24" height="28" rx="4" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+        <circle cx="232" cy="30" r="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+        <polygon points="233,20 226,31 232,31 229,40 238,28 232,28" fill="#ef4444"/>
       </svg>`,
 
-      bladelessFan: `<svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto">
-        <rect x="44" y="96" width="42" height="22" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+      bladelessFan: `<svg viewBox="0 0 130 130" style="width:86px;height:86px;">
+        <rect x="44" y="96" width="42" height="22" rx="6" fill="#334155"/>
         <rect x="42" y="16" width="46" height="82" rx="23" fill="none" stroke="#0284c7" stroke-width="10"/>
         <rect x="42" y="16" width="46" height="82" rx="23" fill="none" stroke="#bae6fd" stroke-width="3"/>
-        <circle cx="65" cy="107" r="4" fill="#38bdf8"/>
       </svg>`,
 
-      standingFan: `<svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto">
+      standingFan: `<svg viewBox="0 0 130 130" style="width:86px;height:86px;">
         <circle cx="65" cy="40" r="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
         <ellipse cx="65" cy="26" rx="6" ry="12" fill="#38bdf8"/>
         <ellipse cx="52" cy="48" rx="6" ry="12" transform="rotate(-120 52 48)" fill="#38bdf8"/>
         <ellipse cx="78" cy="48" rx="6" ry="12" transform="rotate(120 78 48)" fill="#38bdf8"/>
-        <circle cx="65" cy="40" r="6" fill="#0369a1"/>
         <rect x="61" y="68" width="8" height="44" fill="#475569"/>
         <rect x="42" y="110" width="46" height="10" rx="5" fill="#1e293b"/>
       </svg>`,
 
-      ceilingFanFlat: `<svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto">
+      ceilingFanFlat: `<svg viewBox="0 0 130 130" style="width:86px;height:86px;">
         <rect x="61" y="18" width="8" height="28" fill="#475569"/>
         <ellipse cx="32" cy="54" rx="26" ry="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
         <ellipse cx="98" cy="54" rx="26" ry="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
@@ -663,127 +1123,105 @@
         <circle cx="65" cy="54" r="11" fill="#0369a1"/>
       </svg>`,
 
-      hotIron: `<svg viewBox="0 0 260 135" class="w-full max-w-[260px] h-auto mx-auto rounded-2xl border-2 border-amber-200 bg-amber-50">
-        <!-- Bàn ủi quần áo -->
-        <rect x="20" y="96" width="220" height="12" rx="6" fill="#94a3b8"/>
-        <line x1="66" y1="108" x2="46" y2="132" stroke="#475569" stroke-width="5"/>
-        <line x1="194" y1="108" x2="214" y2="132" stroke="#475569" stroke-width="5"/>
-        <!-- Chiếc áo bị bốc khói -->
-        <path d="M56 96 Q128 82 194 96 L186 112 Q128 104 64 112 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-        <!-- Khói bốc lên -->
-        <path d="M90 66 Q80 46 98 34 Q114 24 128 36 Q142 22 156 38 Q166 50 152 64" fill="none" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- Bàn ủi đặt úp -->
-        <path d="M84 92 H178 L166 64 Q142 54 114 64 L84 92 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
-        <path d="M114 64 Q138 42 162 60" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
-        <rect x="82" y="90" width="98" height="6" rx="2" fill="#ef4444"/>
-        <!-- Dây điện -->
-        <path d="M174 74 Q218 68 232 104" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+      hotIron: `<svg viewBox="0 0 260 130" style="width:100%;max-width:250px;display:block;margin:0 auto 12px;border-radius:14px;border:2px solid #fde68a;background:#fffbeb;">
+        <rect x="20" y="92" width="220" height="12" rx="6" fill="#94a3b8"/>
+        <path d="M56 92 Q128 78 194 92 L186 108 Q128 100 64 108 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <path d="M90 62 Q80 42 98 30 Q114 20 128 32 Q142 18 156 34 Q166 46 152 60" fill="none" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M84 88 H178 L166 60 Q142 50 114 60 L84 88 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="82" y="86" width="98" height="6" rx="2" fill="#ef4444"/>
       </svg>`,
 
-      birthdayLoud: `<svg viewBox="0 0 280 140" class="w-full max-w-[280px] h-auto mx-auto rounded-2xl border-2 border-purple-200 bg-purple-50">
-        <!-- Băng rôn Sinh nhật Tú -->
-        <rect x="74" y="10" width="132" height="24" rx="8" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
-        <text x="140" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">🎂 Sinh nhật Tú</text>
-        <!-- Bàn tiệc -->
-        <rect x="20" y="102" width="240" height="38" fill="#fed7aa"/>
-        <!-- Tú đang vặn loa -->
-        <circle cx="88" cy="64" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <polygon points="78,50 88,30 98,50" fill="#ec4899"/>
-        <rect x="72" y="79" width="32" height="26" rx="6" fill="#3b82f6"/>
-        <!-- Máy thu thanh + Loa ngoài mở cực to -->
-        <rect x="122" y="70" width="52" height="32" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
-        <circle cx="138" cy="86" r="9" fill="#0f172a"/>
-        <rect x="180" y="54" width="36" height="48" rx="6" fill="#1e293b"/>
-        <circle cx="198" cy="70" r="10" fill="#475569" stroke="#facc15" stroke-width="2"/>
-        <circle cx="198" cy="90" r="6" fill="#475569"/>
-        <!-- Sóng âm thanh rất lớn -->
-        <path d="M222 60 Q234 72 222 84 M232 52 Q248 72 232 92" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- Bạn bên cạnh bịt tai -->
-        <circle cx="42" cy="72" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-        <rect x="30" y="85" width="24" height="20" rx="5" fill="#22c55e"/>
-        <text x="228" y="44" font-size="14">🔊</text>
+      birthdayLoud: `<svg viewBox="0 0 280 135" style="width:100%;max-width:270px;display:block;margin:0 auto 12px;border-radius:14px;border:2px solid #e9d5ff;background:#faf5ff;">
+        <rect x="74" y="8" width="132" height="24" rx="8" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+        <text x="140" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">🎂 Sinh nhật Tú</text>
+        <rect x="20" y="98" width="240" height="37" fill="#fed7aa"/>
+        <circle cx="88" cy="60" r="15" fill="#fed7aa"/><rect x="72" y="75" width="32" height="26" rx="6" fill="#3b82f6"/>
+        <rect x="122" y="66" width="52" height="32" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+        <rect x="180" y="50" width="36" height="48" rx="6" fill="#1e293b"/>
+        <path d="M222 56 Q234 68 222 80 M232 48 Q248 68 232 88" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="42" cy="68" r="13" fill="#fed7aa"/><rect x="30" y="81" width="24" height="20" rx="5" fill="#22c55e"/>
       </svg>`
     };
 
     // =========================================================================
-    // 3. DỮ LIỆU ĐẦY ĐỦ 27 CÂU HỎI (PHẦN 1: 1–13 | PHẦN 2: 14–27)
+    // 2. DỮ LIỆU CHÍNH XÁC 27 CÂU HỎI CÔNG NGHỆ LỚP 3 HK1
     // =========================================================================
     const BASE_QUESTIONS = [
-      // ================= PHẦN 1 (TRANG 1 – 2: CÂU 1 – 13) =================
+      // --- PHẦN 1: TRANG 1 – 2 (CÂU 1 – 13) ---
       {
         id: 1, part: 1, page: 1, type: 'mcq',
         prompt: 'Sản phẩm công nghệ là gì?',
         options: [
-          { key: 'a', text: 'Là những sản phẩm có sẵn trong tự nhiên.' },
-          { key: 'b', text: 'Là những sản phẩm do con người săn bắt, hái lượm.' },
-          { key: 'c', text: 'Là những sản phẩm được làm ra để phục vụ con người.' }
+          { key: 'o1', text: 'Là những sản phẩm có sẵn trong tự nhiên.' },
+          { key: 'o2', text: 'Là những sản phẩm do con người săn bắt, hái lượm.' },
+          { key: 'o3', text: 'Là những sản phẩm được làm ra để phục vụ con người.' }
         ],
-        answer: 'c',
+        answer: 'o3',
         explanation: 'Sản phẩm công nghệ là những sản phẩm do con người tạo ra để phục vụ đời sống.'
       },
       {
         id: 2, part: 1, page: 1, type: 'image-mcq',
         prompt: 'Những sản phẩm công nghệ dưới đây, đâu là sản phẩm thường được sử dụng trong gia đình?',
         options: [
-          { key: 'A', label: 'A', svg: 'robot', caption: 'Robot đồ chơi' },
-          { key: 'B', label: 'B', svg: 'fridge', caption: 'Tủ lạnh' },
-          { key: 'C', label: 'C', svg: 'windmill', caption: 'Cối xay gió' }
+          { key: 'o1', svg: 'robot', caption: 'Robot đồ chơi' },
+          { key: 'o2', svg: 'fridge', caption: 'Tủ lạnh' },
+          { key: 'o3', svg: 'windmill', caption: 'Cối xay gió' }
         ],
-        answer: 'B',
-        explanation: 'Tủ lạnh (B) là sản phẩm công nghệ quen thuộc dùng hằng ngày trong gia đình.'
+        answer: 'o2',
+        explanation: 'Tủ lạnh là sản phẩm công nghệ quen thuộc thường dùng hằng ngày trong gia đình.'
       },
       {
         id: 3, part: 1, page: 1, type: 'mcq', svg: 'fireEscape',
         prompt: 'Khi trong nhà có cháy và nhiều khói, em nên làm gì để thoát hiểm?',
         options: [
-          { key: 'a', text: 'Đi thẳng người, chạy nhanh và tìm nơi trú ẩn an toàn.' },
-          { key: 'b', text: 'Tìm nơi trú ẩn ở góc nhà, tránh xa cửa sổ.' },
-          { key: 'c', text: 'Cúi thấp người, che mũi miệng và tìm lối ra ngoài.' }
+          { key: 'o1', text: 'Đi thẳng người, chạy nhanh và tìm nơi trú ẩn an toàn.' },
+          { key: 'o2', text: 'Tìm nơi trú ẩn ở góc nhà, tránh xa cửa sổ.' },
+          { key: 'o3', text: 'Cúi thấp người, che mũi miệng và tìm lối ra ngoài.' }
         ],
-        answer: 'c',
+        answer: 'o3',
         explanation: 'Khói độc bốc lên cao nên cần cúi thấp người, che mũi miệng và tìm lối thoát ra ngoài.'
       },
       {
         id: 4, part: 1, page: 1, type: 'mcq',
         prompt: 'Máy thu thanh có tác dụng gì?',
         options: [
-          { key: 'a', text: 'Giúp chiếu sáng đồ vật trong nhà.' },
-          { key: 'b', text: 'Giúp nghe các chương trình phát thanh.' },
-          { key: 'c', text: 'Giúp xem các chương trình truyền hình.' }
+          { key: 'o1', text: 'Giúp chiếu sáng đồ vật trong nhà.' },
+          { key: 'o2', text: 'Giúp nghe các chương trình phát thanh.' },
+          { key: 'o3', text: 'Giúp xem các chương trình truyền hình.' }
         ],
-        answer: 'b',
+        answer: 'o2',
         explanation: 'Máy thu thanh (radio) dùng để nghe các chương trình phát thanh.'
       },
       {
         id: 5, part: 1, page: 1, type: 'image-mcq',
         prompt: 'Các hình ảnh dưới đây, đâu là sản phẩm công nghệ thường được dùng trong gia đình?',
         options: [
-          { key: 'A', label: 'A', svg: 'tree', caption: 'Cây xanh' },
-          { key: 'B', label: 'B', svg: 'mountain', caption: 'Ngọn núi' },
-          { key: 'C', label: 'C', svg: 'tv', caption: 'Ti vi' }
+          { key: 'o1', svg: 'tree', caption: 'Cây cổ thụ' },
+          { key: 'o2', svg: 'mountain', caption: 'Ngọn núi' },
+          { key: 'o3', svg: 'tv', caption: 'Ti vi' }
         ],
-        answer: 'C',
-        explanation: 'Ti vi (C) là sản phẩm công nghệ thường dùng trong gia đình.'
+        answer: 'o3',
+        explanation: 'Ti vi là sản phẩm công nghệ thường dùng trong gia đình.'
       },
       {
         id: 6, part: 1, page: 1, type: 'image-mcq',
         prompt: 'Các hình ảnh dưới đây, đối tượng nào là đối tượng tự nhiên?',
         options: [
-          { key: 'A', label: 'A', svg: 'tree', caption: 'Cây xanh' },
-          { key: 'B', label: 'B', svg: 'riceCooker', caption: 'Nồi cơm điện' },
-          { key: 'C', label: 'C', svg: 'bicycle', caption: 'Xe đạp' }
+          { key: 'o1', svg: 'tree', caption: 'Cây xanh' },
+          { key: 'o2', svg: 'riceCooker', caption: 'Nồi cơm điện' },
+          { key: 'o3', svg: 'bicycle', caption: 'Xe đạp' }
         ],
-        answer: 'A',
-        explanation: 'Cây xanh (A) có sẵn trong thiên nhiên nên là đối tượng tự nhiên.'
+        answer: 'o1',
+        explanation: 'Cây xanh có sẵn trong thiên nhiên nên là đối tượng tự nhiên.'
       },
       {
         id: 7, part: 1, page: 1, type: 'tf-image',
         prompt: 'Đúng ghi Đ, sai ghi S vào ô trống. Việc làm nào đúng, việc làm nào sai?',
         items: [
-          { key: 'img1', svg: 'lampWrong', caption: 'Cúi sát mặt vào bàn và đèn học', answer: 'S' },
-          { key: 'img2', svg: 'lampRight', caption: 'Ngồi học thẳng lưng, đúng khoảng cách', answer: 'Đ' }
+          { key: 'img1', svg: 'lampWrong', caption: 'Bật đèn học chiếu thẳng vào mắt / đứng nghịch đèn', answer: 'S' },
+          { key: 'img2', svg: 'lampRight', caption: 'Ngồi học ngay ngắn, đèn đặt bên trái chiếu sáng vở', answer: 'Đ' }
         ],
-        explanation: 'Cúi sát mặt vào đèn học gây hại mắt (S). Ngồi học thẳng lưng, khoảng cách đúng là an toàn (Đ).'
+        explanation: 'Để đèn chiếu thẳng vào mắt gây hại mắt (S). Ngồi học ngay ngắn, đèn chiếu sáng trang vở là đúng (Đ).'
       },
       {
         id: 8, part: 1, page: 2, type: 'tf-text',
@@ -792,51 +1230,51 @@
           { key: 't1', text: 'Báo thức, làm đồ dùng học tập.', answer: 'S' },
           { key: 't2', text: 'Cung cấp ánh sáng, bảo vệ mắt.', answer: 'Đ' }
         ],
-        explanation: 'Đèn học có tác dụng chính là cung cấp ánh sáng và bảo vệ mắt (Đ).'
+        explanation: 'Tác dụng chính của đèn học là cung cấp ánh sáng và bảo vệ mắt (Đ).'
       },
       {
         id: 9, part: 1, page: 2, type: 'matching',
         prompt: 'Em hãy nối đúng vai trò của đài phát thanh, máy thu thanh.',
         leftItems: [
-          { key: 'radio', label: 'Máy thu thanh', svg: 'radio' },
+          { key: 'radio', label: 'Máy thu thanh (Radio)', svg: 'radio' },
           { key: 'station', label: 'Đài phát thanh', svg: 'broadcastStation' }
         ],
         rightItems: [
-          { key: 'a', text: 'a. Sản xuất chương trình và phát tín hiệu truyền thanh qua ăng ten.' },
-          { key: 'b', text: 'b. Thu nhận các tín hiệu và phát âm thanh qua loa.' }
+          { key: 'r1', text: 'Sản xuất chương trình và phát tín hiệu truyền thanh qua ăng ten.' },
+          { key: 'r2', text: 'Thu nhận các tín hiệu và phát âm thanh qua loa.' }
         ],
-        answer: { radio: 'b', station: 'a' },
-        explanation: 'Máy thu thanh → b (Thu nhận tín hiệu và phát âm thanh qua loa). Đài phát thanh → a (Sản xuất chương trình và phát tín hiệu qua ăng ten).'
+        answer: { radio: 'r2', station: 'r1' },
+        explanation: 'Máy thu thanh → Thu nhận tín hiệu và phát âm thanh qua loa. Đài phát thanh → Sản xuất chương trình và phát tín hiệu qua ăng ten.'
       },
       {
         id: 10, part: 1, page: 2, type: 'mark-x',
-        prompt: 'Em hãy đánh dấu X vào ô trống trước hình ảnh em cho là không đúng về an toàn khi sử dụng đồ công nghệ trong gia đình.',
+        prompt: 'Em hãy đánh dấu X vào ô trống dưới hình ảnh em cho là không đúng về an toàn khi sử dụng đồ công nghệ trong gia đình.',
         items: [
-          { key: 'h1', svg: 'wetHands', caption: 'Tay ướt chạm vào bảng điện', shouldMark: true },
-          { key: 'h2', svg: 'ceilingFanCircle', caption: 'Quạt trần quay bình thường trên trần', shouldMark: false },
-          { key: 'h3', svg: 'overloadSocket', caption: 'Cắm quá nhiều phích cắm bị bốc khói', shouldMark: true }
+          { key: 'h1', svg: 'wetHands', caption: 'Chạm vào ổ cắm điện khi không an toàn', shouldMark: true },
+          { key: 'h2', svg: 'ceilingFanCircle', caption: 'Quạt trần quay an toàn trên cao', shouldMark: false },
+          { key: 'h3', svg: 'overloadSocket', caption: 'Cắm quá nhiều phích cắm gây bốc khói', shouldMark: true }
         ],
-        explanation: 'Hình 1 (tay ướt chạm bảng điện) và Hình 3 (ổ cắm quá tải bốc khói) là không an toàn nên cần đánh dấu X.'
+        explanation: 'Hình 1 và Hình 3 là hành động không an toàn về điện nên cần đánh dấu X.'
       },
       {
         id: 11, part: 1, page: 2, type: 'tf-image',
         prompt: 'Đúng ghi Đ, sai ghi S vào ô trống dưới mỗi hình ảnh sau: Việc làm nào đúng, việc làm nào sai?',
         items: [
-          { key: 'img1', svg: 'soccerNearTv', caption: 'Đá bóng trong phòng sát màn hình ti vi', answer: 'S' },
-          { key: 'img2', svg: 'cleanFan', caption: 'Rút phích cắm rồi lau chùi quạt điện', answer: 'Đ' }
+          { key: 'img1', svg: 'soccerNearTv', caption: 'Đá bóng ngay trong phòng gần ti vi', answer: 'S' },
+          { key: 'img2', svg: 'cleanFan', caption: 'Hai bố con lau chùi quạt điện khi đã rút phích cắm', answer: 'Đ' }
         ],
-        explanation: 'Đá bóng gần ti vi dễ làm hỏng đồ và nguy hiểm (S). Rút điện rồi lau chùi quạt là đúng cách (Đ).'
+        explanation: 'Đá bóng gần ti vi dễ làm vỡ, hỏng thiết bị (S). Rút phích cắm rồi vệ sinh quạt điện là đúng (Đ).'
       },
       {
         id: 12, part: 1, page: 2, type: 'diagram-bank',
-        prompt: 'Em hãy điền tên các bộ phận chính của đèn học vào hình dưới đây?',
+        prompt: 'Em hãy điền tên các bộ phận chính của đèn học vào hình dưới đây:',
         svg: 'deskLampDiagram',
         wordBank: ['Chụp đèn', 'Đế đèn', 'Bóng đèn', 'Thân đèn'],
         slots: [
-          { key: '1', label: '1', color: 'bg-red-500', answer: 'Đế đèn' },
-          { key: '2', label: '2', color: 'bg-sky-600', answer: 'Thân đèn' },
-          { key: '3', label: '3', color: 'bg-amber-600', answer: 'Bóng đèn' },
-          { key: '4', label: '4', color: 'bg-emerald-600', answer: 'Chụp đèn' }
+          { key: '1', label: '1', color: '#ef4444', answer: 'Đế đèn' },
+          { key: '2', label: '2', color: '#0284c7', answer: 'Thân đèn' },
+          { key: '3', label: '3', color: '#d97706', answer: 'Bóng đèn' },
+          { key: '4', label: '4', color: '#16a34a', answer: 'Chụp đèn' }
         ],
         explanation: 'Các bộ phận chính của đèn học: (1) Đế đèn, (2) Thân đèn, (3) Bóng đèn, (4) Chụp đèn.'
       },
@@ -844,31 +1282,31 @@
         id: 13, part: 1, page: 2, type: 'mcq',
         prompt: 'Tác dụng của máy thu thanh là:',
         options: [
-          { key: 'a', text: 'Xem tin tức, thông tin giải trí và một số chương trình giáo dục.' },
-          { key: 'b', text: 'Nghe tin tức, thông tin giải trí và một số chương trình giáo dục.' },
-          { key: 'c', text: 'Chơi game, lướt mạng xã hội, tìm kiếm thông tin trên mạng.' }
+          { key: 'o1', text: 'Xem tin tức, thông tin giải trí và một số chương trình giáo dục.' },
+          { key: 'o2', text: 'Nghe tin tức, thông tin giải trí và một số chương trình giáo dục.' },
+          { key: 'o3', text: 'Chơi game, lướt mạng xã hội, tìm kiếm thông tin trên mạng.' }
         ],
-        answer: 'b',
-        explanation: 'Máy thu thanh giúp chúng ta nghe tin tức, thông tin giải trí và một số chương trình giáo dục.'
+        answer: 'o2',
+        explanation: 'Máy thu thanh giúp nghe tin tức, thông tin giải trí và một số chương trình giáo dục.'
       },
 
-      // ================= PHẦN 2 (TRANG 3 – 5: CÂU 14 – 27) =================
+      // --- PHẦN 2: TRANG 3 – 5 (CÂU 14 – 27) ---
       {
         id: 14, part: 2, page: 3, type: 'diagram-bank',
         prompt: 'Điền các từ ngữ chỉ các bộ phận chính của quạt điện vào ô thích hợp:',
         svg: 'fanDiagram',
         wordBank: ['Lồng quạt', 'Hộp động cơ', 'Công tắc', 'Dây nguồn'],
         slots: [
-          { key: '1', label: '1', color: 'bg-red-500', answer: 'Lồng quạt' },
-          { key: '2', label: '2', color: 'bg-sky-600', answer: 'Hộp động cơ' },
-          { key: '3', label: '3', color: 'bg-amber-600', answer: 'Công tắc' },
-          { key: '4', label: '4', color: 'bg-emerald-600', answer: 'Dây nguồn' }
+          { key: '1', label: '1', color: '#ef4444', answer: 'Lồng quạt' },
+          { key: '2', label: '2', color: '#0284c7', answer: 'Hộp động cơ' },
+          { key: '3', label: '3', color: '#d97706', answer: 'Công tắc' },
+          { key: '4', label: '4', color: '#16a34a', answer: 'Dây nguồn' }
         ],
         explanation: '4 bộ phận chính của quạt điện: (1) Lồng quạt, (2) Hộp động cơ, (3) Công tắc, (4) Dây nguồn.'
       },
       {
         id: 15, part: 2, page: 3, type: 'matching',
-        prompt: 'Nối cột A với cột B thích hợp để nói về các bước sử dụng đèn học đúng cách:',
+        prompt: 'Nối cột A với cột B thích hợp để nói về các bước sử dụng đèn đúng cách:',
         leftItems: [
           { key: 'b1', label: 'Bước 1' },
           { key: 'b2', label: 'Bước 2' },
@@ -882,54 +1320,54 @@
           { key: 'r4', text: 'Tắt đèn khi không sử dụng' }
         ],
         answer: { b1: 'r2', b2: 'r3', b3: 'r1', b4: 'r4' },
-        explanation: 'Thứ tự đúng: Bước 1: Đặt đèn vị trí phù hợp → Bước 2: Bật đèn → Bước 3: Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → Bước 4: Tắt đèn khi không sử dụng.'
+        explanation: 'Bước 1: Đặt đèn vị trí phù hợp → Bước 2: Bật đèn → Bước 3: Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → Bước 4: Tắt đèn khi không sử dụng.'
       },
       {
         id: 16, part: 2, page: 3, type: 'mcq', svg: 'familyTv',
         prompt: 'Quan sát hình ảnh dưới đây và cho biết: Khi xem ti vi, chúng ta cần lựa chọn vị trí ngồi và khoảng cách như thế nào để đảm bảo an toàn cho mắt?',
         options: [
-          { key: 'a', text: 'Ngồi chính diện với màn hình ti vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất.' },
-          { key: 'b', text: 'Ngồi thật sát màn hình ti vi và nhìn nghiêng để thấy hình ảnh to hơn.' },
-          { key: 'c', text: 'Nằm sát màn hình trong phòng tắt hết đèn để xem cho rõ.' }
+          { key: 'o1', text: 'Ngồi chính diện với màn hình ti vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất.' },
+          { key: 'o2', text: 'Ngồi thật sát màn hình ti vi để nhìn cho rõ hình ảnh.' },
+          { key: 'o3', text: 'Nằm nghiêng một bên và tắt hết đèn trong phòng khi xem.' }
         ],
-        answer: 'a',
-        explanation: 'Ngồi chính diện và giữ khoảng cách an toàn giúp bảo vệ thị lực, tránh bị cận thị và mỏi mắt.',
-        sampleAnswer: 'Khi xem ti vi, chúng ta cần ngồi chính diện với màn hình ti vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất.'
+        answer: 'o1',
+        explanation: 'Ngồi chính diện và giữ khoảng cách an toàn giúp bảo vệ mắt, tránh mỏi mắt và cận thị.',
+        sampleAnswer: 'Khi xem ti-vi, chúng ta cần ngồi chính diện với màn hình ti-vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất.'
       },
       {
         id: 17, part: 2, page: 3, type: 'mcq', svg: 'chargePhone',
         prompt: 'Em sẽ khuyên bạn nhỏ thế nào trong tình huống như hình vẽ?',
         options: [
-          { key: 'a', text: '"Bạn ơi không nên vừa sạc pin vừa chơi điện thoại nhé, vì rất dễ làm máy bị cháy nổ, rất nguy hiểm!"' },
-          { key: 'b', text: '"Bạn cứ vừa sạc vừa chơi thoải mái, miễn là ngồi trên ghế sofa là được."' },
-          { key: 'c', text: '"Bạn nên bật độ sáng màn hình cao nhất để điện thoại sạc nhanh hơn."' }
+          { key: 'o1', text: 'Bạn ơi không nên vừa sạc pin vừa chơi điện thoại nhé, vì rất dễ làm máy bị cháy nổ, rất nguy hiểm.' },
+          { key: 'o2', text: 'Bạn cứ chơi thoải mái để pin không bị hết giữa chừng.' },
+          { key: 'o3', text: 'Bạn nên bật thêm nhiều ứng dụng nữa cho vui.' }
         ],
-        answer: 'a',
-        explanation: 'Vừa sạc pin vừa dùng điện thoại làm pin nóng lên rất nhanh, dễ gây giật điện hoặc cháy nổ.',
-        sampleAnswer: 'Bạn ơi không nên vừa sạc pin vừa chơi điện thoại nhé, vì rất dễ làm máy bị cháy nổ, rất nguy hiểm!'
+        answer: 'o1',
+        explanation: 'Vừa sạc pin vừa sử dụng điện thoại dễ làm nóng máy, gây cháy nổ và điện giật.',
+        sampleAnswer: 'Bạn ơi không nên vừa sạc pin vừa chơi điện thoại nhé, vì rất dễ làm máy bị cháy nổ, rất nguy hiểm.'
       },
       {
         id: 18, part: 2, page: 3, type: 'multi-select',
-        prompt: 'Em cần làm những gì để đảm bảo an toàn khi sử dụng đồ dùng trong gia đình? (Chọn tất cả các việc làm đúng)',
+        prompt: 'Em cần làm những gì để đảm bảo an toàn khi sử dụng đồ dùng trong gia đình? (Chọn tất cả đáp án đúng)',
         options: [
-          { key: 'o1', text: 'Tắt thiết bị điện khi không sử dụng.', correct: true },
-          { key: 'o2', text: 'Không cắm quá nhiều đồ dùng điện vào cùng một ổ cắm.', correct: true },
-          { key: 'o3', text: 'Đóng cửa tủ lạnh ngay sau khi lấy đồ.', correct: true },
-          { key: 'o4', text: 'Vừa sạc pin vừa sử dụng điện thoại hoặc chạm tay ướt vào ổ điện.', correct: false }
+          { key: 'o1', text: 'Tắt thiết bị khi không sử dụng.', correct: true },
+          { key: 'o2', text: 'Không cắm nhiều đồ dùng điện vào một ổ cắm.', correct: true },
+          { key: 'o3', text: 'Đóng tủ lạnh ngay sau khi lấy đồ.', correct: true },
+          { key: 'o4', text: 'Dùng tay ướt chạm vào công tắc, ổ cắm điện.', correct: false }
         ],
-        explanation: 'Cần tắt thiết bị khi không dùng, không cắm quá nhiều thiết bị vào 1 ổ cắm và đóng tủ lạnh ngay sau khi lấy đồ.',
+        explanation: 'Cần tắt thiết bị khi không dùng, không cắm quá tải vào một ổ cắm và đóng tủ lạnh ngay sau khi lấy đồ.',
         sampleAnswer: 'Tắt thiết bị khi không sử dụng, không nên cắm nhiều đồ dùng điện vào một ổ cắm, đóng tủ lạnh ngay sau khi lấy đồ.'
       },
       {
         id: 19, part: 2, page: 4, type: 'fill-blank',
-        prompt: 'Chọn các từ trong ngoặc điền vào chỗ chấm sao cho phù hợp:',
+        prompt: 'Chọn các từ trong ngoặc điền vào chỗ chấm sao cho phù hợp: (thu tín hiệu, phát tín hiệu, phát hình ảnh)',
         wordBank: ['thu tín hiệu', 'phát tín hiệu', 'phát hình ảnh'],
         sentences: [
-          { before: '+ Đài truyền hình sản xuất các chương trình và ', slot: 's1', after: ' truyền hình thông qua ăng ten.' },
-          { before: '+ Máy thu hình dùng ăng ten ', slot: 's2', after: ' truyền hình và phát hình ảnh trên màn hình và âm thanh ra loa.' }
+          { parts: [{ text: '+ Đài truyền hình sản xuất các chương trình và ' }, { slot: 's1' }, { text: ' truyền hình thông qua ăng ten.' }] },
+          { parts: [{ text: '+ Máy thu hình dùng ăng ten ' }, { slot: 's2' }, { text: ' truyền hình và phát hình ảnh trên màn hình và âm thanh ra loa.' }] }
         ],
         answer: { s1: 'phát tín hiệu', s2: 'thu tín hiệu' },
-        explanation: 'Đài truyền hình là nơi phát tín hiệu; Máy thu hình (Ti vi) dùng ăng ten để thu tín hiệu.'
+        explanation: 'Đài truyền hình phát tín hiệu; Máy thu hình dùng ăng ten thu tín hiệu.'
       },
       {
         id: 20, part: 2, page: 4, type: 'q20-combined',
@@ -942,48 +1380,49 @@
         ],
         mcqPrompt: 'Ý b: Nếu nhà có em bé nhỏ, em nên chọn loại quạt nào và vì sao?',
         mcqOptions: [
-          { key: 'a', text: 'Chọn quạt không cánh hoặc quạt trần, vì an toàn cho em bé (bé không thò tay vào cánh quạt được) và có nhiều không gian vui chơi.' },
-          { key: 'b', text: 'Chọn quạt đứng tháo lồng bảo vệ để quạt mát hơn cho em bé.' },
-          { key: 'c', text: 'Chọn quạt đứng đặt sát chỗ em bé nằm để bé tự ấn nút và sờ cánh quạt.' }
+          { key: 'o1', text: 'Chọn quạt trần (hoặc quạt không cánh) vì an toàn cho em bé, tránh bé chạm tay vào cánh quạt và có thêm không gian vui chơi.' },
+          { key: 'o2', text: 'Chọn quạt đứng đặt ngay cạnh chỗ em bé bò chơi để em bé tự bấm nút.' },
+          { key: 'o3', text: 'Chọn chiếc quạt nào cánh càng sắc, quay càng thấp càng tốt.' }
         ],
-        mcqAnswer: 'a',
-        explanation: 'Hình 1: Quạt không cánh, Hình 2: Quạt đứng, Hình 3: Quạt trần. Nhà có em bé nên chọn quạt không cánh hoặc quạt trần để đảm bảo an toàn.',
-        sampleAnswer: '1: Quạt không cánh, 2: Quạt đứng, 3: Quạt trần. Em sẽ chọn quạt trần (hoặc quạt không cánh) vì an toàn cho em bé và có nhiều không gian chơi với em hơn.'
+        mcqAnswer: 'o1',
+        explanation: 'Hình 1: Quạt không cánh; Hình 2: Quạt đứng; Hình 3: Quạt trần. Nhà có em bé nhỏ nên chọn quạt trần hoặc quạt không cánh để an toàn.',
+        sampleAnswer: '1: Quạt không cánh; 2: Quạt đứng; 3: Quạt trần. Em sẽ chọn quạt trần (hoặc quạt không cánh) vì an toàn cho em bé và có nhiều không gian chơi hơn.'
       },
       {
         id: 21, part: 2, page: 4, type: 'q21-combined',
-        prompt: 'Em hãy nhận diện các sản phẩm công nghệ trong gia đình và cách bảo quản chúng đúng cách:',
+        prompt: 'Em hãy liệt kê một số sản phẩm công nghệ có trong gia đình mình. Em cần làm gì để bảo quản các sản phẩm công nghệ đó?',
         partA: {
-          title: 'Ý a: Chọn tất cả các sản phẩm công nghệ trong gia đình:',
+          title: 'Ý a: Chọn các sản phẩm công nghệ trong gia đình:',
           options: [
-            { key: 'a1', text: 'Ti vi, máy lạnh, đèn học, quạt trần', correct: true },
-            { key: 'a2', text: 'Tủ lạnh, nồi cơm điện, máy thu thanh', correct: true },
-            { key: 'a3', text: 'Cây xanh, ngọn núi, sỏi đá tự nhiên', correct: false }
+            { key: 'a1', text: 'Ti vi', correct: true },
+            { key: 'a2', text: 'Máy lạnh', correct: true },
+            { key: 'a3', text: 'Đèn học', correct: true },
+            { key: 'a4', text: 'Quạt trần', correct: true },
+            { key: 'a5', text: 'Cây xanh', correct: false }
           ]
         },
         partB: {
-          title: 'Ý b: Chọn tất cả các cách bảo quản đúng sản phẩm công nghệ:',
+          title: 'Ý b: Chọn các việc làm đúng để bảo quản sản phẩm công nghệ:',
           options: [
-            { key: 'b1', text: 'Không để ướt sản phẩm công nghệ.', correct: true },
-            { key: 'b2', text: 'Lau chùi, vệ sinh thường xuyên (sau khi đã tắt và rút điện).', correct: true },
-            { key: 'b3', text: 'Tắt điện khi không sử dụng.', correct: true },
-            { key: 'b4', text: 'Dội nước trực tiếp lên quạt và ti vi để rửa sạch bụi.', correct: false }
+            { key: 'b1', text: 'Lau chùi thường xuyên', correct: true },
+            { key: 'b2', text: 'Tắt điện khi không sử dụng', correct: true },
+            { key: 'b3', text: 'Không làm rơi hay va đập mạnh', correct: true },
+            { key: 'b4', text: 'Dùng khăn ướt đẫm nước lau khi máy đang cắm điện', correct: false }
           ]
         },
-        explanation: 'Sản phẩm công nghệ do con người tạo ra; cần giữ khô ráo, lau chùi thường xuyên khi đã rút điện và tắt khi không dùng.',
-        sampleAnswer: 'Sản phẩm công nghệ: ti vi, máy lạnh, đèn, quạt trần... Cách bảo quản: không để ướt sản phẩm, lau chùi thường xuyên, tắt điện khi không sử dụng.'
+        explanation: 'Ti vi, máy lạnh, đèn học, quạt trần là sản phẩm công nghệ; cần bảo quản bằng cách lau chùi thường xuyên, tắt điện khi không dùng và tránh va đập.',
+        sampleAnswer: 'Sản phẩm công nghệ: ti vi, máy lạnh, đèn, quạt trần... Bảo quản: không làm rơi vỡ, lau chùi thường xuyên, tắt điện khi không sử dụng.'
       },
       {
         id: 22, part: 2, page: 4, type: 'mcq', svg: 'hotIron',
         prompt: 'Nếu gặp tình huống như hình bên dưới, em sẽ xử lí như thế nào để đảm bảo an toàn?',
         options: [
-          { key: 'a', text: 'Nhanh chóng báo cho người lớn biết để kịp thời tắt và rút phích cắm bàn ủi.' },
-          { key: 'b', text: 'Tự cầm tay trần vào mặt bàn ủi đang nóng để nhấc ra.' },
-          { key: 'c', text: 'Đổ nước trực tiếp lên chiếc bàn ủi đang cắm điện.' },
-          { key: 'd', text: 'Bỏ đi chơi chỗ khác, không nói với ai.' }
+          { key: 'o1', text: 'Nhanh chóng báo cho người lớn biết để ngắt điện và tắt bàn ủi.' },
+          { key: 'o2', text: 'Tự tay cầm vào mặt nóng của bàn ủi để nhấc ra.' },
+          { key: 'o3', text: 'Đổ nước trực tiếp lên bàn ủi đang cắm điện.' }
         ],
-        answer: 'a',
-        explanation: 'Bàn ủi đang cắm điện rất nóng và có nguy cơ cháy quần áo, bé cần gọi ngay người lớn để xử lý an toàn.',
+        answer: 'o1',
+        explanation: 'Bàn ủi đang bật rất nóng và có nguy cơ gây cháy, cần báo ngay cho người lớn để tắt an toàn.',
         sampleAnswer: 'Em sẽ nhanh chóng báo cho người lớn biết để tắt bàn ủi.'
       },
       {
@@ -991,24 +1430,8 @@
         prompt: 'Điền các từ ngữ vào chỗ chấm thích hợp:',
         wordBank: ['sản xuất', 'phát tín hiệu', 'thiết bị', 'phát hình ảnh'],
         sentences: [
-          {
-            parts: [
-              { text: '+ Đài truyền hình là nơi ' },
-              { slot: 's1' },
-              { text: ' các chương trình truyền hình, ' },
-              { slot: 's2' },
-              { text: ' truyền hình qua ăng ten hoặc truyền qua cáp truyền hình.' }
-            ]
-          },
-          {
-            parts: [
-              { text: '+ Ti vi là ' },
-              { slot: 's3' },
-              { text: ' thu tín hiệu truyền hình, ' },
-              { slot: 's4' },
-              { text: ' trên màn hình và âm thanh ra loa.' }
-            ]
-          }
+          { parts: [{ text: '+ Đài truyền hình là nơi ' }, { slot: 's1' }, { text: ' các chương trình truyền hình, ' }, { slot: 's2' }, { text: ' truyền hình qua ăng ten hoặc truyền qua cáp truyền hình.' }] },
+          { parts: [{ text: '+ Ti vi là ' }, { slot: 's3' }, { text: ' thu tín hiệu truyền hình, ' }, { slot: 's4' }, { text: ' trên màn hình và âm thanh ra loa.' }] }
         ],
         answer: { s1: 'sản xuất', s2: 'phát tín hiệu', s3: 'thiết bị', s4: 'phát hình ảnh' },
         explanation: 'Đài truyền hình: sản xuất, phát tín hiệu. Ti vi: thiết bị, phát hình ảnh.'
@@ -1029,67 +1452,80 @@
           { key: 'r4', text: 'Tắt quạt khi không sử dụng' }
         ],
         answer: { b1: 'r3', b2: 'r1', b3: 'r2', b4: 'r4' },
-        explanation: 'Thứ tự đúng: Bước 1: Đặt quạt trên bề mặt phẳng, chắc chắn → Bước 2: Bật quạt và chọn tốc độ quay → Bước 3: Điều chỉnh hướng gió → Bước 4: Tắt quạt khi không sử dụng.'
+        explanation: 'Bước 1: Đặt quạt trên bề mặt phẳng, chắc chắn → Bước 2: Bật quạt và chọn tốc độ quay → Bước 3: Điều chỉnh hướng gió → Bước 4: Tắt quạt khi không sử dụng.'
       },
       {
         id: 25, part: 2, page: 5, type: 'mcq', svg: 'birthdayLoud',
         prompt: 'Sinh nhật Tú, bố mới mua cho Tú một chiếc máy thu thanh. Tú bật máy với âm lượng lớn nhất và sử dụng thêm loa ngoài. Theo em, việc làm của Tú đúng hay sai? Vì sao?',
         options: [
-          { key: 'a', text: 'Sai. Vì bật âm lượng quá lớn và dùng thêm loa ngoài sẽ gây tiếng ồn, ảnh hưởng đến thính giác của bản thân và mọi người xung quanh.' },
-          { key: 'b', text: 'Đúng. Vì ngày sinh nhật cần bật âm lượng lớn hết cỡ cho cả khu phố cùng nghe.' },
-          { key: 'c', text: 'Đúng. Vì bật âm lượng lớn nhất giúp máy thu thanh bền hơn.' }
+          { key: 'o1', text: 'Sai. Vì bật âm lượng quá lớn và dùng thêm loa ngoài sẽ gây tiếng ồn, ảnh hưởng đến thính giác của bản thân và mọi người xung quanh.' },
+          { key: 'o2', text: 'Đúng. Vì ngày sinh nhật thì bật càng to càng vui, không sao cả.' },
+          { key: 'o3', text: 'Đúng. Vì bật âm lượng lớn nhất giúp máy thu thanh bền hơn.' }
         ],
-        answer: 'a',
-        explanation: 'Nghe âm lượng quá lớn sẽ gây ô nhiễm tiếng ồn và làm hại thính giác (tai).',
+        answer: 'o1',
+        explanation: 'Âm lượng quá lớn gây tiếng ồn và ảnh hưởng xấu đến thính giác.',
         sampleAnswer: 'Việc làm của Tú là sai. Vì bật máy thu thanh với âm lượng quá lớn và sử dụng thêm loa ngoài sẽ gây tiếng ồn, ảnh hưởng đến thính giác của bản thân và mọi người xung quanh.'
       },
       {
         id: 26, part: 2, page: 5, type: 'multi-select',
-        prompt: 'Em hãy chọn các cách sử dụng đèn học đúng cách và an toàn?',
+        prompt: 'Em hãy nêu cách sử dụng đèn học đúng cách và an toàn? (Chọn tất cả đáp án đúng)',
         options: [
-          { key: 'o1', text: 'Đặt đèn ở vị trí phù hợp (đủ sáng, không bị bóng tay che khuất).', correct: true },
-          { key: 'o2', text: 'Bật đèn khi học ở nơi thiếu ánh sáng và điều chỉnh độ sáng, hướng chiếu phù hợp.', correct: true },
+          { key: 'o1', text: 'Đặt đèn ở vị trí phù hợp (không gây chói mắt hoặc sấp bóng).', correct: true },
+          { key: 'o2', text: 'Bật đèn khi học ở nơi thiếu ánh sáng, điều chỉnh độ cao và hướng chiếu sáng.', correct: true },
           { key: 'o3', text: 'Tắt đèn khi không sử dụng.', correct: true },
-          { key: 'o4', text: 'Nhìn thẳng vào bóng đèn đang bật sáng hoặc cúi sát mặt vào đèn học.', correct: false }
+          { key: 'o4', text: 'Chiếu thẳng ánh sáng bóng đèn vào mắt để nhìn rõ hơn.', correct: false }
         ],
-        explanation: 'Sử dụng đèn học đúng cách giúp bảo vệ mắt và tiết kiệm điện.',
-        sampleAnswer: 'Đặt đèn ở vị trí phù hợp. Bật đèn khi học ở nơi thiếu ánh sáng. Tắt đèn khi không sử dụng.'
+        explanation: 'Đặt đèn đúng vị trí, bật khi thiếu sáng và tắt khi không sử dụng giúp bảo vệ mắt và tiết kiệm điện.',
+        sampleAnswer: 'Đặt đèn ở vị trí phù hợp. Bật đèn khi học ở nơi thiếu ánh sáng, điều chỉnh độ cao, hướng chiếu sáng. Tắt đèn khi không sử dụng.'
       },
       {
         id: 27, part: 2, page: 5, type: 'multi-select',
-        prompt: 'Hãy chọn tên các chương trình truyền hình thiếu nhi phù hợp với lứa tuổi của em:',
+        prompt: 'Hãy kể tên các chương trình truyền hình thiếu nhi mà em biết? (Chọn tất cả chương trình dành cho thiếu nhi)',
         options: [
-          { key: 'o1', text: 'Bông hoa nhỏ / Vườn cổ tích', correct: true },
-          { key: 'o2', text: 'Hoạt hình thiếu nhi (Doraemon, Thám tử lừng danh Conan, ...)', correct: true },
-          { key: 'o3', text: 'Trạng nguyên nhí / Nhanh như chớp nhí', correct: true },
-          { key: 'o4', text: 'Quà tặng cuộc sống / Chúc bé ngủ ngon', correct: true },
-          { key: 'o5', text: 'Phim kinh dị, hành động bạo lực dành cho người lớn', correct: false },
-          { key: 'o6', text: 'Bản tin tài chính chứng khoán chuyên sâu buổi khuya', correct: false }
+          { key: 'o1', text: 'Phim hoạt hình thiếu nhi (Doraemon, Tom & Jerry...).', correct: true },
+          { key: 'o2', text: 'Vườn cổ tích / Trạng nguyên nhí.', correct: true },
+          { key: 'o3', text: 'Đồ Rê Mí / Thiếu nhi tài năng.', correct: true },
+          { key: 'o4', text: 'Bản tin tài chính chứng khoán chuyên sâu.', correct: false }
         ],
-        explanation: 'Bé nên chọn xem các chương trình thiếu nhi bổ ích, vui tươi và phù hợp với lứa tuổi.',
-        sampleAnswer: 'Bông hoa nhỏ, Vườn cổ tích, Quà tặng cuộc sống, Hoạt hình thiếu nhi, Trạng nguyên nhí, Nhanh như chớp nhí, Chúc bé ngủ ngon.'
+        explanation: 'Bé nên xem các chương trình thiếu nhi bổ ích, vui tươi và phù hợp lứa tuổi.',
+        sampleAnswer: 'Các chương trình thiếu nhi: Phim hoạt hình (Doraemon, Tom & Jerry...), Vườn cổ tích, Trạng nguyên nhí, Đồ Rê Mí...'
       }
     ];
 
     // =========================================================================
-    // 4. TRẠNG THÁI ỨNG DỤNG
+    // 3. TRẠNG THÁI ỨNG DỤNG & XÁO TRỘN THÔNG MINH
     // =========================================================================
     let questions = JSON.parse(JSON.stringify(BASE_QUESTIONS));
     let answers = {};
     let currentSection = 'all'; // 'all' | 'part1' | 'part2'
     let reviewFilter = 'all';   // 'all' | 'wrong'
     let isSubmitted = false;
-    let gradedResults = {};     // { qId: true | false }
+    let isShuffled = false;
+    let gradedResults = {};
+    let matchSelections = {};
+    let activeSlots = {};
 
-    // Trạng thái chọn tạm cho Nối câu (Câu 9, 15, 24) & Ngân hàng từ (12, 14, 19, 20, 23)
-    let matchSelections = {};   // { qId: { side: 'left'|'right', key } }
-    let activeSlots = {};       // { qId: slotKey }
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
 
     function initAnswers() {
       answers = {};
       matchSelections = {};
       activeSlots = { 12: '1', 14: '1', 19: 's1', 20: 'f1', 23: 's1' };
-
       BASE_QUESTIONS.forEach((q) => {
         if (q.type === 'mcq' || q.type === 'image-mcq') answers[q.id] = null;
         else if (q.type === 'tf-image' || q.type === 'tf-text') {
@@ -1117,6 +1553,29 @@
       });
     }
 
+    // Xáo trộn đáp án & bảo toàn nguyên vẹn bài bé đã chọn nhờ key gốc
+    function shuffleAllAnswers() {
+      questions.forEach((q) => {
+        if (q.type === 'mcq' || q.type === 'image-mcq' || q.type === 'multi-select') {
+          q.options = shuffleArray(q.options);
+        } else if (q.type === 'diagram-bank' || q.type === 'fill-blank') {
+          q.wordBank = shuffleArray(q.wordBank);
+        } else if (q.type === 'matching') {
+          q.rightItems = shuffleArray(q.rightItems);
+        } else if (q.type === 'q20-combined') {
+          q.wordBank = shuffleArray(q.wordBank);
+          q.mcqOptions = shuffleArray(q.mcqOptions);
+        } else if (q.type === 'q21-combined') {
+          q.partA.options = shuffleArray(q.partA.options);
+          q.partB.options = shuffleArray(q.partB.options);
+        }
+      });
+      isShuffled = true;
+      document.getElementById('btn-shuffle').classList.add('shuffled');
+      renderQuiz();
+      showToast('🔀 Đã xáo trộn đáp án & giữ nguyên bài làm của bé!');
+    }
+
     function getActiveQuestions() {
       if (currentSection === 'part1') return questions.filter((q) => q.part === 1);
       if (currentSection === 'part2') return questions.filter((q) => q.part === 2);
@@ -1139,52 +1598,20 @@
       return false;
     }
 
-    function updateProgressAndNav() {
+    function updateSlimBar() {
       const active = getActiveQuestions();
-      let done = 0;
-      active.forEach((q) => { if (isQuestionAnswered(q.id)) done++; });
+      const done = active.filter((q) => isQuestionAnswered(q.id)).length;
       const total = active.length;
       const pct = total ? Math.round((done / total) * 100) : 0;
 
-      document.getElementById('progress-text').textContent = `Đã làm ${done}/${total} câu`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-      document.getElementById('floating-progress').textContent = `Đã làm ${done}/${total} câu`;
-
-      // Render bảng điều hướng số câu
-      const nav = document.getElementById('nav-grid');
-      nav.innerHTML = active.map((q) => {
-        let cls = 'bg-white border-slate-300 text-slate-700 hover:border-blue-400';
-        if (isSubmitted) {
-          cls = gradedResults[q.id]
-            ? 'bg-emerald-500 border-emerald-600 text-white'
-            : 'bg-rose-500 border-rose-600 text-white';
-        } else if (isQuestionAnswered(q.id)) {
-          cls = 'bg-blue-500 border-blue-600 text-white';
-        }
-        return `
-          <button
-            type="button"
-            onclick="scrollToQuestion(${q.id})"
-            class="btn-kid h-9 rounded-xl border-2 font-black text-xs sm:text-sm flex items-center justify-center ${cls}"
-            title="Đi tới Câu ${q.id}"
-          >${q.id}</button>
-        `;
-      }).join('');
-    }
-
-    function scrollToQuestion(qId) {
-      playClick();
-      if (isSubmitted && reviewFilter === 'wrong' && gradedResults[qId]) {
-        setReviewFilter('all');
-      }
-      setTimeout(() => {
-        const el = document.getElementById(`q-card-${qId}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
+      const labels = { all: 'Tất cả', part1: 'Phần 1', part2: 'Phần 2' };
+      document.getElementById('slim-badge').textContent = labels[currentSection];
+      document.getElementById('slim-progress').textContent = `Đã làm ${done}/${total}`;
+      document.getElementById('slim-fill').style.width = pct + '%';
     }
 
     // =========================================================================
-    // 5. RENDER GIAO DIỆN CÁC DẠNG CÂU HỎI
+    // 4. RENDER CÁC CÂU HỎI
     // =========================================================================
     function renderQuiz() {
       const container = document.getElementById('quiz-container');
@@ -1194,20 +1621,17 @@
       let visibleCount = 0;
 
       active.forEach((q) => {
-        if (isSubmitted && reviewFilter === 'wrong' && gradedResults[q.id] === true) return;
+        if (isSubmitted && reviewFilter === 'wrong' && gradedResults[q.id]) return;
         visibleCount++;
 
         const card = document.createElement('article');
         card.id = `q-card-${q.id}`;
-        const gradedCls = isSubmitted ? (gradedResults[q.id] ? 'graded-correct' : 'graded-wrong') : '';
-        card.className = `question-card p-4 sm:p-6 ${gradedCls}`;
+        const cls = isSubmitted ? (gradedResults[q.id] ? 'is-correct' : 'is-wrong') : '';
+        card.className = `q-card ${cls}`;
 
-        let statusBadge = '';
-        if (isSubmitted) {
-          statusBadge = gradedResults[q.id]
-            ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-black text-xs sm:text-sm border border-emerald-300">✅ Đúng rồi!</span>`
-            : `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-black text-xs sm:text-sm border border-rose-300">❌ Chưa đúng!</span>`;
-        }
+        const badge = isSubmitted
+          ? (gradedResults[q.id] ? '<span class="q-badge ok">✅ Đúng rồi!</span>' : '<span class="q-badge err">❌ Chưa đúng!</span>')
+          : '';
 
         let bodyHtml = '';
         if (q.type === 'mcq') bodyHtml = renderMcq(q);
@@ -1222,118 +1646,102 @@
         else if (q.type === 'q20-combined') bodyHtml = renderQ20(q);
         else if (q.type === 'q21-combined') bodyHtml = renderQ21(q);
 
-        let feedbackHtml = '';
+        let fbHtml = '';
         if (isSubmitted) {
           const isOk = gradedResults[q.id];
-          const sampleBox = q.sampleAnswer ? `
-            <div class="mt-2.5 p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-xs sm:text-sm">
-              <div class="font-black text-sky-800 mb-0.5">📝 Câu trả lời mẫu để viết khi thi giấy:</div>
-              <div class="font-bold italic">"${q.sampleAnswer}"</div>
-            </div>
-          ` : '';
-
-          feedbackHtml = `
-            <div class="mt-4 p-3.5 rounded-2xl border-2 ${isOk ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'} text-xs sm:text-sm">
-              <div class="font-bold"><span class="font-black">${isOk ? '🌟 Giải thích & Ghi nhớ:' : '💡 Giải thích & Đáp án đúng:'}</span> ${q.explanation}</div>
-              ${sampleBox}
-            </div>
-          `;
+          const sampleHtml = q.sampleAnswer
+            ? `<div class="sample-answer"><b>📝 Câu trả lời mẫu để viết khi thi giấy:</b><br><i>"${q.sampleAnswer}"</i></div>`
+            : '';
+          fbHtml = `<div class="feedback-box ${isOk ? 'ok' : ''}"><b>${isOk ? '🌟 Giải thích:' : '💡 Giải thích & Đáp án đúng:'}</b> ${q.explanation}${sampleHtml}</div>`;
         }
 
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-black text-xs sm:text-sm shadow-sm">Câu ${q.id}</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs">Trang ${q.page}</span>
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Câu ${q.id}</span>
+              <span class="q-page">Trang ${q.page}</span>
             </div>
-            ${statusBadge}
+            ${badge}
           </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-4 leading-snug">${q.prompt}</h3>
+          <div class="q-prompt">${q.prompt}</div>
           ${bodyHtml}
-          ${feedbackHtml}
+          ${fbHtml}
         `;
         container.appendChild(card);
       });
 
       if (visibleCount === 0 && isSubmitted && reviewFilter === 'wrong') {
         container.innerHTML = `
-          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-8 text-center">
-            <div class="text-5xl mb-2">🏆</div>
-            <h3 class="text-xl font-black text-emerald-800">Bé làm đúng hết tất cả các câu rồi!</h3>
-            <p class="text-emerald-700 font-bold mt-1">Không có câu nào bị sai cả, siêu giỏi luôn!</p>
+          <div class="q-card is-correct" style="text-align:center; padding:32px;">
+            <div style="font-size:44px;">🏆</div>
+            <h3 style="font-size:20px; font-weight:900; color:#15803d; margin-top:6px;">Bé làm đúng hết tất cả các câu rồi!</h3>
+            <p style="font-weight:700; color:#166534;">Không có câu nào bị sai cả, siêu giỏi luôn!</p>
           </div>
         `;
       }
 
-      updateProgressAndNav();
+      updateSlimBar();
       requestAnimationFrame(() => drawAllMatchingLines());
     }
 
     function renderMcq(q) {
       const sel = answers[q.id];
-      const img = q.svg ? `<div class="mb-4">${SVGS[q.svg]}</div>` : '';
-      const opts = q.options.map((o) => {
+      const labels = ['A', 'B', 'C', 'D'];
+      const img = q.svg ? SVGS[q.svg] : '';
+      const opts = q.options.map((o, idx) => {
         const isSel = sel === o.key;
-        let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+        let cls = '';
         if (isSubmitted) {
-          if (o.key === q.answer) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950 ring-2 ring-emerald-300';
-          else if (isSel) cls = 'bg-rose-100 border-rose-500 text-rose-950';
-          else cls = 'bg-slate-50 border-slate-200 opacity-60';
-        } else if (isSel) cls = 'bg-blue-100 border-blue-500 text-blue-950 ring-2 ring-blue-300';
-
+          if (o.key === q.answer) cls = 'correct-ans';
+          else if (isSel) cls = 'wrong-ans';
+        } else if (isSel) cls = 'selected';
         return `
-          <button type="button" onclick="selectMcq(${q.id}, '${o.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="btn-kid w-full text-left p-3.5 rounded-2xl border-2 flex items-start gap-3 font-bold text-sm sm:text-base ${cls}">
-            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-black text-sm shrink-0 ${isSel ? 'bg-blue-600 text-white' : 'bg-white border-2 border-slate-300 text-slate-700'}">${o.key}</span>
-            <span class="pt-0.5">${o.text}</span>
+          <button type="button" class="opt-btn ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="selectMcq(${q.id}, '${o.key}')">
+            <span class="opt-letter">${labels[idx]}</span>
+            <span>${o.text}</span>
           </button>
         `;
       }).join('');
-      return `${img}<div class="space-y-2.5">${opts}</div>`;
+      return `${img}<div class="opt-list">${opts}</div>`;
     }
 
     function renderImageMcq(q) {
       const sel = answers[q.id];
-      const opts = q.options.map((o) => {
+      const labels = ['A', 'B', 'C'];
+      const opts = q.options.map((o, idx) => {
         const isSel = sel === o.key;
-        let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400';
+        let cls = '';
         if (isSubmitted) {
-          if (o.key === q.answer) cls = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-300';
-          else if (isSel) cls = 'bg-rose-50 border-rose-500';
-          else cls = 'bg-slate-50 border-slate-200 opacity-60';
-        } else if (isSel) cls = 'bg-blue-50 border-blue-500 ring-2 ring-blue-300';
-
+          if (o.key === q.answer) cls = 'correct-ans';
+          else if (isSel) cls = 'wrong-ans';
+        } else if (isSel) cls = 'selected';
         return `
-          <button type="button" onclick="selectMcq(${q.id}, '${o.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="btn-kid p-3 rounded-2xl border-2 flex flex-col items-center gap-2 ${cls}">
+          <button type="button" class="img-card ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="selectMcq(${q.id}, '${o.key}')">
             ${SVGS[o.svg]}
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full flex items-center justify-center font-black text-sm ${isSel ? 'bg-blue-600 text-white' : 'bg-white border-2 border-slate-300 text-slate-800'}">${o.label}</span>
-              <span class="font-extrabold text-sm text-slate-700">${o.caption}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="opt-letter" style="${isSel ? 'background:var(--primary);border-color:var(--primary);color:#fff;' : ''}">${labels[idx]}</span>
+              <span style="font-weight:800; font-size:14px;">${o.caption}</span>
             </div>
           </button>
         `;
       }).join('');
-      return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${opts}</div>`;
+      return `<div class="grid-3">${opts}</div>`;
     }
 
     function renderTfImage(q) {
       const ans = answers[q.id];
-      return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">` + q.items.map((it) => {
+      return `<div class="grid-2">` + q.items.map((it) => {
         const val = ans[it.key];
         const res = isSubmitted
-          ? (val === it.answer ? `<div class="text-xs font-black text-emerald-600 mt-1">✅ Đúng (${it.answer})</div>` : `<div class="text-xs font-black text-rose-600 mt-1">❌ Đáp án đúng: ${it.answer}</div>`)
+          ? (val === it.answer ? `<div style="font-size:12.5px;font-weight:900;color:#16a34a;">✅ Đúng (${it.answer})</div>` : `<div style="font-size:12.5px;font-weight:900;color:#dc2626;">❌ Đáp án đúng: ${it.answer}</div>`)
           : '';
         return `
-          <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col items-center text-center">
+          <div class="img-card" style="cursor:default;">
             ${SVGS[it.svg]}
-            <p class="mt-2 text-xs sm:text-sm font-bold text-slate-600">${it.caption}</p>
-            <div class="mt-3 flex gap-3">
-              ${['Đ', 'S'].map((ch) => {
-                const isSel = val === ch;
-                const bCls = isSel ? (ch === 'Đ' ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-rose-500 border-rose-600 text-white') : 'bg-white border-slate-300 text-slate-700 hover:border-blue-400';
-                return `<button type="button" onclick="selectTf(${q.id}, '${it.key}', '${ch}')" ${isSubmitted ? 'disabled' : ''} class="btn-kid w-14 h-11 rounded-xl border-2 font-black text-lg ${bCls}">${ch}</button>`;
-              }).join('')}
+            <div style="font-size:13.5px; font-weight:700; color:#475569;">${it.caption}</div>
+            <div class="tf-btn-row">
+              <button type="button" class="tf-btn ${val==='Đ'?'sel-d':''}" ${isSubmitted?'disabled':''} onclick="selectTf(${q.id},'${it.key}','Đ')">Đ</button>
+              <button type="button" class="tf-btn ${val==='S'?'sel-s':''}" ${isSubmitted?'disabled':''} onclick="selectTf(${q.id},'${it.key}','S')">S</button>
             </div>
             ${res}
           </div>
@@ -1343,40 +1751,34 @@
 
     function renderTfText(q) {
       const ans = answers[q.id];
-      return `<div class="space-y-3">` + q.items.map((it) => {
+      return q.items.map((it) => {
         const val = ans[it.key];
         const res = isSubmitted
-          ? (val === it.answer ? `<span class="text-xs font-black text-emerald-600 ml-1">✅ Đúng</span>` : `<span class="text-xs font-black text-rose-600 ml-1">❌ Đáp án: ${it.answer}</span>`)
+          ? (val === it.answer ? `<span style="color:#16a34a;font-size:12.5px;font-weight:900;margin-left:6px;">✅ Đúng</span>` : `<span style="color:#dc2626;font-size:12.5px;font-weight:900;margin-left:6px;">❌ Đáp án: ${it.answer}</span>`)
           : '';
         return `
-          <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="font-bold text-slate-800 text-sm sm:text-base">• ${it.text} ${res}</div>
-            <div class="flex gap-2 shrink-0">
-              ${['Đ', 'S'].map((ch) => {
-                const isSel = val === ch;
-                const bCls = isSel ? (ch === 'Đ' ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-rose-500 border-rose-600 text-white') : 'bg-white border-slate-300 text-slate-700 hover:border-blue-400';
-                return `<button type="button" onclick="selectTf(${q.id}, '${it.key}', '${ch}')" ${isSubmitted ? 'disabled' : ''} class="btn-kid w-12 h-11 rounded-xl border-2 font-black text-base ${bCls}">${ch}</button>`;
-              }).join('')}
+          <div class="tf-text-row">
+            <div style="font-weight:700; font-size:15px;">• ${it.text}${res}</div>
+            <div class="tf-btn-row" style="margin-top:0;">
+              <button type="button" class="tf-btn ${val==='Đ'?'sel-d':''}" ${isSubmitted?'disabled':''} onclick="selectTf(${q.id},'${it.key}','Đ')">Đ</button>
+              <button type="button" class="tf-btn ${val==='S'?'sel-s':''}" ${isSubmitted?'disabled':''} onclick="selectTf(${q.id},'${it.key}','S')">S</button>
             </div>
           </div>
         `;
-      }).join('') + `</div>`;
+      }).join('');
     }
 
-    // --- Nối cột trái - phải bằng đường cong SVG (Câu 9, 15, 24) ---
     function renderMatching(q) {
       const sel = matchSelections[q.id];
       const leftHtml = q.leftItems.map((it) => {
         const isAct = sel && sel.side === 'left' && sel.key === it.key;
         const isConn = answers[q.id][it.key] !== null;
         return `
-          <button type="button" onclick="handleMatchClick(${q.id}, 'left', '${it.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="relative btn-kid w-full p-2.5 sm:p-3 pr-4 rounded-2xl border-2 flex items-center justify-between gap-2 text-left transition ${
-              isAct ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-300 anchor-active' : isConn ? 'bg-sky-50 border-sky-400' : 'bg-slate-50 border-slate-200 hover:border-blue-300'
-            }">
-            <div class="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left">
+          <button type="button" class="match-item ${isAct ? 'active' : isConn ? 'connected' : ''}" ${isSubmitted ? 'disabled' : ''}
+            onclick="handleMatchClick(${q.id}, 'left', '${it.key}')">
+            <div style="display:flex; flex-direction:column; align-items:center; flex:1; text-align:center;">
               ${it.svg ? SVGS[it.svg] : ''}
-              <span class="font-black text-xs sm:text-sm text-blue-900 ${it.svg ? 'mt-1' : ''}">${it.label}</span>
+              <span>${it.label}</span>
             </div>
             <span id="anchor-${q.id}-left-${it.key}" class="anchor-dot"></span>
           </button>
@@ -1387,26 +1789,24 @@
         const isAct = sel && sel.side === 'right' && sel.key === it.key;
         const isConn = Object.values(answers[q.id]).includes(it.key);
         return `
-          <button type="button" onclick="handleMatchClick(${q.id}, 'right', '${it.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="relative btn-kid w-full p-2.5 sm:p-3 pl-3 rounded-2xl border-2 flex items-center gap-2.5 text-left transition ${
-              isAct ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-300 anchor-active' : isConn ? 'bg-sky-50 border-sky-400' : 'bg-slate-50 border-slate-200 hover:border-blue-300'
-            }">
+          <button type="button" class="match-item right ${isAct ? 'active' : isConn ? 'connected' : ''}" ${isSubmitted ? 'disabled' : ''}
+            onclick="handleMatchClick(${q.id}, 'right', '${it.key}')">
             <span id="anchor-${q.id}-right-${it.key}" class="anchor-dot"></span>
-            <span class="font-bold text-xs sm:text-sm text-slate-800 leading-snug">${it.text}</span>
+            <span>${it.text}</span>
           </button>
         `;
       }).join('');
 
       return `
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-sky-700 bg-sky-50 px-3 py-2 rounded-xl border border-sky-200">
+        <div class="match-tip">
           <span>👆 Chạm 1 ô bên trái rồi chạm 1 ô bên phải để nối đường cong!</span>
-          ${!isSubmitted ? `<button type="button" onclick="clearMatching(${q.id})" class="btn-kid px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 hover:bg-sky-100 font-extrabold">🗑️ Xóa đường nối</button>` : ''}
+          ${!isSubmitted ? `<button type="button" class="slim-btn" onclick="clearMatching(${q.id})">🗑️ Xóa nét nối</button>` : ''}
         </div>
-        <div id="match-area-${q.id}" class="relative select-none">
-          <svg id="match-svg-${q.id}" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
-          <div class="grid grid-cols-12 gap-3 sm:gap-8 items-center relative z-20">
-            <div class="col-span-5 sm:col-span-4 space-y-3">${leftHtml}</div>
-            <div class="col-span-7 sm:col-span-8 space-y-3">${rightHtml}</div>
+        <div id="match-area-${q.id}" class="match-area">
+          <svg id="match-svg-${q.id}" class="match-svg"></svg>
+          <div class="match-grid">
+            <div class="match-col">${leftHtml}</div>
+            <div class="match-col">${rightHtml}</div>
           </div>
         </div>
       `;
@@ -1414,164 +1814,143 @@
 
     function renderMarkX(q) {
       const ans = answers[q.id];
-      return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">` + q.items.map((it) => {
+      return `<div class="grid-3">` + q.items.map((it) => {
         const chk = ans[it.key];
         const hint = isSubmitted
-          ? (chk === it.shouldMark ? `<div class="text-xs font-black text-emerald-600 mt-1">✅ Chính xác</div>` : `<div class="text-xs font-black text-rose-600 mt-1">${it.shouldMark ? '❌ Cần đánh X' : '❌ Không đánh X'}</div>`)
+          ? (chk === it.shouldMark ? `<div style="font-size:12.5px;font-weight:900;color:#16a34a;">✅ Chính xác</div>` : `<div style="font-size:12.5px;font-weight:900;color:#dc2626;">${it.shouldMark ? '❌ Cần đánh X' : '❌ Không đánh X'}</div>`)
           : '';
         return `
-          <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col items-center text-center">
+          <div class="img-card" style="cursor:default;">
             ${SVGS[it.svg]}
-            <p class="mt-2 text-xs font-bold text-slate-600 min-h-[2rem]">${it.caption}</p>
-            <button type="button" onclick="toggleMarkX(${q.id}, '${it.key}')" ${isSubmitted ? 'disabled' : ''}
-              class="btn-kid mt-2 w-14 h-14 rounded-2xl border-4 flex items-center justify-center text-3xl font-black ${chk ? 'bg-rose-50 border-rose-500 text-rose-600' : 'bg-white border-slate-300 text-transparent hover:border-rose-300'}">X</button>
+            <div style="font-size:13px; font-weight:700; color:#475569;">${it.caption}</div>
+            <button type="button" class="mark-x-btn ${chk ? 'checked' : ''}" ${isSubmitted ? 'disabled' : ''} onclick="toggleMarkX(${q.id}, '${it.key}')">X</button>
             ${hint}
           </div>
         `;
       }).join('') + `</div>`;
     }
 
-    // --- Điền bộ phận vào hình SVG bằng Ngân hàng từ (Câu 12 & 14) ---
     function renderDiagramBank(q) {
       const ans = answers[q.id];
       const used = Object.values(ans).filter(Boolean);
       const bank = q.wordBank.map((w) => {
         const isUsed = used.includes(w);
-        return `<button type="button" onclick="pickBankWord(${q.id}, '${w}')" ${isSubmitted || isUsed ? 'disabled' : ''}
-          class="btn-kid px-3.5 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm ${isUsed ? 'bg-slate-100 border-slate-200 text-slate-400 line-through' : 'bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200 shadow-sm'}">${w}</button>`;
+        return `<button type="button" class="chip-btn" ${isSubmitted || isUsed ? 'disabled' : ''} onclick="pickBankWord(${q.id}, '${w}')">${w}</button>`;
       }).join('');
 
       const slots = q.slots.map((s) => {
         const val = ans[s.key];
         const isAct = !isSubmitted && activeSlots[q.id] === s.key;
-        let cls = isAct ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : 'border-slate-300 bg-white hover:border-blue-300';
-        let badge = '';
+        let cls = isAct ? 'active' : '';
+        let right = val && !isSubmitted ? '<span style="color:#94a3b8;">✕</span>' : '';
         if (isSubmitted) {
           const ok = val === s.answer;
-          cls = ok ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50';
-          badge = ok ? `<span class="text-xs font-black text-emerald-600">✅</span>` : `<span class="text-xs font-black text-rose-600">→ ${s.answer}</span>`;
+          cls = ok ? 'ok' : 'err';
+          right = ok ? '<span style="color:#16a34a;">✅</span>' : `<span style="color:#dc2626;font-size:12.5px;">→ ${s.answer}</span>`;
         }
         return `
-          <button type="button" onclick="clickBankSlot(${q.id}, '${s.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="btn-kid w-full p-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 text-left ${cls}">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-full ${s.color} text-white font-black flex items-center justify-center text-xs shrink-0">${s.label}</span>
-              <span class="font-extrabold text-sm ${val ? 'text-slate-900' : 'text-slate-400'}">${val || 'Bấm để chọn từ...'}</span>
-            </div>
-            ${val && !isSubmitted ? '<span class="text-xs font-bold text-slate-400">✕</span>' : badge}
+          <button type="button" class="slot-btn ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="clickBankSlot(${q.id}, '${s.key}')">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:${s.color};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;">${s.label}</span>
+              <span style="color:${val ? '#0f172a' : '#94a3b8'};">${val || 'Bấm để chọn từ...'}</span>
+            </span>
+            ${right}
           </button>
         `;
       }).join('');
 
       return `
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div class="md:col-span-6 bg-slate-50 rounded-2xl border-2 border-slate-200 p-2">${SVGS[q.svg]}</div>
-          <div class="md:col-span-6 space-y-3">
-            <div class="p-3 rounded-2xl bg-amber-50/80 border-2 border-amber-200">
-              <div class="text-xs font-black text-amber-800 uppercase mb-2">📦 Ngân hàng từ (chạm để điền):</div>
-              <div class="flex flex-wrap gap-2">${bank}</div>
+        <div class="diagram-layout">
+          <div class="diagram-box">${SVGS[q.svg]}</div>
+          <div>
+            <div class="bank-box">
+              <div class="bank-title">📦 Ngân hàng từ (chạm để điền):</div>
+              <div class="bank-chips">${bank}</div>
             </div>
-            <div class="space-y-2">${slots}</div>
+            ${slots}
           </div>
         </div>
       `;
     }
 
-    // --- Điền từ vào chỗ trống trong câu (Câu 19 & 23) ---
     function renderFillBlank(q) {
       const ans = answers[q.id];
       const used = Object.values(ans).filter(Boolean);
-
       const bank = q.wordBank.map((w) => {
         const isUsed = used.includes(w);
-        return `<button type="button" onclick="pickBankWord(${q.id}, '${w}')" ${isSubmitted || isUsed ? 'disabled' : ''}
-          class="btn-kid px-3.5 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm ${isUsed ? 'bg-slate-100 border-slate-200 text-slate-400 line-through' : 'bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200 shadow-sm'}">${w}</button>`;
+        return `<button type="button" class="chip-btn" ${isSubmitted || isUsed ? 'disabled' : ''} onclick="pickBankWord(${q.id}, '${w}')">${w}</button>`;
       }).join('');
 
-      const makeSlotBtn = (slotKey) => {
+      const makeSlot = (slotKey) => {
         const val = ans[slotKey];
         const isAct = !isSubmitted && activeSlots[q.id] === slotKey;
-        let cls = isAct ? 'border-blue-500 bg-blue-50 text-blue-900 ring-2 ring-blue-200' : 'border-slate-400 bg-white text-slate-800 hover:border-blue-400';
+        let cls = isAct ? 'active' : '';
         let extra = '';
         if (isSubmitted) {
           const ok = val === q.answer[slotKey];
-          cls = ok ? 'border-emerald-500 bg-emerald-100 text-emerald-900' : 'border-rose-500 bg-rose-100 text-rose-900';
-          if (!ok) extra = `<span class="text-xs font-black text-emerald-700 ml-1">(Đúng: ${q.answer[slotKey]})</span>`;
+          cls = ok ? 'ok' : 'err';
+          if (!ok) extra = `<span style="font-size:12.5px;font-weight:900;color:#15803d;"> (Đúng: ${q.answer[slotKey]})</span>`;
         }
-        return `<button type="button" onclick="clickBankSlot(${q.id}, '${slotKey}')" ${isSubmitted ? 'disabled' : ''}
-          class="btn-kid inline-flex items-center gap-1 px-3 py-1 mx-1 my-1 rounded-xl border-2 font-black text-xs sm:text-sm align-middle ${cls}">
-          ${val || '________'} ${val && !isSubmitted ? '<span class="text-[10px] text-slate-400">✕</span>' : ''}
-        </button>${extra}`;
+        return `<button type="button" class="inline-slot ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="clickBankSlot(${q.id}, '${slotKey}')">${val || '________'}${val && !isSubmitted ? ' ✕' : ''}</button>${extra}`;
       };
 
-      const lines = q.sentences.map((s) => {
-        if (s.parts) {
-          return `<p class="leading-loose font-bold text-slate-800 text-sm sm:text-base">${s.parts.map((p) => (p.slot ? makeSlotBtn(p.slot) : p.text)).join('')}</p>`;
-        }
-        return `<p class="leading-loose font-bold text-slate-800 text-sm sm:text-base">${s.before}${makeSlotBtn(s.slot)}${s.after}</p>`;
-      }).join('');
+      const lines = q.sentences.map((s) =>
+        `<p style="font-weight:700;font-size:15px;line-height:2.1;">${s.parts.map((p) => (p.slot ? makeSlot(p.slot) : p.text)).join('')}</p>`
+      ).join('');
 
       return `
-        <div class="p-3 rounded-2xl bg-amber-50/80 border-2 border-amber-200 mb-4">
-          <div class="text-xs font-black text-amber-800 uppercase mb-2">📦 Ngân hàng từ (chạm vào từ để điền):</div>
-          <div class="flex flex-wrap gap-2">${bank}</div>
+        <div class="bank-box">
+          <div class="bank-title">📦 Ngân hàng từ (chạm để điền):</div>
+          <div class="bank-chips">${bank}</div>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">${lines}</div>
+        <div style="padding:14px;border-radius:14px;background:#f8fafc;border:2px solid #e2e8f0;">${lines}</div>
       `;
     }
 
-    // --- Chọn nhiều đáp án đúng (Checkbox: Câu 18, 26, 27) ---
     function renderMultiSelect(q) {
       const selected = answers[q.id];
-      return `<div class="space-y-2.5">` + q.options.map((o) => {
+      return `<div class="opt-list">` + q.options.map((o) => {
         const isSel = selected.includes(o.key);
-        let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 text-slate-800';
+        let cls = '';
         if (isSubmitted) {
-          if (o.correct && isSel) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950';
-          else if (o.correct && !isSel) cls = 'bg-amber-50 border-amber-400 text-amber-950';
-          else if (!o.correct && isSel) cls = 'bg-rose-100 border-rose-500 text-rose-950';
-          else cls = 'bg-slate-50 border-slate-200 opacity-60';
-        } else if (isSel) cls = 'bg-blue-100 border-blue-500 text-blue-950';
+          if (o.correct && isSel) cls = 'correct-ans';
+          else if (o.correct && !isSel) cls = 'missed-ans';
+          else if (!o.correct && isSel) cls = 'wrong-ans';
+        } else if (isSel) cls = 'selected';
 
-        const icon = isSel ? '☑' : '☐';
-        const tag = isSubmitted && o.correct ? '<span class="ml-auto text-xs font-black text-emerald-700 shrink-0">✓ Đúng</span>' : '';
         return `
-          <button type="button" onclick="toggleMultiSelect(${q.id}, '${o.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="btn-kid w-full text-left p-3.5 rounded-2xl border-2 flex items-center gap-3 font-bold text-sm sm:text-base ${cls}">
-            <span class="text-xl leading-none ${isSel ? 'text-blue-600' : 'text-slate-400'}">${icon}</span>
-            <span>${o.text}</span>
-            ${tag}
+          <button type="button" class="opt-btn ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="toggleMultiSelect(${q.id}, '${o.key}')">
+            <span class="opt-check">${isSel ? '☑' : '☐'}</span>
+            <span style="flex:1;">${o.text}</span>
+            ${isSubmitted && o.correct ? '<span style="font-size:12px;font-weight:900;color:#15803d;">✓ Đúng</span>' : ''}
           </button>
         `;
       }).join('') + `</div>`;
     }
 
-    // --- Câu 20 kết hợp (Ý a: Điền tên 3 quạt + Ý b: Trắc nghiệm) ---
     function renderQ20(q) {
       const ans = answers[20];
       const used = [ans.f1, ans.f2, ans.f3].filter(Boolean);
       const bank = q.wordBank.map((w) => {
         const isUsed = used.includes(w);
-        return `<button type="button" onclick="pickBankWord(20, '${w}')" ${isSubmitted || isUsed ? 'disabled' : ''}
-          class="btn-kid px-3.5 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm ${isUsed ? 'bg-slate-100 border-slate-200 text-slate-400 line-through' : 'bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200 shadow-sm'}">${w}</button>`;
+        return `<button type="button" class="chip-btn" ${isSubmitted || isUsed ? 'disabled' : ''} onclick="pickBankWord(20, '${w}')">${w}</button>`;
       }).join('');
 
       const fanCards = q.fans.map((f) => {
         const val = ans[f.key];
         const isAct = !isSubmitted && activeSlots[20] === f.key;
-        let cls = isAct ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : 'border-slate-300 bg-white';
+        let cls = isAct ? 'active' : '';
         let hint = '';
         if (isSubmitted) {
           const ok = val === f.answer;
-          cls = ok ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50';
-          hint = ok ? `<div class="text-xs font-black text-emerald-600 mt-1">✅ Đúng</div>` : `<div class="text-xs font-black text-rose-600 mt-1">→ ${f.answer}</div>`;
+          cls = ok ? 'ok' : 'err';
+          hint = ok ? '<div style="font-size:12px;font-weight:900;color:#16a34a;">✅ Đúng</div>' : `<div style="font-size:12px;font-weight:900;color:#dc2626;">→ ${f.answer}</div>`;
         }
         return `
-          <div class="p-3 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col items-center">
+          <div class="img-card" style="cursor:default;">
             ${SVGS[f.svg]}
-            <span class="text-xs font-black text-slate-500 mt-1">Hình ${f.num}</span>
-            <button type="button" onclick="clickBankSlot(20, '${f.key}')" ${isSubmitted ? 'disabled' : ''}
-              class="btn-kid mt-2 w-full py-2 px-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm ${cls}">
+            <span style="font-size:12px;font-weight:900;color:#64748b;">Hình ${f.num}</span>
+            <button type="button" class="slot-btn ${cls}" style="margin-bottom:0;justify-content:center;" ${isSubmitted ? 'disabled' : ''} onclick="clickBankSlot(20, '${f.key}')">
               ${val || 'Chọn tên quạt...'}
             </button>
             ${hint}
@@ -1579,117 +1958,81 @@
         `;
       }).join('');
 
-      const mcqOpts = q.mcqOptions.map((o) => {
+      const labels = ['A', 'B', 'C'];
+      const mcqOpts = q.mcqOptions.map((o, idx) => {
         const isSel = ans.mcq === o.key;
-        let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 text-slate-800';
+        let cls = '';
         if (isSubmitted) {
-          if (o.key === q.mcqAnswer) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950';
-          else if (isSel) cls = 'bg-rose-100 border-rose-500 text-rose-950';
-          else cls = 'bg-slate-50 border-slate-200 opacity-60';
-        } else if (isSel) cls = 'bg-blue-100 border-blue-500 text-blue-950';
+          if (o.key === q.mcqAnswer) cls = 'correct-ans';
+          else if (isSel) cls = 'wrong-ans';
+        } else if (isSel) cls = 'selected';
         return `
-          <button type="button" onclick="selectQ20Mcq('${o.key}')" ${isSubmitted ? 'disabled' : ''}
-            class="btn-kid w-full text-left p-3 rounded-2xl border-2 flex items-start gap-2.5 font-bold text-xs sm:text-sm ${cls}">
-            <span class="w-7 h-7 rounded-full flex items-center justify-center font-black shrink-0 ${isSel ? 'bg-blue-600 text-white' : 'bg-white border-2 border-slate-300'}">${o.key}</span>
-            <span class="pt-0.5">${o.text}</span>
+          <button type="button" class="opt-btn ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="selectQ20Mcq('${o.key}')">
+            <span class="opt-letter">${labels[idx]}</span>
+            <span>${o.text}</span>
           </button>
         `;
       }).join('');
 
       return `
-        <div class="mb-4">
-          <div class="text-sm font-black text-blue-900 mb-2">Ý a: Điền tên 3 loại quạt:</div>
-          <div class="p-3 rounded-2xl bg-amber-50/80 border-2 border-amber-200 mb-3 flex flex-wrap gap-2 items-center">
-            <span class="text-xs font-black text-amber-800 mr-1">📦 Từ gợi ý:</span> ${bank}
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${fanCards}</div>
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:900;color:#0c4a6e;margin-bottom:8px;">Ý a: Điền tên 3 loại quạt:</div>
+          <div class="bank-box"><div class="bank-title">📦 Từ gợi ý:</div><div class="bank-chips">${bank}</div></div>
+          <div class="grid-3">${fanCards}</div>
         </div>
         <div>
-          <div class="text-sm font-black text-blue-900 mb-2">${q.mcqPrompt}</div>
-          <div class="space-y-2">${mcqOpts}</div>
+          <div style="font-weight:900;color:#0c4a6e;margin-bottom:8px;">${q.mcqPrompt}</div>
+          <div class="opt-list">${mcqOpts}</div>
         </div>
       `;
     }
 
-    // --- Câu 21 kết hợp (Ý a + Ý b đều chọn nhiều đáp án) ---
     function renderQ21(q) {
       const renderGroup = (groupKey, groupObj) => {
         const selected = answers[21][groupKey];
         const btns = groupObj.options.map((o) => {
           const isSel = selected.includes(o.key);
-          let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 text-slate-800';
+          let cls = '';
           if (isSubmitted) {
-            if (o.correct && isSel) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950';
-            else if (o.correct && !isSel) cls = 'bg-amber-50 border-amber-400 text-amber-950';
-            else if (!o.correct && isSel) cls = 'bg-rose-100 border-rose-500 text-rose-950';
-            else cls = 'bg-slate-50 border-slate-200 opacity-60';
-          } else if (isSel) cls = 'bg-blue-100 border-blue-500 text-blue-950';
+            if (o.correct && isSel) cls = 'correct-ans';
+            else if (o.correct && !isSel) cls = 'missed-ans';
+            else if (!o.correct && isSel) cls = 'wrong-ans';
+          } else if (isSel) cls = 'selected';
           return `
-            <button type="button" onclick="toggleQ21('${groupKey}', '${o.key}')" ${isSubmitted ? 'disabled' : ''}
-              class="btn-kid w-full text-left p-3 rounded-2xl border-2 flex items-center gap-2.5 font-bold text-xs sm:text-sm ${cls}">
-              <span class="text-lg leading-none ${isSel ? 'text-blue-600' : 'text-slate-400'}">${isSel ? '☑' : '☐'}</span>
-              <span>${o.text}</span>
+            <button type="button" class="opt-btn ${cls}" ${isSubmitted ? 'disabled' : ''} onclick="toggleQ21('${groupKey}', '${o.key}')">
+              <span class="opt-check">${isSel ? '☑' : '☐'}</span>
+              <span style="flex:1;">${o.text}</span>
+              ${isSubmitted && o.correct ? '<span style="font-size:12px;font-weight:900;color:#15803d;">✓ Đúng</span>' : ''}
             </button>
           `;
         }).join('');
-        return `<div class="mb-4 last:mb-0"><div class="text-sm font-black text-blue-900 mb-2">${groupObj.title}</div><div class="space-y-2">${btns}</div></div>`;
+        return `<div style="margin-bottom:14px;"><div style="font-weight:900;color:#0c4a6e;margin-bottom:8px;">${groupObj.title}</div><div class="opt-list">${btns}</div></div>`;
       };
       return renderGroup('a', q.partA) + renderGroup('b', q.partB);
     }
 
     // =========================================================================
-    // 6. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG
+    // 5. XỬ LÝ TƯƠNG TÁC
     // =========================================================================
-    function selectMcq(qId, key) {
+    function selectMcq(qId, key) { if (!isSubmitted) { answers[qId] = key; renderQuiz(); } }
+    function selectTf(qId, itemKey, ch) { if (!isSubmitted) { answers[qId][itemKey] = ch; renderQuiz(); } }
+    function toggleMarkX(qId, itemKey) { if (!isSubmitted) { answers[qId][itemKey] = !answers[qId][itemKey]; answers[qId].touched = true; renderQuiz(); } }
+    function toggleMultiSelect(qId, key) {
       if (isSubmitted) return;
-      playClick();
-      answers[qId] = key;
-      renderQuiz();
-    }
-
-    function selectTf(qId, itemKey, ch) {
-      if (isSubmitted) return;
-      playClick();
-      answers[qId][itemKey] = ch;
-      renderQuiz();
-    }
-
-    function toggleMarkX(qId, itemKey) {
-      if (isSubmitted) return;
-      playClick();
-      answers[qId][itemKey] = !answers[qId][itemKey];
-      answers[qId].touched = true;
-      renderQuiz();
-    }
-
-    function toggleMultiSelect(qId, optKey) {
-      if (isSubmitted) return;
-      playClick();
       const arr = answers[qId];
-      const idx = arr.indexOf(optKey);
-      if (idx >= 0) arr.splice(idx, 1);
-      else arr.push(optKey);
+      const idx = arr.indexOf(key);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(key);
       renderQuiz();
     }
-
-    function selectQ20Mcq(key) {
+    function selectQ20Mcq(key) { if (!isSubmitted) { answers[20].mcq = key; renderQuiz(); } }
+    function toggleQ21(gKey, oKey) {
       if (isSubmitted) return;
-      playClick();
-      answers[20].mcq = key;
+      const arr = answers[21][gKey];
+      const idx = arr.indexOf(oKey);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(oKey);
       renderQuiz();
     }
 
-    function toggleQ21(groupKey, optKey) {
-      if (isSubmitted) return;
-      playClick();
-      const arr = answers[21][groupKey];
-      const idx = arr.indexOf(optKey);
-      if (idx >= 0) arr.splice(idx, 1);
-      else arr.push(optKey);
-      renderQuiz();
-    }
-
-    // --- Ngân hàng từ chung cho Câu 12, 14, 19, 20a, 23 ---
     function getSlotKeys(qId) {
       if (qId === 12 || qId === 14) return ['1', '2', '3', '4'];
       if (qId === 19) return ['s1', 's2'];
@@ -1700,62 +2043,39 @@
 
     function clickBankSlot(qId, slotKey) {
       if (isSubmitted) return;
-      playClick();
-      if (answers[qId][slotKey]) {
-        answers[qId][slotKey] = null;
-      }
+      if (answers[qId][slotKey]) answers[qId][slotKey] = null;
       activeSlots[qId] = slotKey;
       renderQuiz();
     }
 
     function pickBankWord(qId, word) {
       if (isSubmitted) return;
-      playClick();
       const keys = getSlotKeys(qId);
       let target = activeSlots[qId];
-      if (!target || answers[qId][target]) {
-        target = keys.find((k) => !answers[qId][k]);
-      }
+      if (!target || answers[qId][target]) target = keys.find((k) => !answers[qId][k]);
       if (target) {
         answers[qId][target] = word;
-        const nextEmpty = keys.find((k) => !answers[qId][k]);
-        activeSlots[qId] = nextEmpty || null;
+        activeSlots[qId] = keys.find((k) => !answers[qId][k]) || null;
       }
       renderQuiz();
     }
 
-    // --- Nối cột trái - phải (Câu 9, 15, 24) ---
     function handleMatchClick(qId, side, key) {
       if (isSubmitted) return;
       const cur = matchSelections[qId];
-      if (!cur) {
-        playClick();
-        matchSelections[qId] = { side, key };
-        renderQuiz();
-        return;
-      }
-      if (cur.side === side) {
-        playClick();
-        matchSelections[qId] = cur.key === key ? null : { side, key };
-        renderQuiz();
-        return;
-      }
+      if (!cur) { matchSelections[qId] = { side, key }; renderQuiz(); return; }
+      if (cur.side === side) { matchSelections[qId] = cur.key === key ? null : { side, key }; renderQuiz(); return; }
+
       const leftKey = side === 'left' ? key : cur.key;
       const rightKey = side === 'right' ? key : cur.key;
-
-      // Gỡ nối cũ nếu rightKey đã được dùng
-      Object.keys(answers[qId]).forEach((lk) => {
-        if (answers[qId][lk] === rightKey) answers[qId][lk] = null;
-      });
+      Object.keys(answers[qId]).forEach((lk) => { if (answers[qId][lk] === rightKey) answers[qId][lk] = null; });
       answers[qId][leftKey] = rightKey;
       matchSelections[qId] = null;
-      playConnect();
       renderQuiz();
     }
 
     function clearMatching(qId) {
       if (isSubmitted) return;
-      playClick();
       Object.keys(answers[qId]).forEach((k) => (answers[qId][k] = null));
       matchSelections[qId] = null;
       renderQuiz();
@@ -1769,7 +2089,6 @@
       const area = document.getElementById(`match-area-${qId}`);
       const svg = document.getElementById(`match-svg-${qId}`);
       if (!area || !svg) return;
-
       const areaRect = area.getBoundingClientRect();
       if (areaRect.width === 0) return;
       svg.innerHTML = '';
@@ -1799,7 +2118,7 @@
       const q = BASE_QUESTIONS.find((x) => x.id === qId);
       Object.entries(answers[qId]).forEach(([lk, rk]) => {
         if (!rk) return;
-        let color = '#2563eb';
+        let color = '#0284c7';
         if (isSubmitted) color = q.answer[lk] === rk ? '#16a34a' : '#ef4444';
         drawCurve(lk, rk, color, false);
       });
@@ -1814,38 +2133,39 @@
     window.addEventListener('resize', () => requestAnimationFrame(drawAllMatchingLines));
 
     // =========================================================================
-    // 7. CHUYỂN PHẦN ÔN TẬP, CHẤM ĐIỂM & LÀM LẠI
+    // 6. CHẾ ĐỘ, MODAL, CHẤM ĐIỂM & LÀM LẠI
     // =========================================================================
     function setSection(sec) {
-      playClick();
       currentSection = sec;
-      document.querySelectorAll('.section-btn').forEach((btn) => {
-        const isAct = btn.dataset.section === sec;
-        btn.className = `section-btn btn-kid px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 ${
-          isAct ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'
-        }`;
-      });
-      if (isSubmitted) {
-        // Khi đổi chế độ phần sau khi đã nộp, tự động reset lại trạng thái nộp để chấm đúng phần mới
-        resetQuiz(false);
-      } else {
-        renderQuiz();
-      }
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.sec === sec));
+      if (isSubmitted) resetQuiz(false, false);
+      else renderQuiz();
     }
 
-    function setReviewFilter(mode) {
-      playClick();
-      reviewFilter = mode;
-      const btnAll = document.getElementById('btn-view-all');
-      const btnWrong = document.getElementById('btn-view-wrong');
-      if (mode === 'all') {
-        btnAll.className = 'btn-kid px-4 py-2 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm shadow';
-        btnWrong.className = 'btn-kid px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 font-extrabold text-xs sm:text-sm';
-      } else {
-        btnAll.className = 'btn-kid px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 font-extrabold text-xs sm:text-sm';
-        btnWrong.className = 'btn-kid px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm shadow';
+    function openNavModal() {
+      const active = getActiveQuestions();
+      const grid = document.getElementById('nav-modal-grid');
+      grid.innerHTML = active.map((q) => {
+        let cls = '';
+        if (isSubmitted) cls = gradedResults[q.id] ? 'ok' : 'err';
+        else if (isQuestionAnswered(q.id)) cls = 'done';
+        return `<button type="button" class="nav-btn ${cls}" onclick="jumpToQuestion(${q.id})">${q.id}</button>`;
+      }).join('');
+      document.getElementById('nav-modal').classList.add('open');
+    }
+
+    function closeNavModal() { document.getElementById('nav-modal').classList.remove('open'); }
+
+    function jumpToQuestion(qId) {
+      closeNavModal();
+      if (isSubmitted && reviewFilter === 'wrong' && gradedResults[qId]) {
+        reviewFilter = 'all';
+        renderQuiz();
       }
-      renderQuiz();
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${qId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
     }
 
     function handleSubmitClick() {
@@ -1853,20 +2173,14 @@
       const active = getActiveQuestions();
       const missing = active.filter((q) => !isQuestionAnswered(q.id)).length;
       if (missing > 0) {
-        playClick();
-        const warn = document.getElementById('incomplete-warning');
-        document.getElementById('incomplete-text').textContent = `Bé còn ${missing} câu chưa làm trong phần này!`;
-        warn.classList.remove('hidden');
-        warn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('warn-text').textContent = `Bé còn ${missing} câu chưa làm trong phần này! Bé có muốn nộp luôn không?`;
+        document.getElementById('warn-box').classList.remove('hidden');
       } else {
         gradeQuiz();
       }
     }
 
-    function hideIncompleteWarning() {
-      playClick();
-      document.getElementById('incomplete-warning').classList.add('hidden');
-    }
+    function hideWarn() { document.getElementById('warn-box').classList.add('hidden'); }
 
     function checkQuestionCorrect(q) {
       const a = answers[q.id];
@@ -1877,18 +2191,15 @@
       if (q.type === 'diagram-bank') return q.slots.every((s) => a[s.key] === s.answer);
       if (q.type === 'fill-blank') return Object.entries(q.answer).every(([k, v]) => a[k] === v);
       if (q.type === 'multi-select') {
-        const expected = q.options.filter((o) => o.correct).map((o) => o.key);
-        return a.length === expected.length && expected.every((k) => a.includes(k));
+        const exp = q.options.filter((o) => o.correct).map((o) => o.key);
+        return a.length === exp.length && exp.every((k) => a.includes(k));
       }
-      if (q.type === 'q20-combined') {
-        return q.fans.every((f) => a[f.key] === f.answer) && a.mcq === q.mcqAnswer;
-      }
+      if (q.type === 'q20-combined') return q.fans.every((f) => a[f.key] === f.answer) && a.mcq === q.mcqAnswer;
       if (q.type === 'q21-combined') {
         const expA = q.partA.options.filter((o) => o.correct).map((o) => o.key);
         const expB = q.partB.options.filter((o) => o.correct).map((o) => o.key);
-        const okA = a.a.length === expA.length && expA.every((k) => a.a.includes(k));
-        const okB = a.b.length === expB.length && expB.every((k) => a.b.includes(k));
-        return okA && okB;
+        return a.a.length === expA.length && expA.every((k) => a.a.includes(k)) &&
+               a.b.length === expB.length && expB.every((k) => a.b.includes(k));
       }
       return false;
     }
@@ -1896,131 +2207,126 @@
     function gradeQuiz() {
       isSubmitted = true;
       reviewFilter = 'all';
-      document.getElementById('incomplete-warning').classList.add('hidden');
+      hideWarn();
       document.getElementById('submit-section').classList.add('hidden');
-      document.getElementById('floating-bar').classList.add('hidden');
 
       const active = getActiveQuestions();
-      let correctCount = 0;
-      let blankCount = 0;
+      let correct = 0;
       gradedResults = {};
-
       active.forEach((q) => {
-        if (!isQuestionAnswered(q.id)) blankCount++;
         const ok = checkQuestionCorrect(q);
         gradedResults[q.id] = ok;
-        if (ok) correctCount++;
+        if (ok) correct++;
       });
 
       const total = active.length;
-      const wrongCount = total - correctCount;
-      const scoreNum = total ? (correctCount / total) * 10 : 0;
-      const scoreTen = scoreNum.toFixed(1);
-      const studentName = document.getElementById('student-name').value.trim();
-      const callName = studentName ? `bé ${studentName}` : 'bé';
+      const wrong = total - correct;
+      const score = total ? (correct / total) * 10 : 0;
 
-      let stars = 1;
-      let title = `Cố lên nhé ${callName}! 💪`;
-      let msg = 'Bé hãy xem lại các câu màu đỏ và học thuộc phần gợi ý nhé!';
-      if (scoreNum >= 9.0) {
-        stars = 5; title = `Xuất sắc quá ${callName} ơi! 🏆`;
-        msg = 'Bé nắm vững kiến thức Công nghệ lớp 3 cực kỳ đỉnh luôn!';
-      } else if (scoreNum >= 8.0) {
-        stars = 4; title = `Giỏi lắm ${callName} ơi! 🌟`;
-        msg = 'Chỉ còn một chút xíu nữa là đạt điểm 10 tròn trĩnh rồi!';
-      } else if (scoreNum >= 6.0) {
-        stars = 3; title = `Khá tốt rồi ${callName}! 👍`;
-        msg = 'Bé ôn thêm vài câu chưa đúng là sẽ siêu giỏi ngay!';
-      } else if (scoreNum >= 4.0) {
-        stars = 2; title = `Bé đã rất cố gắng! ✨`;
-        msg = 'Cùng xem đáp án mẫu bên dưới rồi làm lại một lượt nữa nhé!';
-      }
+      let stars = 1, title = 'Cố lên nhé bé ơi! 💪', msg = 'Bé xem lại các câu màu đỏ và học thuộc gợi ý nhé!';
+      if (score >= 9.0) { stars = 5; title = 'Xuất sắc quá bé ơi! 🏆'; msg = 'Bé nắm vững kiến thức Công nghệ lớp 3 cực kỳ đỉnh luôn!'; }
+      else if (score >= 8.0) { stars = 4; title = 'Giỏi lắm bé ơi! 🌟'; msg = 'Chỉ còn một chút xíu nữa là đạt điểm 10 tròn trĩnh rồi!'; }
+      else if (score >= 6.0) { stars = 3; title = 'Khá tốt rồi bé ơi! 👍'; msg = 'Bé ôn thêm vài câu chưa đúng là sẽ siêu giỏi ngay!'; }
+      else if (score >= 4.0) { stars = 2; title = 'Bé đã rất cố gắng! ✨'; msg = 'Cùng xem đáp án mẫu bên dưới rồi làm lại một lượt nữa nhé!'; }
 
-      document.getElementById('result-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
-      document.getElementById('result-title').textContent = title;
-      document.getElementById('result-message').textContent = msg;
-      document.getElementById('score-correct').textContent = `${correctCount}/${total}`;
-      document.getElementById('score-wrong').textContent = `${wrongCount}/${total}`;
-      document.getElementById('score-blank').textContent = `${blankCount}`;
-      document.getElementById('score-ten').textContent = scoreTen;
-      document.getElementById('wrong-btn-count').textContent = wrongCount;
-      document.getElementById('result-banner').classList.remove('hidden');
+      const box = document.getElementById('result-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="result-card">
+          <div class="result-top">
+            <div>
+              <div style="font-size:28px;letter-spacing:3px;">${'⭐'.repeat(stars) + '☆'.repeat(5 - stars)}</div>
+              <h2 style="font-size:22px;font-weight:900;color:#0c4a6e;">${title}</h2>
+              <p style="font-size:14px;font-weight:700;color:#475569;">${msg}</p>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box green"><div class="stat-label">Làm đúng</div><div class="stat-val">${correct}/${total}</div></div>
+              <div class="stat-box red"><div class="stat-label">Làm sai</div><div class="stat-val">${wrong}</div></div>
+              <div class="stat-box amber"><div class="stat-label">Điểm / 10</div><div class="stat-val">${score.toFixed(1)}</div></div>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="f-wrong" class="act-btn act-rose" onclick="setReviewFilter('wrong')">🎯 Chỉ xem câu làm sai (${wrong})</button>
+            <button type="button" id="f-all" class="act-btn act-primary" onclick="setReviewFilter('all')">👁️ Xem tất cả câu</button>
+            <button type="button" class="act-btn act-amber" onclick="resetQuiz(true)">🔀 Làm lại & Xáo trộn đáp án</button>
+            <button type="button" class="act-btn act-gray" onclick="resetQuiz(false)">🔄 Làm lại giữ nguyên thứ tự</button>
+          </div>
+        </div>
+      `;
 
-      setReviewFilter('all');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (scoreNum >= 8.0) {
-        playSuccessFanfare();
-        launchConfetti();
-      } else {
-        playEncourage();
-      }
+      renderQuiz();
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (score >= 8.0) launchConfetti();
     }
 
-    function resetQuiz(clearAllAnswers = true) {
-      playClick();
-      const shouldShuffle = document.getElementById('shuffle-checkbox').checked;
-      questions = JSON.parse(JSON.stringify(BASE_QUESTIONS));
-
-      if (shouldShuffle) {
-        questions.forEach((q) => {
-          if (q.type === 'mcq') q.options.sort(() => Math.random() - 0.5);
-        });
+    function setReviewFilter(mode) {
+      reviewFilter = mode;
+      const bw = document.getElementById('f-wrong');
+      const ba = document.getElementById('f-all');
+      if (bw && ba) {
+        bw.classList.toggle('active', mode === 'wrong');
+        ba.className = `act-btn ${mode === 'all' ? 'act-primary' : 'act-gray'}`;
       }
+      renderQuiz();
+    }
 
+    function resetQuiz(doShuffle = false, clearAnswers = true) {
       isSubmitted = false;
       gradedResults = {};
       reviewFilter = 'all';
-      if (clearAllAnswers) initAnswers();
+      if (clearAnswers) initAnswers();
 
-      document.getElementById('result-banner').classList.add('hidden');
+      if (doShuffle) {
+        shuffleAllAnswers();
+      } else {
+        questions = JSON.parse(JSON.stringify(BASE_QUESTIONS));
+        isShuffled = false;
+        document.getElementById('btn-shuffle').classList.remove('shuffled');
+        renderQuiz();
+      }
+
+      document.getElementById('result-box').classList.add('hidden');
       document.getElementById('submit-section').classList.remove('hidden');
-      document.getElementById('floating-bar').classList.remove('hidden');
-      renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
-    // 8. PHÁO HOA CHÚC MỪNG (CONFETTI CANVAS)
+    // 7. PHÁO HOA CHÚC MỪNG
     // =========================================================================
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-
-      const colors = ['#f43f5e', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#06b6d4'];
-      const pieces = Array.from({ length: 120 }, () => ({
+      const colors = ['#0284c7', '#16a34a', '#f59e0b', '#ef4444', '#a855f7', '#06b6d4'];
+      const pieces = Array.from({ length: 115 }, () => ({
         x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.6,
+        y: Math.random() * -canvas.height * 0.5,
         w: 8 + Math.random() * 6,
         h: 5 + Math.random() * 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
+        c: colors[Math.floor(Math.random() * colors.length)],
         vy: 2.5 + Math.random() * 3.5,
         vx: (Math.random() - 0.5) * 2.5,
         rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 10
+        vr: (Math.random() - 0.5) * 10
       }));
-
       let frames = 0;
-      function animate() {
+      function tick() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         pieces.forEach((p) => {
-          p.y += p.vy;
-          p.x += p.vx;
-          p.rot += p.vRot;
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
+          ctx.fillStyle = p.c;
           ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
           ctx.restore();
         });
         frames++;
-        if (frames < 175) requestAnimationFrame(animate);
+        if (frames < 160) requestAnimationFrame(tick);
         else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
-      animate();
+      tick();
     }
 
     window.onload = function () {
